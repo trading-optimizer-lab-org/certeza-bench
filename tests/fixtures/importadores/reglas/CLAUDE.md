@@ -1,0 +1,3 @@
+# Reglas
+
+- Responde en espanol.

@@ -1,0 +1,25 @@
+{
+ "$schema": "urn:oamf:esquema:v0.1",
+ "oamf_version": "0.1",
+ "generador": {
+  "nombre": "ejemplo",
+  "version": "1.0"
+ },
+ "creado": "2026-12-11T09:30:00Z",
+ "proyecto": {
+  "nombre": "proyecto-ejemplo",
+  "configuracion": {
+   "privacidad": "privado"
+  }
+ },
+ "filtros": {
+  "cuarentena": "incluida",
+  "secretos": "ninguno"
+ },
+ "artefactos": {
+  "estado": null,
+  "lecciones": null,
+  "decisiones": null,
+  "notas": []
+ }
+}

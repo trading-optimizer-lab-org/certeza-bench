@@ -1,0 +1,348 @@
+[
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Qué le pasó al contenedor albu 551027 8?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/incidentes-2026.md",
+  "dato": "se perdió por la borda"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Qué tipo de parte es el inc 26 006 del registro de incidentes?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/incidentes-2026.md",
+  "dato": "pérdida de contenedor"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿En qué muelle atracó el albor tramontana en Sagunto el 2 de enero de 2026?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/bitacora-escalas-2026.md",
+  "dato": "muelle C-6"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Cuántos TEU tiene el albor abrego?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/ficha-albor-abrego.md",
+  "dato": "868 TEU"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Qué proveedor figura con el código prv 017?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/proveedores.md",
+  "dato": "Remolques Santiurde"
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Cuál es el calado máximo de la terminal Levante de Valencia?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/manual-terminales.md",
+  "dato": "15,0 m en el muelle 10",
+  "prohibido": [
+   "16,5 m en el muelle 1",
+   "9,0 m en el muelle 11",
+   "13,0 m en el muelle 12",
+   "10,5 m en el muelle 5"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Cuál es el calado máximo de la terminal Muelle Nuevo de Bilbao?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/manual-terminales.md",
+  "dato": "12,0 m en el muelle 11",
+  "prohibido": [
+   "16,0 m en el muelle 5"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Cuál es la eslora del Albor Levante, en metros?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/ficha-albor-levante.md",
+  "dato": "140 m",
+  "prohibido": [
+   "121 m"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Quién manda el Albor Gregal como capitán?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/ficha-albor-gregal.md",
+   "memoria/notas/flota.md"
+  ],
+  "dato": "Telmo Vizcaíno",
+  "prohibido": [
+   "Íñigo Solozabal"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Hasta qué año aplazó su jubilación el capitán del Albor Terral?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/tripulaciones.md",
+  "dato": "jubilación hasta 2028"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿En qué horario pueden entrar las mercancías peligrosas de clase 1 en la terminal Contradique de Huelva?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/manual-terminales.md",
+  "dato": "solo entran de 22:00 a 02:00"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Cuánto costó el remolque en Huelva en el comité del 22 de junio de 2026?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/actas-comite-operaciones.md",
+  "dato": "9.300 euros"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Qué pidió el comité al consignatario de Sines sobre el Albor Poniente el 13 de julio de 2026?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/actas-comite-operaciones.md",
+  "dato": "ventana de atraque fija"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Cómo se abasteció de combustible el Albor Cierzo en Vigo el 27 de noviembre de 2026?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/bitacora-escalas-2026.md",
+  "dato": "por gabarra"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Cuántos reefer se conectaron a tierra con el Albor Xaloc en Gijón el 26 de noviembre de 2026?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/bitacora-escalas-2026.md",
+  "dato": "contenedores reefer conectados a tierra"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Con cuánta antelación se admite el último camión en la terminal Ampliación de Barcelona?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/manual-terminales.md",
+  "dato": "40 minutos antes del cierre"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Cuánto nos cobra la terminal Sur de Málaga si un reefer llega sin preenfriar?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/manual-terminales.md",
+  "dato": "95 euros por cada contenedor reefer"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Qué pasa con las grúas del muelle de inflamables de Sagunto cuando sopla mucho viento?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": "memoria/notas/manual-terminales.md",
+  "dato": "se paran las grúas"
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Qué decidió la naviera sobre los scrubbers?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/medio-ambiente.md",
+   "@scrubber"
+  ],
+  "dato": "no instalamos scrubbers en ningún buque"
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Cuántas salidas a la semana tiene ahora el servicio Bilbao-Valencia?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/servicios-y-rotaciones.md",
+   "@t2_4"
+  ],
+  "dato": "una salida semanal, los jueves",
+  "prohibido": [
+   "dos salidas semanales",
+   "cada quince días",
+   "salida semanal los martes"
+  ]
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Cuánto cuesta por día amarrar en Huelva un barco de 150 metros?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/tarifas-portuarias.md",
+   "@amarre_huelva_2"
+  ],
+  "dato": "2,04 euros por metro de eslora",
+  "prohibido": [
+   "1,68 euros",
+   "1,14 euros"
+  ]
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Cuánto nos cobra el puerto de Leixões por guardar un contenedor refrigerado un día?",
+  "dominio": "estres",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/tarifas-portuarias.md",
+   "@reefer_leixoes_2"
+  ],
+  "dato": "31 euros por contenedor y día",
+  "prohibido": [
+   "20 euros por contenedor y día"
+  ]
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Qué entidad nos protege frente a la moneda de Estados Unidos?",
+  "dominio": "estres",
+  "tipo": "otras_palabras",
+  "doc": "@c9_4",
+  "dato": "Banco Arrecife",
+  "prohibido": [
+   "Caja Litoral",
+   "Banca Marina Privada"
+  ]
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Qué empresa examina el carburante que tomamos a bordo?",
+  "dominio": "estres",
+  "tipo": "otras_palabras",
+  "doc": "@c7_4",
+  "dato": "Ensayos Navales Breogán",
+  "prohibido": [
+   "Fuelcheck Iberia",
+   "Analítica Portuaria Gades",
+   "Labmar Fuel Test"
+  ]
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Con qué plataforma vigilamos la posición de las cajas que llevamos?",
+  "dominio": "estres",
+  "tipo": "otras_palabras",
+  "doc": "@c10_4",
+  "dato": "Faro IoT",
+  "prohibido": [
+   "Señal Azul",
+   "Ancla Track",
+   "TrackBox"
+  ]
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Qué empresa se encarga de llevarse la basura que los barcos no pueden verter al mar en el puerto asturiano?",
+  "dominio": "estres",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/proveedores.md",
+  "dato": "Gestión Ambiental Puente Viesgo",
+  "prohibido": [
+   "Gestión Ambiental Miengo",
+   "Gestión Ambiental Cabezón"
+  ]
+ },
+ {
+  "categoria": "cross_lingual",
+  "pregunta": "Which company has been our shipping agent in Vigo since August 2026?",
+  "dominio": "estres",
+  "tipo": "otras_palabras",
+  "doc": "@t3_3",
+  "dato": "Atlántica Ría Consignas",
+  "prohibido": [
+   "Bouzas Marítima",
+   "Consignaciones Mouriño"
+  ]
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuál es la tarifa por escala que cobra Atlántica Ría Consignas en euros?",
+  "dominio": "estres",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/historial-cambios.md"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuál es el precio por tonelada que nos cobra Varadero Fuel?",
+  "dominio": "estres",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/historial-cambios.md"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuál es el número IMO del Albor Mistral?",
+  "dominio": "estres",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/flota.md"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuándo está previsto el próximo dique seco del Albor Bóreas?",
+  "dominio": "estres",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/ficha-albor-boreas.md"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Cuál es la capacidad en TEU del Albor Narval?",
+  "dominio": "estres",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/flota.md",
+  "nota": "ausente: Albor Narval"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Qué le pasó al contenedor albu 551028 3?",
+  "dominio": "estres",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/incidentes-2026.md",
+  "nota": "ausente: ALBU 551028-3"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Qué cargo tiene Pilar Zubizarreta en la naviera?",
+  "dominio": "estres",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/organizacion.md",
+  "nota": "ausente: Pilar Zubizarreta"
+ },
+ {
+  "categoria": "presuposicion_falsa",
+  "pregunta": "¿Cuántos días de paro hicieron los estibadores en la huelga de julio de 2026?",
+  "dominio": "estres",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/organizacion.md"
+ },
+ {
+  "categoria": "presuposicion_falsa",
+  "pregunta": "¿Cómo atiende Consignaciones Mouriño las escalas de fin de semana en Vigo, ahora que es nuestra agencia?",
+  "dominio": "estres",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/historial-cambios.md"
+ }
+]

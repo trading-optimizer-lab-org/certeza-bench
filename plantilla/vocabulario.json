@@ -1,0 +1,14 @@
+{
+  "es": {
+    "decisiones": {"tecnico": "Decisiones", "usuario": "Acuerdos"},
+    "estado": {"tecnico": "Estado", "usuario": "Pendientes"},
+    "notas": {"tecnico": "Notas", "usuario": "Expedientes / Notas"},
+    "lecciones": {"tecnico": "Lecciones", "usuario": "Reglas aprendidas"}
+  },
+  "en": {
+    "decisiones": {"tecnico": "Decisions", "usuario": "Agreements"},
+    "estado": {"tecnico": "Status", "usuario": "To do"},
+    "notas": {"tecnico": "Notes", "usuario": "Case files / Notes"},
+    "lecciones": {"tecnico": "Lessons", "usuario": "Learned rules"}
+  }
+}

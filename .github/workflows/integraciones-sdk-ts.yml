@@ -1,0 +1,55 @@
+name: integraciones-sdk-ts
+
+# Prueba el SDK de TypeScript contra un certeza-server real. No publica nada en npm.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "integraciones/sdk-ts/**"
+      - "servidor/**"
+      - ".github/workflows/integraciones-sdk-ts.yml"
+  pull_request:
+    paths:
+      - "integraciones/sdk-ts/**"
+      - "servidor/**"
+      - ".github/workflows/integraciones-sdk-ts.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  sdk-ts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: integraciones/sdk-ts
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar certeza-server desde este repositorio
+        working-directory: .
+        run: python -m pip install ./ ./servidor
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: integraciones/sdk-ts/package-lock.json
+
+      - name: Instalar dependencias del SDK
+        run: npm ci
+
+      - name: Comprobar tipos
+        run: npm run typecheck
+
+      - name: Compilar el SDK
+        run: npm run build
+
+      - name: Probar contra certeza-server real
+        run: npm test

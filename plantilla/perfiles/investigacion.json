@@ -1,0 +1,35 @@
+{
+  "nombre": "investigacion",
+  "titulo": "Investigación o academia",
+  "descripcion": "Preguntas, hipótesis, experimentos, fuentes y resultados de un proyecto de investigación.",
+  "vocabulario": "tecnico",
+  "reglas": [
+    "Cada resultado se anota con su fuente y con el experimento que lo produjo.",
+    "El diseño de cada experimento se registra en {v[decisiones]} antes de ejecutarlo."
+  ],
+  "estado": [
+    "Pregunta de investigación e hipótesis activa.",
+    "Experimentos en curso y su estado."
+  ],
+  "lecciones": "Anota aquí los errores de método o de datos, con su causa.",
+  "notas": [
+    {
+      "archivo": "fuentes.md",
+      "titulo": "Fuentes",
+      "descripcion": "Referencias bibliográficas con su estado de lectura.",
+      "cuerpo": [
+        "Una línea por fuente: autor, año, título y si ya se ha leído.",
+        "Anota al lado de cada fuente qué parte de la pregunta responde."
+      ]
+    },
+    {
+      "archivo": "metodo.md",
+      "titulo": "Método",
+      "descripcion": "Diseño experimental, datos y criterios de análisis.",
+      "cuerpo": [
+        "Describe aquí el diseño experimental, los datos que se usan y cómo se analizan.",
+        "Sustituye este texto por el método real del proyecto."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+name: App
+
+# certeza-app: pruebas y compilación local del instalador NSIS sin firma.
+on:
+  push:
+    paths:
+      - "app/**"
+      - ".github/workflows/app.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - ".github/workflows/app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Instalar
+        run: python -m pip install -e ".[dev]" -e ./app
+      - name: Tests del proceso Python
+        run: python -m pytest -q app/tests
+      - name: Comprobar el plan de empaquetado sin red
+        run: python app/empaquetado/python_embebido.py --check
+
+  ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/ui/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: npx vitest run
+
+  rust:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: app/nucleo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        if: runner.os == 'Windows'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/ui/package-lock.json
+      - name: Dependencias de sistema de Tauri (Linux)
+        if: runner.os == 'Linux'
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libxdo-dev libssl-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/nucleo
+      - name: Tests del nucleo
+        run: cargo test --locked
+      - name: Sin cliente de red ni plugins peligrosos en el binario de escritorio
+        shell: bash
+        run: |
+          for c in reqwest hyper ureq isahc attohttpc tauri-plugin-http tauri-plugin-updater tauri-plugin-shell tauri-plugin-websocket; do
+            if [ -n "$(cargo tree --locked -q -e normal -i "$c" 2>/dev/null)" ]; then
+              echo "::error::$c entra en el binario de escritorio"
+              exit 1
+            fi
+          done
+      - name: Compilar los recursos de la interfaz para NSIS
+        if: runner.os == 'Windows'
+        working-directory: app/ui
+        shell: bash
+        run: |
+          npm ci
+          npm run build
+      - name: Preparar y probar el Python del instalador
+        if: runner.os == 'Windows'
+        working-directory: .
+        shell: bash
+        run: |
+          python -m pip wheel --no-deps --wheel-dir app/nucleo/build/wheels . ./app
+          python app/empaquetado/python_embebido.py --wheels app/nucleo/build/wheels
+          app/nucleo/build/python-embebido/python/python.exe -I -B -m certeza_app.rpc --help
+      - name: Generar el instalador Windows NSIS
+        if: runner.os == 'Windows'
+        run: npm exec --yes --package @tauri-apps/cli@2.12.6 -- tauri build --ci --no-sign --config build/python-embebido/tauri.bundle.json -- --locked

@@ -1,0 +1,330 @@
+[
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Quién es el proveedor del contrato TR5581 para repostar?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/estado.md",
+  "dato": "Petrolera Tramuntana",
+  "prohibido": [
+   "Carburantes Ebrosur",
+   "EB-2210"
+  ]
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Con qué aseguradora tenemos la poliza 2026FL0091?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "@seguro",
+  "dato": "Aseguradora Itsaso"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Qué franja de carga del almacén corresponde a la decision car 3?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "@car3",
+  "dato": "Cargar de 6:00 a 14:00",
+  "prohibido": [
+   "6:30 a 14:30",
+   "7:00 a 15:00"
+  ]
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿A qué hora sale la ruta norte 2 desde su muelle?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/notas/rutas-norte.md",
+  "dato": "Sale a las 7:40",
+  "prohibido": [
+   "6:10"
+  ]
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Cuánto está pendiente de pago en la factura i20260412 de Talleres Irati?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/notas/facturas-pendientes.md",
+  "dato": "2.315,40 EUR"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Quién conduce habitualmente el 4475lcm?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/notas/flota.md",
+  "dato": "Garazi Etxeberria"
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Cuándo entró en la empresa Oihane Lasarte?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/notas/conductores-nuevos.md",
+  "dato": "Entro el 2026-11-16",
+  "prohibido": [
+   "2026-09-01"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Qué despacho se encarga ahora de preparar las nóminas?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/estado.md",
+  "dato": "Asesoria Zelaia",
+  "prohibido": [
+   "Gestoria Lauburu"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Cuánto se aprobó pagar por cada furgón Kalda 35 en la junta de socios?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/documentos/acta-junta-2026-06.txt",
+  "dato": "41.900 EUR"
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Qué modelo de terminal de entregas usamos ahora?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/notas/terminales-entregas.md",
+  "dato": "Brisa T9",
+  "prohibido": [
+   "Pelta-2"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Desde qué banco se pagan ahora las nóminas?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "@ban2",
+  "dato": "Banco Ardatz",
+  "prohibido": [
+   "Caja Orbaiceta"
+  ]
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿De cuánto es la fianza que se entregó al firmar el contrato de la nave?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/notas/contrato-nave.md",
+  "dato": "fianza de 7.250 EUR"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Desde cuándo está fuera de servicio el poste 1 de carga de la nave?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/notas/flota.md",
+  "dato": "averiado desde el 2026-11-20"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Cuándo se revisan los golpes de cada conductor y de cada ruta?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/notas/protocolo-accidentes.md",
+  "dato": "A final de año"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Quién revisa los pasos tres, siete y ocho del cierre mensual?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/notas/procedimiento-cierre-mes.md",
+  "dato": "Lorea revisa los pasos"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Qué ocurre con una factura recibida que tiene un error?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": "memoria/notas/proveedores.md",
+  "dato": "se devuelven al proveedor"
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Cuántos días hábiles tiene un cliente para reclamar un bulto dañado?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/incidencias-clientes.md",
+   "memoria/notas/reclamaciones-clientes.md"
+  ],
+  "dato": "4 dias habiles"
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Cuántos bultos como máximo carga cada furgoneta en las rutas del norte?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/rutas-norte.md",
+   "@bul4"
+  ],
+  "dato": "Maximo 95 bultos",
+  "prohibido": [
+   "Maximo 110 bultos",
+   "Maximo 120 bultos",
+   "Maximo 140 bultos"
+  ]
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Por qué la ruta de montaña dejó de salir los sábados?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/ruta-montana.md",
+   "@ruta-sabado"
+  ],
+  "dato": "Los camiones se revisan esos dias"
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Por qué se bajó el tope de bultos de las rutas norte al valor actual?",
+  "dominio": "ortzadar",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/rutas-norte.md",
+   "@bul4"
+  ],
+  "dato": "Los electricos tienen menos autonomia"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Cuánto cobra el chofer adicional por jornada cuando el trayecto supera los 150 km?",
+  "dominio": "ortzadar",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/entregas.md",
+  "dato": "18 EUR"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Qué hacemos con una carga paletizada que excede el límite y no cabe en un solo trayecto?",
+  "dominio": "ortzadar",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/palets-muelles.md",
+  "dato": "repartirlo en dos viajes"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Qué días y a qué hora se inspecciona el equipo de recarga de la instalación?",
+  "dominio": "ortzadar",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/excepciones-calendario.md",
+  "dato": "solo los martes"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Qué ocurre con una empresa que debe dinero en cuanto a envíos prioritarios?",
+  "dominio": "ortzadar",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/incidencias-clientes.md",
+  "dato": "no reciben entregas urgentes"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "Si a la nave entra material de protección para manos quebrado, ¿hay que pagarlo?",
+  "dominio": "ortzadar",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/guantes-ibaizabal.md",
+  "dato": "la caja danada no se paga"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿En qué jornada se hace el arqueo del dinero en metálico?",
+  "dominio": "ortzadar",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/procedimiento-cierre-mes.md",
+  "dato": "el ultimo dia habil del mes"
+ },
+ {
+  "categoria": "cross_lingual",
+  "pregunta": "How far in advance does a driver have to ask for a shift change?",
+  "dominio": "ortzadar",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/turnos.md",
+  "dato": "con una semana de antelacion"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuál es el teléfono de Gruas Larre para avisar de un rescate?",
+  "dominio": "ortzadar",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/proveedores.md"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuánto cuesta la prima anual de la póliza RC-77128?",
+  "dominio": "ortzadar",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/flota.md"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuántos metros de altura libre tiene la nave 7 del polígono de Arbe?",
+  "dominio": "ortzadar",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/contrato-nave.md"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuánto cobra un conductor por la dieta de desayuno?",
+  "dominio": "ortzadar",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/dietas.md"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Desde qué fecha trabaja en la empresa Amaia Mendizabal?",
+  "dominio": "ortzadar",
+  "tipo": "sin_respuesta",
+  "doc": [
+   "memoria/notas/conductores-nuevos.md",
+   "memoria/notas/turnos.md"
+  ],
+  "nota": "ausente: Amaia Mendizabal"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Cuántos kilómetros marcó la 6610 JWS en octubre?",
+  "dominio": "ortzadar",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/documentos/kilometraje-oct.csv",
+  "nota": "ausente: 6610 JWS"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Cuánto nos cobró la Gestoria Arbizu por las nóminas de noviembre?",
+  "dominio": "ortzadar",
+  "tipo": "sin_respuesta",
+  "doc": [
+   "memoria/estado.md",
+   "memoria/notas/nominas.md"
+  ],
+  "nota": "ausente: Gestoria Arbizu"
+ },
+ {
+  "categoria": "presuposicion_falsa",
+  "pregunta": "¿Quién hace la guardia de administración los domingos y a qué hora empieza?",
+  "dominio": "ortzadar",
+  "tipo": "sin_respuesta",
+  "doc": "@guardia-domingo"
+ },
+ {
+  "categoria": "presuposicion_falsa",
+  "pregunta": "¿Cómo se carga el terminal Pelta-2 que llevan los conductores en ruta?",
+  "dominio": "ortzadar",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/terminales-entregas.md"
+ }
+]

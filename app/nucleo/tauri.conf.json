@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "certeza",
+  "mainBinaryName": "certeza",
+  "version": "0.1.0",
+  "identifier": "io.github.owner.certeza",
+  "build": {
+    "frontendDist": "../ui/dist",
+    "devUrl": "http://localhost:5173"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "certeza",
+        "title": "certeza",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 500,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'",
+      "freezePrototype": true,
+      "pattern": {
+        "use": "isolation",
+        "options": {
+          "dir": "isolation"
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "OWNER",
+    "icon": ["icons/icon.png", "icons/icon.ico"],
+    "macOS": {
+      "entitlements": "../empaquetado/macos/entitlements.plist"
+    },
+    "linux": {
+      "deb": {
+        "desktopTemplate": "../empaquetado/linux/certeza.desktop"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Puerta Git de certeza para pre-commit (https://pre-commit.com). Sin LLM, sin red y sin dependencias.
+# Compara lo preparado para el commit con las decisiones vigentes de memoria/decisiones.jsonl.
+# "No esta claro" nunca bloquea; la puerta normal solo avisa y la estricta bloquea un conflicto inequivoco.
+- id: certeza-puerta
+  name: certeza puerta (decisiones vigentes)
+  description: Avisa si el cambio choca con una decision vigente de memoria/decisiones.jsonl. No bloquea.
+  entry: certeza-puerta
+  language: python
+  additional_dependencies: ["./puerta"]
+  pass_filenames: false
+  verbose: true
+  stages: [pre-commit]
+  minimum_pre_commit_version: "3.2.0"
+- id: certeza-puerta-estricta
+  name: certeza puerta estricta (decisiones vigentes)
+  description: Como certeza-puerta, pero un conflicto inequivoco con una decision vigente bloquea el commit.
+  entry: certeza-puerta --estricto
+  language: python
+  additional_dependencies: ["./puerta"]
+  pass_filenames: false
+  verbose: true
+  stages: [pre-commit]
+  minimum_pre_commit_version: "3.2.0"

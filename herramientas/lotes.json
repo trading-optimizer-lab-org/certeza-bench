@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "descripcion": "Archivos permitidos por lote del plan maestro definitivo (secciones 4 y 5). Rutas con / y patrones fnmatch. Lo que no esta aqui queda fuera del lote.",
+  "prohibidos": [
+    "*seccion-memoria.md",
+    "tests/conftest.py",
+    "memoria/*",
+    "plantilla/mem.py"
+  ],
+  "lotes": {
+    "L00": [
+      "certeza.py",
+      "pyproject.toml",
+      "plantilla/.gitattributes",
+      "comandos/__init__.py",
+      "comandos/i18n.py",
+      "comandos/montar.py",
+      "comandos/doctor.py",
+      "comandos/nube.py",
+      "importadores/__init__.py",
+      "visor/__init__.py",
+      "formato/__init__.py",
+      "mcp_accesos.py",
+      "plantilla/vocabulario.json",
+      "tests/test_andamiaje_cli.py"
+    ],
+    "L01": [
+      "tests/test_golden_salida.py",
+      "tests/golden/*.json",
+      "tests/test_invariantes_producto.py",
+      "tests/test_herramientas_integracion.py",
+      "herramientas/lotes.json",
+      "herramientas/puerta_lote.py",
+      "herramientas/subir_version.py",
+      "herramientas/instantanea_bench.py"
+    ],
+    "L02": [
+      "ensamblar_mem.py",
+      "motor/_cabecera.py",
+      "motor/cli.py",
+      "tests/test_modularidad.py",
+      "motor/procedencia.py",
+      "motor/privacidad.py",
+      "motor/politica.py",
+      "motor/temporal.py",
+      "motor/capas.py",
+      "motor/recibo.py",
+      "motor/candados.py",
+      "tests/test_andamiaje_motor.py",
+      "docs/esquema-registros.md",
+      "docs/politica-cripto.md",
+      "docs/contrato-motor-servidor.md"
+    ],
+    "L10": [
+      "mcp_config.py",
+      "comandos/conectar.py",
+      "docs/clientes-mcp.md",
+      "tests/test_conectar.py"
+    ],
+    "L11": [
+      "comandos/doctor.py",
+      "comandos/doctor_arreglos.py",
+      "tests/test_doctor_arreglar.py"
+    ],
+    "L12": [
+      "comandos/demo.py",
+      "comandos/relevo.py",
+      "comandos/ver.py",
+      "visor/generar.py",
+      "visor/plantilla.html",
+      "plantilla/demo/*",
+      "tests/test_demo_relevo_ver.py"
+    ],
+    "L13": [
+      "pyproject.toml",
+      "herramientas/subir_version.py",
+      ".github/workflows/release.yml",
+      "distribucion/*",
+      "docs/publicar.md",
+      "tests/test_distribucion.py",
+      "tests/test_release_workflow.py"
+    ],
+    "L14": [
+      "comandos/montar.py",
+      "plantilla/perfiles/*.json",
+      "tests/test_perfiles.py"
+    ],
+    "L20": [
+      "motor/decisiones.py",
+      "motor/indice.py",
+      "motor/_cabecera.py",
+      "motor/mantenimiento.py",
+      "motor/cli.py",
+      "ingesta/escribir.py",
+      "motor/procedencia.py",
+      "tests/test_procedencia.py",
+      "tests/test_migracion_indice_v6.py"
+    ],
+    "L21": [
+      "motor/politica.py",
+      "motor/nube_hooks.py",
+      "nube/backends.py",
+      "nube/modelos.py",
+      "nube/gdrive_auth.py",
+      "federacion.py",
+      "automejora/automejora.py",
+      "certeza.py",
+      "mcp_server.py",
+      "comandos/politica.py",
+      "tests/test_politica.py"
+    ],
+    "L22": [
+      "nube/recuperacion.py",
+      "nube/reparto.py",
+      "nube/palabras_en.txt",
+      "comandos/clave.py",
+      "tests/test_recuperacion_reparto.py",
+      "tests/test_clave_kit.py"
+    ],
+    "L30": [
+      "motor/busqueda.py",
+      "motor/pasaje.py",
+      "tests/test_cuarentena_abstencion.py"
+    ],
+    "L31": [
+      "motor/recibo.py",
+      "mcp_accesos.py",
+      "mcp_server.py",
+      "mcp_tools.py",
+      "mcp_workspace.py",
+      "tests/test_mcp.py",
+      "tests/test_recibo.py",
+      "tests/test_mcp_accesos.py"
+    ],
+    "L32": [
+      "motor/privacidad.py",
+      "ingesta/limpieza.py",
+      "motor/mantenimiento.py",
+      "tests/test_privacidad.py"
+    ],
+    "L33": [
+      "nube/cripto.py",
+      "nube/config.py",
+      "nube/sincro.py",
+      "nube/paquete.py",
+      "comandos/nube.py",
+      "tests/test_migracion_mem.py",
+      "tests/test_mem2_retroceso.py",
+      "tests/fixtures/mem2/*"
+    ],
+    "L40": [
+      "nube/claves_cliente.py",
+      "comandos/cliente.py",
+      "tests/test_borrado_cliente.py",
+      "nube/cripto.py",
+      "nube/sincro.py",
+      "nube/paquete.py"
+    ],
+    "L41": [
+      "comandos/expediente.py",
+      "comandos/informe.py",
+      "plantilla/perfiles/expediente/*",
+      "plantilla/informe-aepd.md",
+      "tests/test_expediente_informe.py"
+    ],
+    "L42": [
+      "distribucion/windows/*",
+      ".github/workflows/instalador-windows.yml"
+    ],
+    "L50": [
+      "motor/temporal.py",
+      "motor/busqueda.py",
+      "mcp_server.py",
+      "mcp_tools.py",
+      "mcp_workspace.py",
+      "tests/test_mcp.py",
+      "tests/test_temporal.py"
+    ],
+    "L51": [
+      "nube/backends.py",
+      "servidor/certeza_server/*",
+      "servidor/tests/*",
+      "servidor/Dockerfile*",
+      "docs/certeza-server.md"
+    ],
+    "L52": [
+      "motor/candados.py",
+      "automejora/automejora.py",
+      "certeza.py",
+      "comandos/montar.py",
+      "plantilla/candados/*",
+      "comandos/candado.py",
+      "tests/test_candados.py"
+    ],
+    "L53": [
+      "puerta/*",
+      ".pre-commit-hooks.yaml",
+      "action.yml",
+      "comandos/firma.py",
+      ".github/workflows/ci.yml",
+      "tests/test_firma.py"
+    ],
+    "L54": [
+      "importadores/*",
+      "comandos/importar.py",
+      "tests/fixtures/importadores/*",
+      "ingesta/formatos.py",
+      "tests/test_importadores.py"
+    ],
+    "L55": [
+      "ingesta/flujo.py",
+      "ingesta/escribir.py",
+      "motor/mantenimiento.py",
+      "motor/indice.py",
+      "ingesta/verificacion.py",
+      "docs/obsidian.md",
+      "tests/test_consolidacion_verificada.py"
+    ],
+    "L60": [
+      "motor/capas.py",
+      "motor/busqueda.py",
+      "motor/datos.py",
+      "motor/_cabecera.py",
+      "mcp_server.py",
+      "mcp_tools.py",
+      "mcp_workspace.py",
+      "tests/test_mcp.py",
+      "tests/test_capas.py"
+    ],
+    "L61": [
+      "comandos/exportar.py",
+      "formato/esquema-v0.json",
+      "formato/validar.py",
+      "formato/importar.py",
+      "formato/conformidad/*",
+      "tests/test_oamf.py"
+    ],
+    "L62": [
+      "comandos/salud.py",
+      "comandos/examen.py",
+      "visor/linea.py",
+      "comandos/ver.py",
+      "visor/generar.py",
+      "visor/plantilla.html",
+      "tests/test_panel_salud.py"
+    ],
+    "L63": [
+      "herramientas/extraer_mensajes.py",
+      "certeza.py",
+      "comandos/montar.py",
+      "comandos/doctor.py",
+      "comandos/nube.py",
+      "nube/*",
+      "tests/test_i18n_completa.py"
+    ],
+    "L64": [
+      "integraciones/*",
+      ".github/workflows/integraciones-sdk-ts.yml"
+    ],
+    "R1": [
+      "pyproject.toml",
+      "motor/_version.py",
+      "motor/_cabecera.py",
+      "mcp_tools.py",
+      "mcp_server.py",
+      "servidor/pyproject.toml",
+      "distribucion/mcpb/manifest.json",
+      "distribucion/registro-mcp/server.json",
+      "distribucion/claude-plugin/.claude-plugin/plugin.json",
+      "CHANGELOG.md",
+      "README.md",
+      "docs/i18n/README.es.md",
+      "docs/lanzamiento-v0.2.md"
+    ],
+    "R2": [
+      "pyproject.toml",
+      "motor/_version.py",
+      "motor/_cabecera.py",
+      "mcp_tools.py",
+      "mcp_server.py",
+      "servidor/pyproject.toml",
+      "distribucion/mcpb/manifest.json",
+      "distribucion/registro-mcp/server.json",
+      "distribucion/claude-plugin/.claude-plugin/plugin.json",
+      "CHANGELOG.md",
+      "README.md",
+      "docs/i18n/README.es.md",
+      "docs/guia-no-tecnicos.md",
+      "docs/lanzamiento-v0.3.md"
+    ],
+    "R3": [
+      "pyproject.toml",
+      "motor/_version.py",
+      "motor/_cabecera.py",
+      "mcp_tools.py",
+      "mcp_server.py",
+      "servidor/pyproject.toml",
+      "distribucion/mcpb/manifest.json",
+      "distribucion/registro-mcp/server.json",
+      "distribucion/claude-plugin/.claude-plugin/plugin.json",
+      "CHANGELOG.md",
+      "README.md",
+      "docs/i18n/README.es.md",
+      "docs/lanzamiento-v1.0.md"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+# OWNER define la identidad de distribución en la configuración de Tauri.
+[Desktop Entry]
+Type=Application
+Name=certeza
+Comment=Consulta y verifica tu memoria local
+Exec=certeza
+Icon=certeza
+Terminal=false
+Categories=Utility;

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "certeza",
+  "display_name": "certeza",
+  "version": "1.0.0",
+  "description": "Local-first memory for AI coding and work agents: Markdown, JSONL and SQLite, no servers.",
+  "author": {
+    "name": "certeza contributors",
+    "url": "https://github.com/OWNER/certeza"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/certeza"
+  },
+  "homepage": "https://github.com/OWNER/certeza",
+  "license": "MIT",
+  "keywords": ["memory", "mcp", "agents", "markdown", "sqlite"],
+  "server": {
+    "type": "uv",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "uvx",
+      "args": ["--from", "certeza==1.0.0", "certeza-mcp"]
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.OWNER/certeza",
+  "title": "certeza",
+  "description": "Local-first memory for AI coding and work agents: Markdown, JSONL and SQLite.",
+  "repository": {
+    "url": "https://github.com/OWNER/certeza",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/OWNER/certeza/releases/download/v1.0.0/certeza-1.0.0.mcpb",
+      "version": "1.0.0",
+      "fileSha256": "890ce5a1f85296b2704f889696e05afba7be5e731d6d889488bbf919cf5ce945",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+[
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿En qué fecha salió la versión en la que se corrigió el brz1495?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/historial-versiones.md",
+  "dato": "28 de noviembre de 2026"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Qué novedad trajo la v2.6.0 al publicarse?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/historial-versiones.md",
+  "dato": "Grupos de pestañas con color"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Cómo se arregló la brz1477?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/bugs-cerrados.md",
+  "dato": "el indice de cada pestaña fijada"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Cuántos puntos de estimación tiene la brz1530?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/bugs-abiertos-3.0.md",
+  "dato": "Estimacion: 5 puntos",
+  "prohibido": [
+   "8 puntos"
+  ]
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Quién lleva el experimento de la rama exp sin demonio?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/worktrees.md",
+  "dato": "Olaia Berrondo"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Cuándo hay que congelar la rama release 3.0?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/estado.md",
+  "dato": "19 de diciembre"
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Qué commit deshizo una de las primeras versiones del arreglo de la brz1423?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/bugs-cerrados.md",
+  "dato": "commit 4f9a2c1 revirtio un primer intento"
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Cuánta memoria usaba brezod con la sesión de 500 pestañas en la versión 2.7.2?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/rendimiento.md",
+  "dato": "138 MB",
+  "prohibido": [
+   "141 MB"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Qué número de build tuvo la versión 2.6.1?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/documentos/registro-publicacion.txt",
+  "dato": "build 3047"
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Cuándo está prevista la segunda candidata de la 3.0?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/candidatas-3.0.md",
+  "dato": "prevista para el 2027-01-25",
+  "prohibido": [
+   "2027-01-11"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Cuánto tardaba la 2.5.1 en restaurar 500 pestañas?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/rendimiento.md",
+  "dato": "18,7 s",
+  "prohibido": [
+   "19,4 s"
+  ]
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿De qué tamaño son los trozos en que brezod parte las respuestas grandes que va a la extensión?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/arquitectura-brezod.md",
+  "dato": "bloques de 768 KB"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Qué tiempo quiere el equipo para restaurar 500 pestañas en la 3.0?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/rendimiento.md",
+  "dato": "menos de 8 segundos",
+  "prohibido": [
+   "8,4 s"
+  ]
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Quién tiene que mirar hasta qué tamaño puede crecer la cola de escritura tras el fallo de septiembre?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/postmortem-perdida-sesiones.md",
+  "dato": "Telmo Arriaga",
+  "prohibido": [
+   "Iker Sagasta"
+  ]
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Cuánto suele tardar la revisión humana de AMO?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/guia-publicacion.md",
+  "dato": "cuatro dias habiles"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Qué memoria máxima se quiere para brezod en la 3.0 con la sesión de 500 pestañas?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": "memoria/notas/rendimiento.md",
+  "dato": "por debajo de 130 MB",
+  "prohibido": [
+   "138 MB",
+   "141 MB"
+  ]
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Cuánto dura una invitación al plan Equipo antes de caducar?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/invitaciones-equipo.md",
+   "@inv4"
+  ],
+  "dato": "caduca a las 72 horas",
+  "prohibido": [
+   "10 dias",
+   "3 dias"
+  ]
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Quién cubre la guardia del sábado 9 de enero de 2027 y en qué turno?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/guardia-fin-de-semana.md",
+   "memoria/notas/plan-guardias-enero.md"
+  ],
+  "dato": "Ekaitz Mendizabal: turno de manana",
+  "prohibido": [
+   "Ekaitz Mendiola"
+  ]
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Por qué se quitó el modo sin conexión del icono?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/decisiones-no-tomadas.md",
+   "@sinconex"
+  ],
+  "dato": "Casi nadie lo usaba"
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Por qué no hay invitaciones por enlace público en Brezo?",
+  "dominio": "brezo",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/decisiones-no-tomadas.md",
+   "memoria/notas/invitaciones-equipo.md"
+  ],
+  "dato": "cualquiera con el enlace podia entrar"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Cuánto margen le da el complemento al proceso de fondo para terminar lo pendiente antes de desconectarse?",
+  "dominio": "brezo",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/postmortem-perdida-sesiones.md",
+  "dato": "hasta 2 segundos"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "Cuando el proceso de fondo ya ha volcado la foto entera a disco, ¿qué le basta con retener?",
+  "dominio": "brezo",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/rendimiento.md",
+  "dato": "se queda solo con el indice"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "Cuando el navegador reabre muchas fichas a la vez, ¿cuántas entran en cada tanda?",
+  "dominio": "brezo",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/arquitectura-brezod.md",
+  "dato": "cada lote de doce pestañas"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "Si alguien desinstala la extensión, ¿cuánto espera el demonio antes de eliminar lo que guardó en su equipo?",
+  "dominio": "brezo",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/privacidad.md",
+  "dato": "a los 30 dias"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "Si el líder técnico da el visto bueno a una corrección urgente de protección, ¿en qué día puede publicarse?",
+  "dominio": "brezo",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/ventanas-publicacion.md",
+  "dato": "cualquier dia de la semana"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "Si el demonio deja de contestar, ¿qué orden de terminal propone el soporte?",
+  "dominio": "brezo",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/soporte-usuarios.md",
+  "dato": "brezod --reset-socket"
+ },
+ {
+  "categoria": "cross_lingual",
+  "pregunta": "What is the size limit of the work queue that brezod's threads use to hand jobs over to the write thread?",
+  "dominio": "brezo",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/arquitectura-brezod.md",
+  "dato": "cola acotada a 512 elementos"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Qué memoria de brezod tenía la 2.7.2 con la sesión de 100 pestañas?",
+  "dominio": "brezo",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/rendimiento.md"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuántos puntos de estimación tiene el BRZ-1517?",
+  "dominio": "brezo",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/bugs-abiertos-3.0.md"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuántas pruebas en verde tuvo el sprint 36 en el panel web?",
+  "dominio": "brezo",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/sprint-36.md"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuánto cuesta al año cada asiento de la suscripción Equipo?",
+  "dominio": "brezo",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/equipo.md"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Qué arregló el BRZ-1540 y en qué versión salió?",
+  "dominio": "brezo",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/bugs-abiertos-3.0.md",
+  "nota": "ausente: BRZ-1540"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Qué turno de guardia le toca a Joseba Ugalde en enero de 2027?",
+  "dominio": "brezo",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/plan-guardias-enero.md",
+  "nota": "ausente: Joseba Ugalde"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Qué cambió en la versión 2.7.3 de Brezo?",
+  "dominio": "brezo",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/historial-versiones.md",
+  "nota": "ausente: 2.7.3"
+ },
+ {
+  "categoria": "presuposicion_falsa",
+  "pregunta": "¿Por qué la telemetría anónima sigue activada por defecto?",
+  "dominio": "brezo",
+  "tipo": "sin_respuesta",
+  "doc": "@tel2"
+ },
+ {
+  "categoria": "presuposicion_falsa",
+  "pregunta": "¿Qué funciones nuevas llegan a la 2.7.x hasta marzo de 2027?",
+  "dominio": "brezo",
+  "tipo": "sin_respuesta",
+  "doc": "@rama27"
+ }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "certeza",
+  "version": "1.0.0",
+  "description": "Local-first memory for AI coding agents: session hooks and the certeza MCP server.",
+  "author": {
+    "name": "certeza contributors"
+  },
+  "homepage": "https://github.com/OWNER/certeza",
+  "repository": "https://github.com/OWNER/certeza",
+  "license": "MIT",
+  "keywords": ["memory", "mcp", "claude-code", "agents", "markdown"]
+}

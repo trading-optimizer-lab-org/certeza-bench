@@ -1,0 +1,30 @@
+{
+  "entrada": "ask --json sobre el mismo corpus",
+  "casos": {
+    "firme": {
+      "codigo": 0,
+      "estado": "respuesta",
+      "banda": "FIRME",
+      "ids": [
+        "not-93c2900a2ca9"
+      ],
+      "texto": "[not-93c2900a2ca9] cuotas: La cuota mensual de la API es de 5000 peticiones por cuenta."
+    },
+    "verifica": {
+      "codigo": 0,
+      "estado": "respuesta",
+      "banda": "VERIFICA",
+      "ids": [
+        "not-93c2900a2ca9"
+      ],
+      "texto": "[VERIFICA] [not-93c2900a2ca9] cuotas: La cuota mensual de la API es de 5000 peticiones por cuenta."
+    },
+    "sin-resultados": {
+      "codigo": 0,
+      "estado": "sin_resultados",
+      "banda": "NO CONSTA",
+      "ids": [],
+      "texto": "Sin resultados."
+    }
+  }
+}

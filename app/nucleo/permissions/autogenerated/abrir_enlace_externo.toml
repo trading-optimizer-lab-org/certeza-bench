@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-abrir-enlace-externo"
+description = "Enables the abrir_enlace_externo command without any pre-configured scope."
+commands.allow = ["abrir_enlace_externo"]
+
+[[permission]]
+identifier = "deny-abrir-enlace-externo"
+description = "Denies the abrir_enlace_externo command without any pre-configured scope."
+commands.deny = ["abrir_enlace_externo"]

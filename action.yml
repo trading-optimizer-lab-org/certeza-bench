@@ -1,0 +1,55 @@
+name: certeza puerta
+description: Compara el diff de un pull request con las decisiones vigentes de memoria/decisiones.jsonl. Sin LLM ni red.
+author: certeza contributors
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  estricto:
+    description: "true para que un conflicto inequivoco haga fallar el paso. 'No esta claro' nunca falla."
+    required: false
+    default: "false"
+  base:
+    description: Commit base (por defecto, la base del pull request o el commit anterior del push).
+    required: false
+    default: ""
+  head:
+    description: Commit a revisar (por defecto, la cabeza del pull request o el commit del push).
+    required: false
+    default: ""
+
+outputs:
+  estado:
+    description: ok, duda o conflicto.
+    value: ${{ steps.puerta.outputs.estado }}
+
+runs:
+  using: composite
+  steps:
+    - id: puerta
+      shell: bash
+      env:
+        PUERTA_ESTRICTO: ${{ inputs.estricto }}
+        PUERTA_BASE: ${{ inputs.base || github.event.pull_request.base.sha || github.event.before }}
+        PUERTA_HEAD: ${{ inputs.head || github.event.pull_request.head.sha || github.sha }}
+        PUERTA_DIR: ${{ github.action_path }}/puerta
+      run: |
+        # Los valores llegan por variables de entorno, nunca pegados en el guion.
+        PY="$(command -v python3 || command -v python)"
+        if [ -z "$PUERTA_BASE" ] || [ -z "${PUERTA_BASE//0/}" ]; then
+          echo "certeza puerta: sin commit base; no hay nada que comparar."
+          echo "estado=ok" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        # Un checkout corto no tiene la base ni el ancestro comun: se trae la historia (solo git, no la puerta).
+        if ! git merge-base "$PUERTA_BASE" "$PUERTA_HEAD" > /dev/null 2>&1; then
+          git fetch --no-tags --quiet --unshallow origin 2> /dev/null || git fetch --no-tags --quiet origin "$PUERTA_BASE" || true
+        fi
+        args=(--rango "$PUERTA_BASE...$PUERTA_HEAD" --github)
+        if [ "$PUERTA_ESTRICTO" = "true" ]; then
+          args+=(--estricto)
+        fi
+        # -I (modo aislado) y la ruta del archivo, nunca `-m`: la carpeta actual es la copia del pull request y con
+        # `-m` un certeza_puerta/ o un json.py suyo se ejecutaria en lugar de la puerta.
+        "$PY" -I "$PUERTA_DIR/certeza_puerta/__main__.py" "${args[@]}"

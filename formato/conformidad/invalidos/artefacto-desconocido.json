@@ -1,0 +1,165 @@
+{
+ "$schema": "urn:oamf:esquema:v0.1",
+ "oamf_version": "0.1",
+ "generador": {
+  "nombre": "ejemplo",
+  "version": "1.0"
+ },
+ "creado": "2026-12-11T09:30:00Z",
+ "proyecto": {
+  "nombre": "proyecto-ejemplo",
+  "configuracion": {
+   "privacidad": "privado"
+  }
+ },
+ "filtros": {
+  "cuarentena": "incluida",
+  "secretos": "ninguno"
+ },
+ "artefactos": {
+  "estado": {
+   "contenido": "# estado\n\nSiguiente: medir.\n",
+   "sha256": "9988e565de2035c9e2859b6bc58d18e656a3a760b758fa9e5e13f9182a8025b0"
+  },
+  "lecciones": {
+   "contenido": "# lecciones\n- 2026-12-08: leccion.\r\n",
+   "sha256": "4cbf81ade5ac61155af4cb991f1de565ee8e2ff2a36a4e4bb2919c8d8e1060d4"
+  },
+  "pendientes": {
+   "contenido": "",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "decisiones": {
+   "registros": [
+    {
+     "id": "dec-0a1b2c3d4e5f",
+     "date": "2026-11-02",
+     "title": "Base de datos",
+     "decision": "Usar SQLite",
+     "discarded": "Postgres",
+     "why": "Sin servidor",
+     "body": "- Decisión: Usar SQLite",
+     "status": "active",
+     "supersedes": "",
+     "verified_commit": "",
+     "referenced_paths": [
+      "motor/indice.py"
+     ],
+     "procedencia": {
+      "autor": "ana",
+      "agente": "",
+      "modelo": "",
+      "canal": "consola"
+     }
+    },
+    {
+     "id": "dec-1a2b3c4d5e6f",
+     "date": "2026-11-20",
+     "title": "Base de datos",
+     "decision": "SQLite con WAL",
+     "discarded": "",
+     "why": "Concurrencia",
+     "body": "- Decisión: SQLite con WAL\n- Responde a: que base usamos",
+     "status": "active",
+     "supersedes": "dec-0a1b2c3d4e5f",
+     "verified_commit": "",
+     "referenced_paths": [],
+     "responde_a": "que base usamos"
+    },
+    {
+     "id": "dec-2a3b4c5d6e7f",
+     "date": "2026-12-01",
+     "title": "Idioma",
+     "decision": "Espanol",
+     "status": "active",
+     "supersedes": "",
+     "confianza": "cuarentena",
+     "procedencia": {
+      "autor": "",
+      "agente": "bot",
+      "modelo": "m1",
+      "canal": "mcp"
+     }
+    },
+    {
+     "id": "dec-2a3b4c5d6e7f",
+     "date": "2026-12-01",
+     "title": "Idioma",
+     "decision": "Espanol",
+     "status": "active",
+     "supersedes": "",
+     "confianza": "verificada",
+     "procedencia": {
+      "autor": "",
+      "agente": "bot",
+      "modelo": "m1",
+      "canal": "mcp"
+     },
+     "confirmacion": {
+      "por": "ana",
+      "fecha": "2026-12-02"
+     }
+    },
+    {
+     "id": "dec-3a4b5c6d7e8f",
+     "date": "2026-12-03",
+     "title": "Prueba",
+     "decision": "Borrar",
+     "status": "active",
+     "supersedes": ""
+    },
+    {
+     "id": "dec-3a4b5c6d7e8f",
+     "date": "2026-12-03",
+     "title": "Prueba",
+     "decision": "Borrar",
+     "status": "anulada",
+     "supersedes": "",
+     "anulada": "error de tecleo",
+     "extension_x": {
+      "desconocido": true
+     }
+    }
+   ],
+   "sha256": "824a6a3bcaa2ed53a6ae1699520870b771ed46dd841d0c001d114791354fd8b5"
+  },
+  "notas": [
+   {
+    "ruta": "db.md",
+    "propiedades": {
+     "confirmada": "2026-12-10",
+     "fuente": "reunion",
+     "autor": "ana",
+     "tags": [
+      "db",
+      "[[sqlite]]"
+     ],
+     "descripcion": "texto largo en bloque"
+    },
+    "confianza": "verificada",
+    "contenido": "---\nconfirmada: 2026-12-10\nfuente: reunion\nautor: ana\ntags:\n  - db\n  - \"[[sqlite]]\"\ndescripcion: >\n  texto largo\n  en bloque\n---\n# Nota\n\nCuerpo literal con `codigo` y U+2028: fin\n",
+    "sha256": "4469b3a458a4242e91801e17010e1ac89aa774e0cf5bcf46060febc00529d9a5"
+   },
+   {
+    "ruta": "importados/codex-x-abc.md",
+    "propiedades": {
+     "confianza": "cuarentena",
+     "agente": "bot"
+    },
+    "confianza": "cuarentena",
+    "contenido": "﻿---\r\nconfianza: cuarentena\r\nagente: bot\r\n---\r\nImportada con CRLF y BOM\r\n",
+    "sha256": "2e59f8c8cfc29518f70654741a5ba35e48be4019db2a4eff780c23b55da17214"
+   },
+   {
+    "ruta": "MEMORY.md",
+    "propiedades": {},
+    "confianza": "verificada",
+    "contenido": "Sin encabezado.\n",
+    "sha256": "9724be98d16b6c664657c6887655d14b4c7e7723732cb03bc89c865e229c7cd7"
+   }
+  ],
+  "claves": {
+   "x": 1
+  }
+ }
+}

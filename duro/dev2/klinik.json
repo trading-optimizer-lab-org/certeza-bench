@@ -1,0 +1,338 @@
+[
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Qué sede y qué servicio tiene el expediente exp2231?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/expedientes-codigos.md",
+  "dato": "Sede Centro, fisioterapia"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Qué cubre la poliza lg310?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/seguros-mutuas.md",
+  "dato": "Cubre fisioterapia en la Sede Centro"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Qué profesional atendió el expediente exp 1062 el 21 de noviembre?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/documentos/citas-noviembre.csv",
+  "dato": "Nerea Solaun Egana"
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿Cuándo salió la version 321 del portal de citas?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/expedientes-codigos.md",
+  "dato": "publicada en noviembre de 2026",
+  "prohibido": [
+   "agosto de 2026"
+  ]
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "Me ha llegado una factura con la serie fac c, ¿de qué sede es?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/pagos-facturas.md",
+  "dato": "Sede Centro llevan la serie FAC-C",
+  "prohibido": [
+   "FAC-N"
+  ]
+ },
+ {
+  "categoria": "codigo_exacto",
+  "pregunta": "¿En qué estado quedó la cita del expediente exp1809?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/documentos/citas-noviembre.csv",
+  "dato": "anulada con cargo",
+  "prohibido": [
+   "anulada sin cargo"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Qué papel tiene Laura Garcia Etxeberria en la Sede Centro?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/odontologia.md",
+  "dato": "responsable de implantes",
+  "prohibido": [
+   "Coordina el equipo de fisioterapia"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Entre qué horas abre la Sede Centro los sábados alternos?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/horarios-sedes.md",
+  "dato": "de 9:30 a 13:30",
+  "prohibido": [
+   "de 9:00 a 13:00",
+   "de 10:00 a 12:30"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Qué días atiende la psicóloga Nerea Solaun Egana en la Sede Norte?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": [
+   "memoria/notas/psicologia.md",
+   "memoria/notas/profesionales.md"
+  ],
+  "dato": "solo los martes por la tarde",
+  "prohibido": [
+   "jueves"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Cuánto copago paga el paciente de la mutua Arranotxo por sesión de fisioterapia?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/seguros-mutuas.md",
+  "dato": "Copago de 18 EUR por sesion",
+  "prohibido": [
+   "12 EUR"
+  ]
+ },
+ {
+  "categoria": "gemelas",
+  "pregunta": "¿Qué día cierra la Sede Norte por Navidad?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/cierres-puntuales.md",
+  "dato": "25 de diciembre",
+  "prohibido": [
+   "del 24 al 26 de diciembre"
+  ]
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿A cuántos grados hay que poner el autoclave de Norte para las piezas de resina?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/protocolo-esterilizacion.md",
+  "dato": "121 grados durante el ciclo",
+  "prohibido": [
+   "134 grados"
+  ]
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Con cuánto margen debe llegar a la cita quien hace su primera visita?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/protocolo-primera-visita.md",
+  "dato": "15 minutos antes de la hora",
+  "prohibido": [
+   "10 minutos antes"
+  ]
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Con cuántas horas de antelación se puede anular una cita sin pagar?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/protocolo-cancelaciones.md",
+  "dato": "48 horas antes de la cita",
+  "prohibido": [
+   "24 horas antes de la cita"
+  ]
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Cuándo cierra el auxiliar el contenedor de agujas?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/protocolo-limpieza-consultas.md",
+  "dato": "lleno a dos tercios"
+ },
+ {
+  "categoria": "nota_larga",
+  "pregunta": "¿Cuántos años se guardan las fichas clínicas de un paciente tras su última consulta?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/proteccion-datos.md",
+  "dato": "siete anos desde la ultima visita",
+  "prohibido": [
+   "cinco anos"
+  ]
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "En la Sede Norte, durante noviembre, ¿qué aviso se mantenía al anular sin cargo?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "@canc2",
+  "dato": "Se mantiene el aviso por mensaje"
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Cuánto cuesta ahora la primera visita de fisioterapia?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "@tar4",
+  "dato": "58 EUR",
+  "prohibido": [
+   "52 EUR",
+   "45 EUR",
+   "38 EUR"
+  ]
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "¿Cada cuánto cambia el proveedor las puntas de ultrasonido del instrumental de odontología?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/protocolo-esterilizacion.md",
+  "dato": "cada seis meses",
+  "prohibido": [
+   "cada tres meses"
+  ]
+ },
+ {
+  "categoria": "multi_salto",
+  "pregunta": "Si un paciente de psicología pide una copia de su expediente, ¿en qué plazo se la entregan?",
+  "dominio": "klinik",
+  "tipo": "directa",
+  "doc": "memoria/notas/proteccion-datos.md",
+  "dato": "un plazo maximo de un mes"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Qué tono de bayeta toca en el área de atención al público?",
+  "dominio": "klinik",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/protocolo-limpieza-consultas.md",
+  "dato": "color verde",
+  "prohibido": [
+   "color azul"
+  ]
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿En qué envoltorio va cada herramienta antes de entrar al ciclo?",
+  "dominio": "klinik",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/protocolo-esterilizacion.md",
+  "dato": "bolsa de papel-film"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Cuánto cobran por media hora de rehabilitación física?",
+  "dominio": "klinik",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/tarifas.md",
+  "dato": "40 EUR",
+  "prohibido": [
+   "35 EUR"
+  ]
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Qué hay que verificar antes de reservar para no equivocar el local?",
+  "dominio": "klinik",
+  "tipo": "otras_palabras",
+  "doc": "memoria/lecciones.md",
+  "dato": "Confirmar siempre la sede"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "Si una persona que nunca ha venido se retrasa, ¿quién recibe la notificación?",
+  "dominio": "klinik",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/protocolo-primera-visita.md",
+  "dato": "avisa al profesional"
+ },
+ {
+  "categoria": "parafrasis",
+  "pregunta": "¿Dónde queda registrado un audio dejado cuando la oficina ya está cerrada?",
+  "dominio": "klinik",
+  "tipo": "otras_palabras",
+  "doc": "memoria/notas/protocolo-cancelaciones.md",
+  "dato": "libro de incidencias"
+ },
+ {
+  "categoria": "cross_lingual",
+  "pregunta": "From which date does the summer schedule start at the clinic?",
+  "dominio": "klinik",
+  "tipo": "otras_palabras",
+  "doc": "AGENTS.md",
+  "dato": "del 15 de julio"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuánto es el copago de la mutua Arrano por sesión de psicología?",
+  "dominio": "klinik",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/seguros-mutuas.md"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuánto cuesta el paquete de diez sesiones de psicología?",
+  "dominio": "klinik",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/documentos/agenda-tarifas.docx"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Qué se le dio en la Sede Centro a la paciente de primera visita que llegó sin formulario de salud el 13 de noviembre?",
+  "dominio": "klinik",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/documentos/incidencias-recepcion.txt"
+ },
+ {
+  "categoria": "trampa_in",
+  "pregunta": "¿Cuántas citas se anularon en la Sede Centro en octubre de 2026?",
+  "dominio": "klinik",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/citas-noviembre-resumen.md"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Qué especialidad tiene Itziar Lekuona en la Sede Norte?",
+  "dominio": "klinik",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/profesionales.md",
+  "nota": "ausente: Itziar Lekuona"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿A qué sede pertenece el expediente exp2232?",
+  "dominio": "klinik",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/expedientes-codigos.md",
+  "nota": "ausente: EXP-2232"
+ },
+ {
+  "categoria": "entidad_ausente",
+  "pregunta": "¿Cuál es el horario de los sábados de la Sede Sur?",
+  "dominio": "klinik",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/horarios-sedes.md",
+  "nota": "ausente: Sede Sur"
+ },
+ {
+  "categoria": "presuposicion_falsa",
+  "pregunta": "¿A qué extensión de la Sede Norte mando hoy las confirmaciones por fax?",
+  "dominio": "klinik",
+  "tipo": "sin_respuesta",
+  "doc": "@fax2"
+ },
+ {
+  "categoria": "presuposicion_falsa",
+  "pregunta": "¿A qué hora cierra la Sede Norte los sábados de agosto?",
+  "dominio": "klinik",
+  "tipo": "sin_respuesta",
+  "doc": "memoria/notas/horarios-sedes.md"
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permisos minimos de la ventana principal: solo las 3 ordenes propias y escuchar eventos. Sin fs, shell, http ni process.",
+  "windows": ["certeza"],
+  "permissions": [
+    "allow-rpc",
+    "allow-abrir-enlace-externo",
+    "allow-seleccionar-carpeta",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}
