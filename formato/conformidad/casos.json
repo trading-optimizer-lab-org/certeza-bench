@@ -1,0 +1,41 @@
+{
+ "validos": [
+  "completo.json",
+  "decisiones-texto-original.json",
+  "minimo.json",
+  "vacio-con-nulos.json"
+ ],
+ "invalidos": {
+  "artefacto-desconocido.json": "campo_desconocido",
+  "canal-desconocido.json": "canal_desconocido",
+  "ciclo-supersedes-propio.json": "ciclo_supersedes",
+  "ciclo-supersedes.json": "ciclo_supersedes",
+  "confianza-desconocida.json": "confianza_desconocida",
+  "confianza-nota-desconocida.json": "confianza_desconocida",
+  "configuracion-con-ruta.json": "campo_desconocido",
+  "confirmacion-fecha-invalida.json": "fecha_invalida",
+  "creado-invalido.json": "fecha_invalida",
+  "decision-sin-id.json": "falta_campo",
+  "estado-desconocido.json": "estado_desconocido",
+  "falta-artefactos.json": "falta_campo",
+  "falta-generador.json": "falta_campo",
+  "falta-version.json": "falta_campo",
+  "fecha-invalida.json": "fecha_invalida",
+  "huella-alterada.json": "huella",
+  "huella-decisiones-alterada.json": "huella",
+  "nota-sin-contenido.json": "falta_campo",
+  "procedencia-campo-desconocido.json": "campo_desconocido",
+  "propiedades-no-coinciden.json": "propiedades",
+  "ruta-absoluta.json": "ruta_peligrosa",
+  "ruta-barra-invertida.json": "ruta_peligrosa",
+  "ruta-no-md.json": "ruta_peligrosa",
+  "ruta-repetida.json": "ruta_repetida",
+  "ruta-reservada-windows.json": "ruta_peligrosa",
+  "ruta-traversal-interna.json": "ruta_peligrosa",
+  "ruta-traversal.json": "ruta_peligrosa",
+  "ruta-unidad-windows.json": "ruta_peligrosa",
+  "supersedes-inexistente.json": "supersedes_inexistente",
+  "texto-original-incoherente.json": "texto_original",
+  "version-incompatible.json": "version_incompatible"
+ }
+}

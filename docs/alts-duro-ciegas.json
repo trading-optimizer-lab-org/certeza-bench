@@ -1,0 +1,1626 @@
+{
+  "trbajo campo navara anualidad 2": [
+    "navara anualidad 2 trabajo de campo",
+    "¿Qué trabajo de campo se hizo en navara en la anualidad 2?"
+  ],
+  "¿Qué clientes tienen cláusula reefer en el contrato?": [
+    "clientes con cláusula reefer en el contrato",
+    "¿Qué clientes tienen una cláusula sobre contenedores reefer en su contrato?"
+  ],
+  "what is the maximum weight allowed on one pallet at bay 2": [
+    "max weight per pallet bay 2",
+    "Which is the highest weight a single pallet may have at bay 2?"
+  ],
+  "en que version se arreglo la perdida de sesiones al cerrar Firefox": [
+    "versión arreglo pérdida sesiones cerrar Firefox",
+    "¿En qué versión se corrigió el problema de pérdida de sesiones al cerrar Firefox?"
+  ],
+  "tengo 7 dias para mandar el parte amistoso": [
+    "plazo 7 días parte amistoso",
+    "Cuento con 7 días para mandar el parte amistoso."
+  ],
+  "cuanto vale el paquete de 4 sesiones de psico": [
+    "precio paquete 4 sesiones psico",
+    "¿Cuánto cuesta el paquete de 4 sesiones de psicología?"
+  ],
+  "condiciones de pago de los neumaticos": [
+    "pago neumáticos condiciones",
+    "¿Cuáles son las condiciones de pago de los neumáticos?"
+  ],
+  "oye perdona que el otro dia me comentaron algo de la segunda candidata de la 3.0 y no me acuerdo bien, creo que alguien dijo que el paquete pesaba bastante mas que el de la primera, pero no se si es verdad, cuanto pesa el paquete de la candidata 3.0-rc2": [
+    "peso paquete candidata 3.0-rc2",
+    "¿Cuánto pesa el paquete de la segunda candidata de la 3.0, la 3.0-rc2?"
+  ],
+  "¿Cuántos días de baja tuvo el estibador que se cortó con un fleje en Sagunto?": [
+    "días de baja estibador cortó fleje Sagunto",
+    "¿Cuántos días de baja acumuló el estibador que se cortó con un fleje en Sagunto?"
+  ],
+  "se puede desplegar un viernes en produccion": [
+    "desplegar en producción un viernes permitido",
+    "¿Está permitido hacer un despliegue en producción en viernes?"
+  ],
+  "¿Por qué se canceló el servicio Bilbao-Valencia?": [
+    "motivo cancelación servicio Bilbao-Valencia",
+    "¿Cuál fue la razón por la que se canceló el servicio Bilbao-Valencia?"
+  ],
+  "cuantas entrevistas se hicieron en Soria este ano": [
+    "número entrevistas Soria este año",
+    "¿Cuántas entrevistas se realizaron en Soria durante este año?"
+  ],
+  "la telemetria viene activada por defecto": [
+    "telemetría activada por defecto",
+    "¿La telemetría viene activada de forma predeterminada?"
+  ],
+  "precio por unidad de los furgones electricos aprobados en la junta": [
+    "precio unidad furgones eléctricos aprobados junta",
+    "¿Cuál es el precio por unidad de los furgones eléctricos que aprobó la junta?"
+  ],
+  "cuantos dias guardamos los logs de staging": [
+    "retención logs staging días",
+    "¿Durante cuántos días se conservan los logs del entorno staging?"
+  ],
+  "coste del hosting del tablero": [
+    "coste hosting tablero",
+    "¿Cuánto se paga por el hosting que usa el tablero?"
+  ],
+  "¿A cuántos grados iban los reefer del Albor Levante en Málaga?": [
+    "temperatura reefer Albor Levante Málaga",
+    "¿A qué temperatura en grados funcionaban los reefer del Albor Levante en Málaga?"
+  ],
+  "que plus se cobra en una ruta de mas de 150 km": [
+    "plus ruta más de 150 km",
+    "¿Qué suplemento se cobra en una ruta de más de 150 km?"
+  ],
+  "que hace el modulo brezo-sync": [
+    "función módulo brezo-sync",
+    "¿Qué función cumple el módulo brezo-sync?"
+  ],
+  "cuanto cuesta la prmera visita de fisio": [
+    "precio primera visita fisio",
+    "¿Cuánto cuesta la primera visita de fisioterapia?"
+  ],
+  "cada cuantas h se copia stg": [
+    "frecuencia copia stg horas",
+    "¿Cada cuántas horas se realiza la copia del entorno stg?"
+  ],
+  "en que puerto escucha el panel web": [
+    "puerto del panel web",
+    "¿En qué puerto está escuchando el panel web?"
+  ],
+  "a que hora cierra la nave en pleno verano": [
+    "hora cierre nave verano",
+    "¿Cuál es el horario de cierre de la nave en pleno verano?"
+  ],
+  "¿En qué fecha empezamos a comprar el combustible de Algeciras a Calpe Bunkering?": [
+    "fecha inicio compra combustible Algeciras Calpe Bunkering",
+    "¿Desde qué día compramos combustible a Calpe Bunkering en Algeciras?"
+  ],
+  "cuanto tarda en sincronizar el modo sin conexion del icono": [
+    "tiempo sincronización modo sin conexión icono",
+    "¿Cuánto tiempo tarda el icono en sincronizar el modo sin conexión?"
+  ],
+  "cuantas palabras puede tener como maximo el resumen de la tesis": [
+    "máximo palabras resumen tesis",
+    "¿Cuál es el número máximo de palabras que puede tener el resumen de la tesis?"
+  ],
+  "por que volvimos a usar Jenkins los viernes": [
+    "motivo volver usar Jenkins viernes",
+    "¿Por qué se volvió a usar Jenkins los viernes?"
+  ],
+  "que estudio tiene el DOI 10.5555/lurr.2026.014": [
+    "estudio DOI 10.5555/lurr.2026.014",
+    "¿A qué estudio corresponde el DOI 10.5555/lurr.2026.014?"
+  ],
+  "Which days does the psychologist Nerea Solaun work at the North site?": [
+    "Nerea Solaun work days North site",
+    "What are the days when psychologist Nerea Solaun is scheduled at the North site?"
+  ],
+  "quien tiene que dar el visto bueno a las facturas a clientes": [
+    "visto bueno facturas clientes responsable",
+    "¿Quién debe aprobar las facturas que se emiten a clientes?"
+  ],
+  "¿Desde qué fecha volvió el Bilbao-Valencia a una sola salida semanal?": [
+    "fecha vuelta Bilbao-Valencia una salida semanal",
+    "¿A partir de qué día el Bilbao-Valencia pasó de nuevo a tener una sola salida a la semana?"
+  ],
+  "How many days does the internal recycle bin keep a deleted session before it disappears?": [
+    "internal recycle bin retention deleted session days",
+    "How long does a deleted session stay in the internal recycle bin before it disappears?"
+  ],
+  "cual es la extension maxima del cuerpo de la tesis": [
+    "extensión máxima cuerpo tesis",
+    "¿Cuál es la longitud máxima permitida para el cuerpo de la tesis?"
+  ],
+  "¿A quién se adjudicó el chorreado del casco del Albor Siroco y por cuánto?": [
+    "adjudicatario chorreado casco Albor Siroco importe",
+    "¿A quién se asignó el chorreado del casco del Albor Siroco, y cuánto costó?"
+  ],
+  "Cuanto dura la sesion individual de psicologia segun la agenda de tarifas": [
+    "duración sesión individual psicología agenda tarifas",
+    "¿Cuánto tiempo dura la sesión individual de psicología según la agenda de tarifas?"
+  ],
+  "cuantas entrevistas hay previstas en el plan de campo del grupo": [
+    "entrevistas previstas plan de campo grupo",
+    "¿Cuántas entrevistas están planificadas en el plan de campo del grupo?"
+  ],
+  "cuanta memoria usaba brezod en la 2.3.0": [
+    "memoria brezod 2.3.0",
+    "¿Cuánta memoria consumía brezod en la versión 2.3.0?"
+  ],
+  "A que hora cierra la Sede Centro los lunes": [
+    "hora cierre Sede Centro lunes",
+    "¿Cuál es el horario de cierre de la Sede Centro los lunes?"
+  ],
+  "quien nos hace las nominas ahora": [
+    "quién gestiona nóminas actualmente",
+    "¿Quién se encarga ahora de hacer las nóminas?"
+  ],
+  "que pasa con el capitulo 6 que aparece en el indice de la tesis": [
+    "capítulo 6 índice tesis situación",
+    "¿Qué ocurre con el capítulo 6, que aparece en el índice de la tesis?"
+  ],
+  "quien conduce habitualmente la 5190 LHP": [
+    "conductor habitual vehículo 5190 LHP",
+    "¿Quién suele conducir el vehículo 5190 LHP?"
+  ],
+  "¿Qué laboratorio analiza ahora nuestras muestras de combustible?": [
+    "laboratorio análisis muestras combustible actual",
+    "¿Qué laboratorio se encarga actualmente de analizar nuestras muestras de combustible?"
+  ],
+  "cuantas jornadas a la semana atiende el correo de ayuda en pleno agosto de 2027": [
+    "jornadas semana correo de ayuda agosto 2027",
+    "En agosto de 2027, ¿cuántas jornadas por semana atiende el correo de ayuda?"
+  ],
+  "en que lenguaje esta escrito el demonio": [
+    "lenguaje programación demonio",
+    "¿En qué lenguaje de programación está escrito el demonio?"
+  ],
+  "convnio firma quien": [
+    "firma convenio quién",
+    "¿Quién firma el convenio?"
+  ],
+  "¿Qué recargo cobra la terminal Sur de Málaga por un contenedor reefer que llega sin preenfriar?": [
+    "recargo terminal Sur Málaga reefer sin preenfriar",
+    "¿Cuánto cobra de recargo la terminal Sur de Málaga si un contenedor reefer llega sin preenfriar?"
+  ],
+  "que hora de salida tiene la ruta Norte-3": [
+    "hora salida ruta Norte-3",
+    "¿A qué hora sale la ruta Norte-3?"
+  ],
+  "turno de guardia de Marta Ibarra en noviembre": [
+    "turno guardia Marta Ibarra noviembre",
+    "¿Qué turnos de guardia tiene Marta Ibarra en noviembre?"
+  ],
+  "horario de la piscina municipal los sabados": [
+    "horario piscina municipal sábados",
+    "¿Qué horario tiene la piscina municipal los sábados?"
+  ],
+  "¿Qué frecuencia tenía el servicio Bilbao-Valencia antes de las dos salidas semanales?": [
+    "frecuencia Bilbao-Valencia antes dos salidas semanales",
+    "¿Cada cuánto salía el servicio Bilbao-Valencia antes de las dos salidas semanales?"
+  ],
+  "¿Cuánto costó reparar la hélice del remolcador Itsas Urdin?": [
+    "coste reparación hélice remolcador Itsas Urdin",
+    "¿Qué importe supuso arreglar la hélice del remolcador Itsas Urdin?"
+  ],
+  "precio de la cuota del gimnasio al mes": [
+    "cuota mensual gimnasio precio",
+    "¿Cuánto es la cuota mensual del gimnasio?"
+  ],
+  "G-2026-0198": [
+    "G-2026-0198 qué es",
+    "¿Qué es G-2026-0198 y a qué se refiere?"
+  ],
+  "oye, perdona, que el otro dia en la reunion comentaron algo del dinero de los viajes de la beca y no me acuerdo bien, cuanto es lo que se gasta en viajes y estancias en el segundo ano": [
+    "gasto viajes estancias beca segundo año",
+    "¿Cuánto se gasta en viajes y estancias de la beca en el segundo año?"
+  ],
+  "cuantos dias guarda el panel web la papelera de sesiones": [
+    "días papelera de sesiones panel web",
+    "¿Cuántos días conserva el panel web las sesiones en la papelera?"
+  ],
+  "cada cuanto se autoguarda la sesion": [
+    "frecuencia autoguardado sesión",
+    "¿Cada cuánto tiempo se guarda automáticamente la sesión?"
+  ],
+  "cuantos anos se guardan las grabaciones de las entrevistas": [
+    "años conservación grabaciones entrevistas",
+    "¿Durante cuántos años se conservan las grabaciones de las entrevistas?"
+  ],
+  "quien presidiria el tribunal de la tesis": [
+    "presidente tribunal tesis",
+    "¿Quién presidirá el tribunal de la tesis?"
+  ],
+  "que arreglo la 2.7.1": [
+    "arreglos versión 2.7.1",
+    "¿Qué corrigió la versión 2.7.1?"
+  ],
+  "Cuanto plazo tiene para pagar la mutua de las limpiezas sin copago que cita la nota de odontologia": [
+    "plazo pago mutua limpiezas sin copago nota odontología",
+    "¿Qué plazo tiene para pagar la mutua de las limpiezas sin copago que cita la nota de odontología?"
+  ],
+  "a quien le piden el visto bueno final antes de tocar el entorno real": [
+    "visto bueno final entorno real quién",
+    "¿Quién tiene que dar el visto bueno final antes de intervenir en el entorno real?"
+  ],
+  "Que cambio trajo la version v3.2.1 del portal": [
+    "cambios versión v3.2.1 portal",
+    "¿Qué novedades o cambios incluyó la versión v3.2.1 del portal?"
+  ],
+  "cuantos inv. tiene la planta piloto de Ortiga": [
+    "número inv. planta piloto Ortiga",
+    "¿Cuántos inv. (inversores) tiene la planta piloto de Ortiga?"
+  ],
+  "cuantas semanas tarda en responder Lurralde Papers in Land Studies": [
+    "semanas respuesta Lurralde Papers in Land Studies",
+    "¿Cuánto tarda en contestar Lurralde Papers in Land Studies, en semanas?"
+  ],
+  "cierre navidad centro": [
+    "cierre Navidad centro",
+    "¿Cuándo cierra el centro en Navidad?"
+  ],
+  "¿Qué contenedores se han caído al agua o se han perdido este año?": [
+    "contenedores caídos al agua perdidos este año",
+    "¿Qué contenedores han acabado en el agua o se han extraviado este año?"
+  ],
+  "a q hora es la reunion de seguimiento de plataforma": [
+    "hora reunión seguimiento plataforma",
+    "¿A qué hora es la reunión de seguimiento de la plataforma?"
+  ],
+  "cuanto aguarda un autor que manda su texto a la revista de cuarto escalon antes de saber algo": [
+    "tiempo espera autor revista cuarto escalón",
+    "¿Cuánto tiene que esperar un autor que envía su texto a una revista de cuarto escalón hasta tener noticias?"
+  ],
+  "quien atiende ahora el soporte a usuarios": [
+    "soporte usuarios responsable actual",
+    "¿Quién se encarga ahora de atender el soporte a usuarios?"
+  ],
+  "¿Cuál es el teléfono móvil del capitán del Albor Cierzo?": [
+    "teléfono móvil capitán Albor Cierzo",
+    "¿Qué número de móvil tiene el capitán del Albor Cierzo?"
+  ],
+  "poliza RC-77122": [
+    "póliza RC-77122",
+    "Información sobre la póliza RC-77122"
+  ],
+  "¿Cuándo cambiamos StowMar por Baliza Plan?": [
+    "fecha cambio StowMar Baliza Plan",
+    "¿En qué fecha sustituimos StowMar por Baliza Plan?"
+  ],
+  "cuando toca mandar la base con los pastos": [
+    "fecha envío base pastos",
+    "¿Cuándo toca enviar la base con los pastos?"
+  ],
+  "cuando caduco el certificado del balanceador de la ingesta": [
+    "caducidad certificado balanceador ingesta",
+    "¿En qué fecha caduca el certificado del balanceador de la ingesta?"
+  ],
+  "cuanto tiempo dura el convenio con la Mancomunidad de Zelaieta": [
+    "duración convenio Mancomunidad Zelaieta",
+    "¿Cuál es la duración del convenio con la Mancomunidad de Zelaieta?"
+  ],
+  "quien tiene que hacer el test de cierre brusco del navegador": [
+    "responsable test cierre brusco navegador",
+    "¿Quién debe realizar la prueba de cierre brusco del navegador?"
+  ],
+  "cuanto tarda el failover de la base de datos de staging": [
+    "tiempo failover base datos staging",
+    "¿Cuánto tarda en completarse el failover de la base de datos de staging?"
+  ],
+  "¿Qué buques de la flota superan los 1.200 TEU?": [
+    "buques flota superan 1.200 TEU",
+    "¿Cuáles de los buques de la flota superan 1.200 TEU de capacidad?"
+  ],
+  "¿Con qué software planificábamos la estiba en abril de 2026?": [
+    "software planificación estiba abril 2026",
+    "¿Qué programa usábamos para planificar la estiba en abril de 2026?"
+  ],
+  "puerto local del servicio de alertas en desarrollo": [
+    "puerto local alertas desarrollo",
+    "¿Qué puerto local usa el servicio de alertas en desarrollo?"
+  ],
+  "facturas de Transportes Urbieta": [
+    "facturas Transportes Urbieta",
+    "¿Qué facturas tenemos de Transportes Urbieta?"
+  ],
+  "¿Con cuánto viento se paran las grúas del muelle de inflamables en la terminal Norte de Sagunto?": [
+    "viento grúas muelle inflamables terminal Norte Sagunto",
+    "¿Con qué velocidad de viento se paran las grúas del muelle de inflamables en la terminal Norte de Sagunto?"
+  ],
+  "Cuando atiende la psicologa Nerea Solaun en la Sede Norte": [
+    "horario psicóloga Nerea Solaun Sede Norte",
+    "¿En qué días y horas atiende la psicóloga Nerea Solaun en la Sede Norte?"
+  ],
+  "cuanto cuesta traducir el convenio al ingles": [
+    "coste traducción convenio inglés",
+    "¿Cuánto costaría traducir el convenio al inglés?"
+  ],
+  "Que cubre la poliza POL-997": [
+    "cobertura póliza POL-997",
+    "¿Qué coberturas incluye la póliza POL-997?"
+  ],
+  "crt0318": [
+    "crt0318 información",
+    "Información sobre crt0318, ¿de qué se trata?"
+  ],
+  "cuanto sale el bono de 10 sesiones de fisio": [
+    "precio bono 10 sesiones fisio",
+    "¿Cuánto cuesta el bono de 10 sesiones de fisioterapia?"
+  ],
+  "hasta que dia hay para mandar el cierre a la asesoria": [
+    "fecha límite cierre asesoría",
+    "¿Hasta qué día se puede enviar el cierre a la asesoría?"
+  ],
+  "¿Quién es el capitán del Albor Simún?": [
+    "capitán Albor Simún",
+    "¿Quién ejerce como capitán del Albor Simún?"
+  ],
+  "a que hora llego el primer aviso de la perdida de sesiones": [
+    "hora primer aviso pérdida sesiones",
+    "¿A qué hora llegó la primera alerta por la pérdida de sesiones?"
+  ],
+  "que ocurre con la informacion guardada si alguien desinstala el complemento": [
+    "información guardada desinstalar complemento",
+    "¿Qué pasa con los datos guardados si alguien desinstala el complemento?"
+  ],
+  "cuantos ejemplares de la tesis se imprimen": [
+    "número ejemplares impresos tesis",
+    "¿Cuántas copias impresas de la tesis se hacen?"
+  ],
+  "que puerto escucha la ingesta de staging ahora": [
+    "puerto ingesta staging actual",
+    "¿Qué puerto está usando ahora la ingesta de staging?"
+  ],
+  "con que empresa tenemos la tarjeta de gasoleo": [
+    "empresa tarjeta gasóleo",
+    "¿Con qué compañía tenemos contratada la tarjeta de gasóleo?"
+  ],
+  "Receta de la tortilla de patata": [
+    "receta tortilla de patata",
+    "¿Cómo se prepara la tortilla de patata paso a paso?"
+  ],
+  "¿Qué terminales tienen un calado máximo por debajo de 10 metros?": [
+    "terminales calado máximo menor 10 metros",
+    "¿Cuáles son las terminales cuyo calado máximo es inferior a 10 metros?"
+  ],
+  "What is the total budget for the second year of the PID-2025-1180 project?": [
+    "total budget second year PID-2025-1180",
+    "What is the overall budget for the second year of project PID-2025-1180?"
+  ],
+  "desde cuando trabaja Oihane Lasarte en la empresa": [
+    "fecha de inicio Oihane Lasarte empresa",
+    "¿Cuál es la fecha de inicio de Oihane Lasarte en la empresa?"
+  ],
+  "oye perdona que el otro dia me comentaron algo y no me acuerdo bien pero creo que la mutua Arrano tenia un copago que ahora no recuerdo, cuanto era": [
+    "copago mutua Arrano",
+    "¿Cuál era el importe del copago de la mutua Arrano?"
+  ],
+  "en que despacho trabaja Nerea Lasa Ugarte": [
+    "despacho Nerea Lasa Ugarte",
+    "¿Dónde tiene su despacho Nerea Lasa Ugarte?"
+  ],
+  "cuantos euros cobra la revista Hegoalde por publicar en abierto": [
+    "importe revista Hegoalde acceso abierto",
+    "¿Qué importe cobra la revista Hegoalde por publicar en acceso abierto?"
+  ],
+  "que numero de activo tiene db-prod-2": [
+    "número de activo db-prod-2",
+    "¿Cuál es el número de activo de db-prod-2?"
+  ],
+  "que version esta desplegada en staging": [
+    "versión desplegada staging",
+    "¿Qué versión está desplegada ahora en el entorno staging?"
+  ],
+  "Which room is used for the weekly QA meeting these days?": [
+    "room weekly QA meeting these days",
+    "What room is currently assigned to the weekly QA meeting?"
+  ],
+  "que version salio en oct": [
+    "versión salida octubre",
+    "¿Qué versión se publicó en octubre?"
+  ],
+  "cuanto pagamos de alquiler de la nave en noviembre": [
+    "alquiler nave noviembre importe",
+    "¿Qué importe de alquiler de la nave se pagó en noviembre?"
+  ],
+  "¿Quién sustituyó a Ramiro Couceiro al mando del Albor Terral tras jubilarse?": [
+    "sustituto Ramiro Couceiro mando Albor Terral jubilación",
+    "¿Quién relevó a Ramiro Couceiro al mando del Albor Terral cuando se jubiló?"
+  ],
+  "Cuanto cuesta el paquete de ocho sesiones de psicologia": [
+    "precio paquete ocho sesiones psicología",
+    "¿Cuánto vale el paquete de ocho sesiones de psicología?"
+  ],
+  "Cuanto cuesta el billete de autobus del pueblo": [
+    "precio billete autobús pueblo",
+    "¿Cuánto vale el billete de autobús del pueblo?"
+  ],
+  "puerto de la base de datos db-staging-2": [
+    "puerto base datos db-staging-2",
+    "¿Qué puerto usa la base de datos db-staging-2?"
+  ],
+  "empaste de una cara precio": [
+    "precio empaste una cara",
+    "¿Cuánto cuesta un empaste de una sola cara?"
+  ],
+  "cuanto cuesta la licencia anual de Grafana": [
+    "coste licencia anual Grafana",
+    "¿Cuánto vale la licencia anual de Grafana?"
+  ],
+  "Cuando se abrio el expediente exp2231": [
+    "fecha apertura expediente exp2231",
+    "¿En qué fecha se abrió el expediente exp2231?"
+  ],
+  "contrato TR-5581": [
+    "contrato TR-5581 datos",
+    "Información del contrato TR-5581"
+  ],
+  "como distribuimos las versiones beta": [
+    "distribución versiones beta",
+    "¿Qué procedimiento seguimos para distribuir las versiones beta?"
+  ],
+  "desde que banco pagamos las nominas": [
+    "banco pagos nóminas",
+    "¿Con qué banco se pagan las nóminas?"
+  ],
+  "Donde se confirman las citas hoy en dia": [
+    "dónde confirmar citas hoy",
+    "¿Dónde se confirman actualmente las citas?"
+  ],
+  "¿Qué calado máximo tiene la terminal de Almería?": [
+    "calado máximo terminal Almería",
+    "¿Cuál es el calado máximo de la terminal de Almería?"
+  ],
+  "como mandamos las facturas a los ayuntamientos": [
+    "envío facturas ayuntamientos",
+    "¿Cuál es el procedimiento para enviar las facturas a los ayuntamientos?"
+  ],
+  "cuanto tarda en responder la Revista Ibaia de Geografia Rural Aplicada": [
+    "tiempo respuesta Revista Ibaia de Geografia Rural Aplicada",
+    "¿En cuánto tiempo responde la Revista Ibaia de Geografia Rural Aplicada?"
+  ],
+  "Cuantos anos se conservan los expedientes de pacientes desde la ultima visita": [
+    "años conservación expedientes pacientes última visita",
+    "¿Cuántos años hay que conservar los expedientes de los pacientes tras su última visita?"
+  ],
+  "cuantos mensajes se perdieron en el corte de telemetria de septiembre": [
+    "mensajes perdidos corte telemetría septiembre",
+    "¿Cuántos mensajes se perdieron durante el corte de telemetría de septiembre?"
+  ],
+  "¿Cuántos proveedores de remolque están dados de baja y cuáles son?": [
+    "proveedores remolque dados de baja cuáles",
+    "¿Qué proveedores de remolque están dados de baja y cuántos son?"
+  ],
+  "en que mes se evalua a los proveedores": [
+    "mes evaluación proveedores",
+    "¿En qué mes se hace la evaluación de los proveedores?"
+  ],
+  "quien es el gestor de cuentas de Banco Ardatz": [
+    "gestor cuentas Banco Ardatz",
+    "¿Cuál es el nombre del gestor de cuentas en Banco Ardatz?"
+  ],
+  "Que incidencia se registro el 12 de noviembre en la Sede Centro": [
+    "incidencia 12 de noviembre Sede Centro",
+    "¿Qué incidencia se registró el 12 de noviembre en la Sede Centro?"
+  ],
+  "Como se piden las citas de la Sede Centro": [
+    "solicitar citas Sede Centro",
+    "¿Cuál es el procedimiento para pedir citas en la Sede Centro?"
+  ],
+  "que sistema guarda las mediciones de los paneles a lo largo del tiempo": [
+    "sistema almacena mediciones paneles histórico",
+    "¿Qué sistema guarda el histórico de las mediciones de los paneles?"
+  ],
+  "¿Cuándo dejamos de trabajar con Consignaciones Mouriño?": [
+    "fecha fin relación Consignaciones Mouriño",
+    "¿En qué fecha cesó nuestra relación con Consignaciones Mouriño?"
+  ],
+  "horario del almacen los sabados": [
+    "horario almacén sábados",
+    "¿Qué horario tiene el almacén los sábados?"
+  ],
+  "de que turno es la furgoneta 5190 LHR": [
+    "turno furgoneta 5190 LHR",
+    "¿A qué turno está asignada la furgoneta 5190 LHR?"
+  ],
+  "Cuanto dura la primera visita de fisioterapia": [
+    "duración primera visita fisioterapia",
+    "¿Cuánto tiempo dura la primera visita de fisioterapia?"
+  ],
+  "¿Qué día es el simulacro anual de abandono de buque?": [
+    "día simulacro anual abandono buque",
+    "¿En qué fecha se realiza el simulacro anual de abandono de buque?"
+  ],
+  "How much does each seat of the team plan cost per month?": [
+    "cost per seat team plan monthly",
+    "What is the monthly price for each seat in the team plan?"
+  ],
+  "en que despacho trabaja Irati Zubeldia": [
+    "despacho Irati Zubeldia",
+    "¿Dónde tiene su despacho Irati Zubeldia?"
+  ],
+  "Cuanto cobra de copago la mutua Arranotxo por sesion de fisioterapia": [
+    "copago mutua Arranotxo sesión fisioterapia",
+    "¿Qué importe de copago aplica la mutua Arranotxo por cada sesión de fisioterapia?"
+  ],
+  "que hacemos si al llegar no hay nadie en el domicilio": [
+    "qué hacer sin nadie en domicilio al llegar",
+    "¿Qué procedimiento seguimos si, al llegar, no hay nadie en el domicilio?"
+  ],
+  "¿Cuánto antes del cierre de puerta se admite el último camión en la terminal Ampliación de Barcelona?": [
+    "antelación cierre puerta último camión Ampliación Barcelona",
+    "¿Con cuánta antelación al cierre de puerta se admite el último camión en la terminal Ampliación de Barcelona?"
+  ],
+  "cual es el puerto de la base db-prod-3": [
+    "puerto base db-prod-3",
+    "¿Qué puerto utiliza la base db-prod-3?"
+  ],
+  "Que aviso se mantiene al cancelar una cita": [
+    "aviso al cancelar cita",
+    "¿Qué aviso se mantiene cuando se cancela una cita?"
+  ],
+  "A que hora cierra la Sede Norte en verano": [
+    "hora cierre Sede Norte verano",
+    "¿Cuál es el horario de cierre de la Sede Norte en verano?"
+  ],
+  "version minima de Firefox de la extension": [
+    "versión mínima Firefox extensión",
+    "¿Cuál es la versión mínima de Firefox que necesita la extensión?"
+  ],
+  "estado del bug BRZ-1532": [
+    "estado bug BRZ-1532",
+    "¿En qué situación está el bug BRZ-1532?"
+  ],
+  "que puerto usaba la VPN de proveedores en 2025": [
+    "puerto VPN proveedores 2025",
+    "¿Qué puerto utilizaba la VPN de proveedores durante 2025?"
+  ],
+  "donde guardamos las sesiones de pestañas": [
+    "dónde guardar sesiones pestañas",
+    "¿En qué lugar se almacenan las sesiones de pestañas?"
+  ],
+  "Cual es la especialidad de Laura Garcia Etxeberria": [
+    "especialidad Laura Garcia Etxeberria",
+    "¿En qué especialidad trabaja Laura Garcia Etxeberria?"
+  ],
+  "cuanto tarda en responder la revista del articulo principal": [
+    "tiempo respuesta revista artículo principal",
+    "¿Cuánto tarda en contestar la revista donde va el artículo principal?"
+  ],
+  "Cuanto cuesta una ecografia en la Sede Centro": [
+    "precio ecografía Sede Centro",
+    "¿Cuál es el coste de una ecografía en la Sede Centro?"
+  ],
+  "receta del bizcocho de yogur": [
+    "receta bizcocho de yogur",
+    "¿Cómo se hace el bizcocho de yogur?"
+  ],
+  "cuando esta prevista la candidata 3.0-rc2": [
+    "fecha prevista candidata 3.0-rc2",
+    "¿Para cuándo está planificada la candidata 3.0-rc2?"
+  ],
+  "Which inverter model is installed at the Ortiga pilot plant?": [
+    "inverter model installed Ortiga pilot plant",
+    "What inverter model has been fitted in the Ortiga pilot plant?"
+  ],
+  "cuando se contestan los avisos de cuentas Equipo": [
+    "plazo respuesta avisos cuentas Equipo",
+    "¿En qué plazo se responden los avisos de cuentas Equipo?"
+  ],
+  "¿Qué se decidió en abril frente a octubre sobre el combustible de Algeciras?": [
+    "decisión abril octubre combustible Algeciras",
+    "¿Qué se acordó en abril y qué en octubre respecto al combustible de Algeciras?"
+  ],
+  "con que frecuencia se respaldan los datos del entorno productivo": [
+    "frecuencia respaldo datos entorno productivo",
+    "¿Cada cuánto se hace copia de seguridad de los datos del entorno productivo?"
+  ],
+  "cuanto se gasta en personal investigador en la anualidad dos del proyecto de gobernanza": [
+    "gasto personal investigador anualidad dos gobernanza",
+    "¿Cuánto se destina a personal investigador en la segunda anualidad del proyecto de gobernanza?"
+  ],
+  "cuantas paradas tiene la ruta Norte-2": [
+    "paradas ruta Norte-2",
+    "¿Cuántas paradas tiene la ruta Norte-2?"
+  ],
+  "embargo tesis": [
+    "embargo de la tesis",
+    "Información sobre el embargo de la tesis"
+  ],
+  "en que puerto escucha la ingesta de produccion": [
+    "puerto ingesta producción",
+    "¿Qué puerto usa la ingesta del entorno de producción?"
+  ],
+  "a que hora empieza la guardia de Ekaitz Mendizabal": [
+    "hora inicio guardia Ekaitz Mendizabal",
+    "¿A qué hora arranca el turno de guardia de Ekaitz Mendizabal?"
+  ],
+  "que comprobar antes de abonar las reparaciones mecanicas": [
+    "comprobar antes pagar reparaciones mecánicas",
+    "¿Qué hay que revisar antes de pagar las reparaciones mecánicas?"
+  ],
+  "que retencion de logs tiene el entorno dev": [
+    "retención logs entorno dev",
+    "¿Cuánto tiempo se conservan los logs del entorno dev?"
+  ],
+  "Quien da el servicio tecnico del fax de recepcion": [
+    "servicio técnico fax recepción proveedor",
+    "¿Quién presta el servicio técnico del fax de recepción?"
+  ],
+  "cuanto recargo se aplica si el convenio de Zelaieta retrasa un pago": [
+    "recargo retraso pago convenio Zelaieta",
+    "¿Qué recargo se aplica si el convenio de Zelaieta retrasa un pago?"
+  ],
+  "¿Qué empresa nos hace hoy los remolques en Bilbao?": [
+    "empresa remolques Bilbao hoy",
+    "¿Qué empresa se encarga hoy de los remolques en Bilbao?"
+  ],
+  "¿Qué cursos obligatorios tiene pendientes la tripulación del Albor Cierzo?": [
+    "cursos obligatorios pendientes tripulación Albor Cierzo",
+    "¿Qué formaciones obligatorias le faltan por hacer a la tripulación del Albor Cierzo?"
+  ],
+  "Abre la Sede Centro algun sabado en verano": [
+    "Sede Centro abre sábado verano",
+    "¿Abre la Sede Centro algún sábado durante el verano?"
+  ],
+  "cuanto dejamos de fianza por la nave": [
+    "importe fianza nave",
+    "¿Qué cantidad entregamos como fianza por la nave?"
+  ],
+  "que dia cierra la sede norte en navidad, mira que siempre se me olvida": [
+    "día cierre sede norte navidad",
+    "¿Qué día cierra la Sede Norte en Navidad?"
+  ],
+  "¿Qué sueldo cobra el práctico Gorka Arrieta?": [
+    "sueldo práctico Gorka Arrieta",
+    "¿Cuál es el salario del práctico Gorka Arrieta?"
+  ],
+  "a que hora sale la ruta de montana los sabados": [
+    "hora salida ruta montaña sábados",
+    "¿A qué hora parte la ruta de montaña los sábados?"
+  ],
+  "cuanto cobra al mes la investigadora postdoctoral": [
+    "sueldo mensual investigadora postdoctoral",
+    "¿Cuánto cobra cada mes la investigadora postdoctoral?"
+  ],
+  "clausula 19 del convenio": [
+    "cláusula 19 convenio",
+    "¿Qué dice la cláusula 19 del convenio?"
+  ],
+  "oye, perdona, que el otro dia me comentaron algo de los guantes y no me acuerdo bien, me puedes decir cuantos pares trae cada caja de guantes de la empresa Ibaizabal, es que tengo que pedir": [
+    "pares por caja guantes Ibaizabal",
+    "¿Cuántos pares de guantes trae cada caja de la empresa Ibaizabal? Lo necesito para pedir."
+  ],
+  "¿Qué incidentes graves ha habido en Algeciras este año?": [
+    "incidentes graves Algeciras este año",
+    "¿Qué incidentes de gravedad se han producido en Algeciras en lo que va de año?"
+  ],
+  "cuanto tarda de media la revision humana de AMO": [
+    "tiempo medio revisión humana AMO",
+    "¿Cuánto tiempo, de media, dura la revisión humana de AMO?"
+  ],
+  "cuando se paga la cuota de la alarma en agosto": [
+    "fecha pago cuota alarma agosto",
+    "¿En qué día de agosto se paga la cuota de la alarma?"
+  ],
+  "cuanto cuesta la publicacion en acceso abierto en el presupuesto": [
+    "coste publicación acceso abierto presupuesto",
+    "¿Qué importe está previsto en el presupuesto para publicar en acceso abierto?"
+  ],
+  "¿Qué franquicia tenía el seguro de la carga en marzo frente a agosto?": [
+    "franquicia seguro carga marzo agosto",
+    "¿Cuál era la franquicia del seguro de la carga en marzo y cuál en agosto?"
+  ],
+  "Cuantas horas de antelacion pide la clinica para cancelar una cita de noviembre en la Sede Norte": [
+    "horas antelación cancelar cita noviembre Sede Norte",
+    "¿Con cuántas horas de antelación hay que avisar a la clínica para cancelar una cita de noviembre en la Sede Norte?"
+  ],
+  "en cuantos idiomas se envia la invitacion al plan Equipo": [
+    "idiomas invitación plan Equipo",
+    "¿En cuántos idiomas se envían las invitaciones del plan Equipo?"
+  ],
+  "que dia se hizo el corte final de la migracion de la base de series": [
+    "día corte final migración base series",
+    "¿En qué fecha se realizó el corte final de la migración de la base de series?"
+  ],
+  "cuanto duro el retraso de las alertas de bateria de octubre": [
+    "duración retraso alertas batería octubre",
+    "¿Cuánto duró el retraso de las alertas de batería de octubre?"
+  ],
+  "donde se crean los worktrees": [
+    "dónde crear worktrees",
+    "¿Dónde se generan los worktrees?"
+  ],
+  "que trajo la v2.6": [
+    "novedades v2.6",
+    "¿Qué cambios incluyó la versión v2.6?"
+  ],
+  "donde se suben las fotos de un golpe con la furgoneta": [
+    "dónde subir fotos golpe furgoneta",
+    "¿En qué lugar hay que subir las fotos de un golpe con la furgoneta?"
+  ],
+  "a que hora es la sesion del seminario de otono de 2026": [
+    "hora sesión seminario otoño 2026",
+    "¿A qué hora se celebra la sesión del seminario de otoño de 2026?"
+  ],
+  "receta de lentejas con chorizo": [
+    "receta lentejas chorizo",
+    "¿Cómo se preparan las lentejas con chorizo?"
+  ],
+  "SOL 2209": [
+    "SOL 2209 información",
+    "¿Qué es SOL 2209?"
+  ],
+  "¿Cuántos litros de agua dulce cargó el Albor Galerna en Ferrol?": [
+    "litros agua dulce cargó Albor Galerna Ferrol",
+    "¿Qué cantidad de agua dulce en litros tomó el Albor Galerna en Ferrol?"
+  ],
+  "¿Qué pasó en la escala del Albor Cierzo en Rotterdam?": [
+    "qué pasó escala Albor Cierzo Rotterdam",
+    "¿Qué sucedió durante la escala del Albor Cierzo en Rotterdam?"
+  ],
+  "¿En qué horario admite la terminal Contradique de Huelva explosivos de clase 1?": [
+    "horario explosivos clase 1 terminal Contradique Huelva",
+    "¿A qué horas acepta la terminal Contradique de Huelva explosivos de clase 1?"
+  ],
+  "cuantos asientos tiene el plan Equipo de la licencia": [
+    "asientos plan Equipo licencia",
+    "¿Cuántos puestos incluye el plan Equipo de la licencia?"
+  ],
+  "puerto bd db-stagin-2": [
+    "puerto de la base bd db-stagin-2",
+    "¿Qué puerto tiene la base db-stagin-2?"
+  ],
+  "How many days does Seguros Garbitu have to pay the clinic?": [
+    "days Seguros Garbitu pay clinic",
+    "Within how many days must Seguros Garbitu pay the clinic?"
+  ],
+  "cuando reciben el sueldo los trabajadores": [
+    "fecha cobro sueldo trabajadores",
+    "¿En qué día cobran el sueldo los trabajadores?"
+  ],
+  "cada cuanto caduca la contrasenya de cuenta de equipo": [
+    "caducidad contraseña cuenta equipo",
+    "¿Cada cuánto caduca la contraseña de la cuenta de equipo?"
+  ],
+  "vetnana despliegue prod": [
+    "vetnana despliegue producción",
+    "Información sobre el despliegue de vetnana en prod"
+  ],
+  "A que hora abre la biblioteca municipal los sabados": [
+    "hora apertura biblioteca municipal sábados",
+    "¿Cuál es el horario de la biblioteca municipal los sábados?"
+  ],
+  "¿Con qué aseguradora teníamos la carga antes de Proa Risk Partners?": [
+    "aseguradora carga antes Proa Risk Partners",
+    "¿Qué aseguradora cubría la carga antes de Proa Risk Partners?"
+  ],
+  "¿Qué proveedor de combustible teníamos en Algeciras antes de Calpe Bunkering?": [
+    "proveedor combustible Algeciras antes Calpe Bunkering",
+    "¿Quién nos suministraba combustible en Algeciras antes de Calpe Bunkering?"
+  ],
+  "¿Cuál es el consumo máximo diario fijado para el Albor Mistral?": [
+    "consumo máximo diario Albor Mistral",
+    "¿Qué límite diario de consumo tiene fijado el Albor Mistral?"
+  ],
+  "cuantas personas caben como maximo en la licencia para empresas": [
+    "personas máximo licencia empresas",
+    "¿Cuál es el número máximo de personas que admite la licencia para empresas?"
+  ],
+  "¿Qué tarifa tiene el proveedor PRV-0999?": [
+    "tarifa proveedor PRV-0999",
+    "¿Qué precios aplica el proveedor PRV-0999?"
+  ],
+  "¿Qué proveedores activos tenemos en Huelva?": [
+    "proveedores activos Huelva",
+    "¿Con qué proveedores activos trabajamos en Huelva?"
+  ],
+  "que version corre en produccion": [
+    "versión producción actual",
+    "¿Qué versión está funcionando en producción?"
+  ],
+  "¿A qué profundidad se recuperó el contenedor que cayó al agua en Huelva?": [
+    "profundidad recuperación contenedor caído agua Huelva",
+    "¿A qué profundidad rescataron el contenedor que cayó al agua en Huelva?"
+  ],
+  "cuantos bultos puede llevar la ruta Norte-2 como maximo": [
+    "máximo bultos ruta Norte-2",
+    "¿Cuál es el número máximo de bultos que admite la ruta Norte-2?"
+  ],
+  "numero de build con el que se subio la 2.7.2": [
+    "número build versión 2.7.2",
+    "¿Con qué número de build se publicó la versión 2.7.2?"
+  ],
+  "presupuesto del PID-2025-1182": [
+    "presupuesto PID-2025-1182",
+    "¿Cuál es el presupuesto del proyecto PID-2025-1182?"
+  ],
+  "en bloques de que tamaño trocea brezod las respuestas grandes": [
+    "tamaño bloques troceado brezod respuestas grandes",
+    "¿Qué tamaño de bloque usa brezod para dividir las respuestas largas?"
+  ],
+  "a quien avisa la alerta de caducidad de un certificado segun el postmortem": [
+    "destinatario alerta caducidad certificado postmortem",
+    "Según el postmortem, ¿a quién avisa la alerta de caducidad de un certificado?"
+  ],
+  "oye perdona, que el otro dia me comentaron algo de la ingesta de produccion y no me acuerdo bien del puerto, creo que empezaba por 84 y acababa en 3, tu sabes cual es el puerto exacto?": [
+    "puerto exacto ingesta producción empieza 84 acaba en 3",
+    "¿Cuál es el puerto exacto de la ingesta de producción, que empieza por 84 y termina en 3?"
+  ],
+  "cuanto dura la beca predoctoral de Irati Zubeldia": [
+    "duración beca predoctoral Irati Zubeldia",
+    "¿Por cuánto tiempo se concede la beca predoctoral de Irati Zubeldia?"
+  ],
+  "a quien llamo si me quedo tirado en mitad del reparto": [
+    "a quién llamar si me quedo parado durante el reparto",
+    "¿A quién debo llamar si me quedo tirado en mitad de la ruta de reparto?"
+  ],
+  "donde se firman los XPI": [
+    "dónde firmar los XPI",
+    "¿En qué lugar se firman los XPI?"
+  ],
+  "en que fecha hay que entregar el borrador del informe de gobernanza": [
+    "fecha entrega borrador informe gobernanza",
+    "¿Para qué fecha hay que presentar el borrador del informe de gobernanza?"
+  ],
+  "plazo de pago de Garbitu": [
+    "plazo pago Garbitu",
+    "¿En qué plazo paga Garbitu?"
+  ],
+  "cuantas invitaciones pueden estar pendientes a la vez en una cuenta": [
+    "máximo invitaciones pendientes cuenta",
+    "¿Cuántas invitaciones pueden quedar pendientes a la vez en una misma cuenta?"
+  ],
+  "que compañera revisa la calidad antes de cada lanzamiento": [
+    "compañera revisa calidad antes lanzamiento",
+    "¿Quién es la compañera que revisa la calidad antes de cada lanzamiento?"
+  ],
+  "¿Qué día se instaló el scrubber del Albor Lebeche?": [
+    "fecha instalación scrubber Albor Lebeche",
+    "¿En qué fecha se colocó el scrubber del Albor Lebeche?"
+  ],
+  "cuando se generan las compilaciones de cada noche": [
+    "hora generación compilaciones nocturnas",
+    "¿A qué hora se generan las compilaciones de cada noche?"
+  ],
+  "en que region esta el cluster de staging": [
+    "región cluster staging",
+    "¿Qué región ocupa el cluster de staging?"
+  ],
+  "Que version del portal de citas salio en agosto": [
+    "versión portal citas agosto",
+    "¿Qué versión del portal de citas se publicó en agosto?"
+  ],
+  "¿Cuántas horas extra semanales puede hacer hoy la tripulación y a cuánto se pagan?": [
+    "horas extra semanales tripulación pago",
+    "¿Cuántas horas extra por semana puede hacer ahora la tripulación y cuánto se paga cada una?"
+  ],
+  "cual es la version estable actual": [
+    "versión estable actual",
+    "¿Cuál es la última versión estable?"
+  ],
+  "cuando hay que justificar el dinero del segundo ejercicio": [
+    "fecha justificación fondos segundo ejercicio",
+    "¿En qué fecha hay que justificar los fondos del segundo ejercicio?"
+  ],
+  "ITV 7788KZT": [
+    "ITV 7788KZT datos",
+    "Información de la ITV 7788KZT"
+  ],
+  "con que aseguradora esta la flota": [
+    "aseguradora flota",
+    "¿Con qué compañía de seguros está asegurada la flota?"
+  ],
+  "que dias se pagan las remesas a proveedores": [
+    "días pago remesas proveedores",
+    "¿Qué días se hacen los pagos de remesas a proveedores?"
+  ],
+  "Cuanto tiempo antes de la cita debe llegar un paciente nuevo para cerrar su alta administrativa": [
+    "antelación llegada paciente nuevo alta administrativa",
+    "¿Con cuánta antelación debe presentarse un paciente nuevo para completar su alta administrativa?"
+  ],
+  "A que hora es la guardia de fisioterapia del domingo": [
+    "hora guardia fisioterapia domingo",
+    "¿A qué hora empieza la guardia de fisioterapia del domingo?"
+  ],
+  "total en EUR de la 1a anualidad del proyecto de gobernanza": [
+    "total EUR 1a anualidad gobernanza",
+    "Importe total en EUR de la 1a anualidad del proyecto de gobernanza, ¿a cuánto asciende?"
+  ],
+  "como se comprueba que una copia restaurada no esta danada": [
+    "comprobar copia restaurada no dañada",
+    "¿Qué procedimiento sirve para verificar que una copia restaurada no está dañada?"
+  ],
+  "Que horario tiene la Sede Sur de la clinica": [
+    "horario Sede Sur clínica",
+    "¿Cuál es el horario de la Sede Sur de la clínica?"
+  ],
+  "¿Qué tarifa de amarre aplicamos en Gijón a los buques de más de 200 metros?": [
+    "tarifa amarre Gijón buques más de 200 metros",
+    "¿Cuánto se cobra de amarre en Gijón a los buques que superan los 200 metros?"
+  ],
+  "a que hora se despliega en produccion en agosto": [
+    "hora despliegue producción agosto",
+    "¿A qué hora se hace el despliegue en producción durante agosto?"
+  ],
+  "matricula de la furgoneta de Ane Goikoetxea": [
+    "matrícula furgoneta Ane Goikoetxea",
+    "¿Cuál es la matrícula de la furgoneta de Ane Goikoetxea?"
+  ],
+  "remedio cuando el servicio de fondo se cuelga y no contesta": [
+    "solución servicio de fondo cuelga no responde",
+    "¿Qué hacer cuando el servicio de fondo se bloquea y no responde?"
+  ],
+  "A que temperatura se esteriliza la fresa de resina de odontologia": [
+    "temperatura esterilización fresa resina odontología",
+    "¿A qué temperatura se esteriliza una fresa de resina en odontología?"
+  ],
+  "cuanto desembolsa un enfermo nuevo en la sala de rehabilitacion": [
+    "importe paciente nuevo sala rehabilitación",
+    "¿Cuánto tiene que pagar un paciente nuevo en la sala de rehabilitación?"
+  ],
+  "Desde que dia ya NO se usa la app antigua de citas": [
+    "desde qué día NO se usa app antigua citas",
+    "¿A partir de qué día ya NO se usa la app antigua de citas?"
+  ],
+  "Lista todos los incidentes de octubre de 2026": [
+    "incidentes octubre 2026 lista",
+    "Enumera todos los incidentes registrados en octubre de 2026."
+  ],
+  "a que hora abre la nave en un festivo": [
+    "hora apertura nave festivo",
+    "¿A qué hora abre la nave cuando es festivo?"
+  ],
+  "How many inverters does the production cluster monitor?": [
+    "inverters monitored production cluster",
+    "How many inverters are monitored by the production cluster?"
+  ],
+  "cuanto aporta cada vez el asegurado de la entidad de la poliza LG": [
+    "aportación asegurado entidad póliza LG",
+    "¿Qué cantidad aporta el asegurado cada vez en la póliza LG de la entidad?"
+  ],
+  "¿Qué proveedores activos tienen tarifa especial?": [
+    "proveedores activos tarifa especial",
+    "¿Cuáles de los proveedores activos tienen condiciones de tarifa especial?"
+  ],
+  "cuantos euros al mes paga staging de hosting": [
+    "euros mes hosting staging",
+    "¿Cuánto se paga al mes por el hosting de staging?"
+  ],
+  "horario de carga del almacen": [
+    "horario carga almacén",
+    "¿En qué horario se realiza la carga en el almacén?"
+  ],
+  "cuanto aguanta la API antes de limitar peticiones": [
+    "límite peticiones API",
+    "¿Cuántas peticiones aguanta la API antes de aplicar un límite?"
+  ],
+  "How long does a psychology session last?": [
+    "duration psychology session",
+    "What is the length of one psychology session?"
+  ],
+  "facturas pendientes de oct de Talleres Irati": [
+    "facturas pendientes octubre Talleres Irati",
+    "¿Qué facturas de Talleres Irati siguen pendientes de octubre?"
+  ],
+  "palet max muelle dos kilos": [
+    "peso máximo palet muelle dos kilos",
+    "¿Cuál es el peso máximo de un palet en el muelle dos?"
+  ],
+  "como se nombran los albaranes escaneados": [
+    "nombrar albaranes escaneados",
+    "¿Qué convención se usa para nombrar los albaranes escaneados?"
+  ],
+  "quien audita las cuentas del convenio": [
+    "auditor cuentas convenio",
+    "¿Quién se encarga de auditar las cuentas del convenio?"
+  ],
+  "cuanto espera la extension antes de reintentar la conexion cuando el puerto nativo falla": [
+    "espera reintento conexión puerto nativo falla",
+    "¿Cuánto tiempo espera la extensión antes de volver a intentar la conexión si falla el puerto nativo?"
+  ],
+  "A que temperatura trabaja el autoclave con material termosensible": [
+    "temperatura autoclave material termosensible",
+    "¿A qué temperatura funciona el autoclave para material termosensible?"
+  ],
+  "terminl pa entregas modelo ahora": [
+    "terminal entregas modelo actual",
+    "¿Qué terminal se usa ahora para las entregas del modelo?"
+  ],
+  "que se hace en el paso 4 del cierre": [
+    "paso 4 cierre",
+    "¿Qué hay que hacer en el paso 4 del cierre?"
+  ],
+  "cuanto tardo el despliegue numero 4417": [
+    "duración despliegue número 4417",
+    "¿Cuánto tardó el despliegue número 4417?"
+  ],
+  "cuanta memoria usaba brezod en la 2.5.0": [
+    "memoria brezod 2.5.0",
+    "¿Cuánta memoria consumía brezod en la versión 2.5.0?"
+  ],
+  "ITV de la 6402 NMS": [
+    "ITV 6402 NMS",
+    "¿Cuál es la ITV de la 6402 NMS?"
+  ],
+  "que tiene asignado el cluster Norte-3 de produccion": [
+    "asignado cluster Norte-3 producción",
+    "¿Qué recursos tiene asignados el cluster Norte-3 de producción?"
+  ],
+  "cuantas reglas de alerta tiene dev": [
+    "número reglas alerta dev",
+    "¿Cuántas reglas de alerta hay en el entorno dev?"
+  ],
+  "cuanto se compensa el almuerzo en un viaje de un solo dia": [
+    "compensación almuerzo viaje un día",
+    "¿Cuánto se abona por la comida en un viaje de un solo día?"
+  ],
+  "quien arreglo el BRZ-1423": [
+    "quién arregló BRZ-1423",
+    "¿Quién corrigió el BRZ-1423?"
+  ],
+  "lugar de las jornadas de derecho agrario": [
+    "lugar jornadas derecho agrario",
+    "¿Dónde se celebran las jornadas de derecho agrario?"
+  ],
+  "a que vehiculo corresponde la poliza RC-77199": [
+    "vehículo póliza RC-77199",
+    "¿A qué vehículo está asociada la póliza RC-77199?"
+  ],
+  "Quien es la mutua de la poliza pol999": [
+    "mutua póliza pol999",
+    "¿Qué mutua aparece en la póliza pol999?"
+  ],
+  "Que estado tiene la cita del expediente EXP-2231 del 18 de noviembre": [
+    "estado cita expediente EXP-2231 18 noviembre",
+    "¿En qué situación está la cita del expediente EXP-2231 del 18 de noviembre?"
+  ],
+  "cuantos minutos tarda el failover de la base de datos de produccion": [
+    "minutos failover base datos producción",
+    "¿Cuántos minutos tarda en completarse el failover de la base de datos de producción?"
+  ],
+  "capital de Peru": [
+    "capital Peru",
+    "¿Cuál es la capital de Peru?"
+  ],
+  "What is the maximum batch size that the ingest service accepts?": [
+    "max batch size ingest service",
+    "What is the largest batch the ingest service will accept?"
+  ],
+  "que cambia en la version 2.7.3 de la extension": [
+    "cambios versión 2.7.3 extensión",
+    "¿Qué novedades trae la extensión en su versión 2.7.3?"
+  ],
+  "cuanto cobra Seguridad Ibaizabal por cada caja de guantes": [
+    "precio caja guantes Seguridad Ibaizabal",
+    "¿Qué importe factura Seguridad Ibaizabal por caja de guantes?"
+  ],
+  "Cuanto cuesta la app antigua de citas en su version de pago": [
+    "precio app antigua citas versión de pago",
+    "¿Cuál es el coste de la versión de pago de la app antigua de citas?"
+  ],
+  "cit014 autor": [
+    "cit014 autor datos",
+    "¿Quién es el autor de cit014?"
+  ],
+  "cuanto puede gastar un conductor sin pedir permiso": [
+    "gasto máximo conductor sin permiso",
+    "¿Cuál es el importe que un conductor puede gastar sin autorización?"
+  ],
+  "despacho de Nerea Lasa Iturbe": [
+    "despacho Nerea Lasa Iturbe",
+    "¿Dónde está el despacho de Nerea Lasa Iturbe?"
+  ],
+  "donde trabaja la persona que lleva los papeles": [
+    "dónde trabaja persona papeles",
+    "¿En qué lugar trabaja la persona que se encarga de la documentación?"
+  ],
+  "Que copago cobra la mutua Arranoa por sesion": [
+    "copago mutua Arranoa sesión",
+    "¿Qué copago cobra la mutua Arranoa por cada sesión?"
+  ],
+  "¿De cuánto fue la multa por deslastrar sin anotarlo en el libro de agua de lastre?": [
+    "importe multa deslastrar sin anotar libro agua de lastre",
+    "¿Qué cuantía tuvo la multa por deslastrar sin anotarlo en el libro de agua de lastre?"
+  ],
+  "how many stops does route Norte-1 have": [
+    "number of stops route Norte-1",
+    "How many stops are on the Norte-1 route?"
+  ],
+  "cuantas horas dura cada guardia de fin de semana": [
+    "duración horas guardia fin de semana",
+    "¿Cuántas horas tiene cada guardia de fin de semana?"
+  ],
+  "importe del pid20251181": [
+    "importe pid20251181",
+    "¿Qué importe corresponde a pid20251181?"
+  ],
+  "franquicia del seguro de la 3021 MXR": [
+    "franquicia seguro 3021 MXR",
+    "¿Qué franquicia tiene asignada el seguro de la 3021 MXR?"
+  ],
+  "¿Quién era el consignatario en Vigo antes de Atlántica Ría Consignas?": [
+    "consignatario Vigo antes Atlántica Ría Consignas",
+    "¿Qué consignatario había en Vigo antes de Atlántica Ría Consignas?"
+  ],
+  "que formato de exportacion usan los informes": [
+    "formato exportación informes",
+    "¿En qué formato se exportan los informes?"
+  ],
+  "cuantos puntos tiene BRZ-1531 en la estimacion": [
+    "puntos BRZ-1531 estimación",
+    "¿Cuántos puntos de estimación tiene BRZ-1531?"
+  ],
+  "que empresa friega el almacen": [
+    "empresa limpieza almacén",
+    "¿Qué empresa se encarga de fregar el almacén?"
+  ],
+  "Cuanto cuesta la primera visita de fisioterapia segun la agenda de tarifas": [
+    "coste primera visita fisioterapia agenda tarifas",
+    "Según la agenda de tarifas, ¿cuánto cuesta la primera visita de fisioterapia?"
+  ],
+  "parket exportacion informes": [
+    "parket exportación informes",
+    "¿Cómo se exportan los informes a parket?"
+  ],
+  "con que herramienta hacemos las pruebas de extremo a extremo": [
+    "herramienta pruebas extremo a extremo",
+    "¿Qué herramienta usamos para las pruebas de extremo a extremo?"
+  ],
+  "precio de una limpieza dental en €": [
+    "precio limpieza dental €",
+    "¿Cuánto cuesta una limpieza dental en euros?"
+  ],
+  "Que tarifa tiene el blanqueamiento dental": [
+    "tarifa blanqueamiento dental",
+    "¿Cuánto cuesta el blanqueamiento dental?"
+  ],
+  "Hasta cuanto antes puede cancelar sin cargo un paciente": [
+    "cancelar sin cargo paciente antelación",
+    "¿Con cuánta antelación puede un paciente cancelar sin cargo?"
+  ],
+  "cuantas reglas de alerta activas hay en produccion": [
+    "reglas alerta activas producción",
+    "¿Cuántas reglas de alerta activas hay en el entorno de producción?"
+  ],
+  "¿Cuántas horas estuvo fondeado el buque cuando Gorka Arrieta suspendió la entrada por niebla?": [
+    "horas fondeado buque Gorka Arrieta suspendió entrada niebla",
+    "¿Cuánto tiempo permaneció fondeado el buque cuando Gorka Arrieta suspendió la entrada por niebla?"
+  ],
+  "Que hace la fisioterapeuta Laura Gomez Etxeberria": [
+    "función fisioterapeuta Laura Gomez Etxeberria",
+    "¿Cuál es el trabajo de la fisioterapeuta Laura Gomez Etxeberria?"
+  ],
+  "¿A qué hora se entregó a la policía el polizón que apareció en Valencia?": [
+    "hora entrega policía polizón Valencia",
+    "¿En qué momento del día se entregó a la policía el polizón hallado en Valencia?"
+  ],
+  "quien lleva el worktree fix/brz-1499": [
+    "responsable worktree fix/brz-1499",
+    "¿Quién está a cargo del worktree fix/brz-1499?"
+  ],
+  "cuanto desembolsamos por alojar el entorno de pruebas": [
+    "coste alojamiento entorno pruebas",
+    "¿Cuánto pagamos por alojar el entorno de pruebas?"
+  ],
+  "en cuantos dias habiles puede reclamar el cliente por un bulto danado": [
+    "días hábiles reclamar bulto dañado",
+    "¿Cuántos días hábiles tiene el cliente para reclamar por un bulto dañado?"
+  ],
+  "estado del bug BRZ-1999": [
+    "estado bug BRZ-1999",
+    "¿En qué estado se encuentra el bug BRZ-1999?"
+  ],
+  "¿Con qué banco cubrimos ahora el riesgo del dólar?": [
+    "banco cobertura riesgo dólar",
+    "¿Qué banco nos cubre ahora el riesgo de cambio del dólar?"
+  ],
+  "hasta cuando esta pausada la ingesta de staging en verano": [
+    "hasta cuándo pausada ingesta staging verano",
+    "¿Hasta qué fecha está parada la ingesta de staging durante el verano?"
+  ],
+  "se hacen entrevistas del 15 de julio al 31 de agosto": [
+    "entrevistas 15 julio 31 agosto",
+    "¿Se realizan entrevistas entre el 15 de julio y el 31 de agosto?"
+  ],
+  "¿Qué se decidió en febrero frente a mayo sobre la frecuencia del Bilbao-Valencia?": [
+    "decisión febrero mayo frecuencia Bilbao-Valencia",
+    "¿Qué se acordó en febrero y qué en mayo sobre la frecuencia del Bilbao-Valencia?"
+  ],
+  "que dinero recibe cada doce meses la asociacion de municipios de la comarca de Zelaieta": [
+    "dinero anual asociación municipios comarca Zelaieta",
+    "¿Qué cantidad recibe la asociación de municipios de la comarca de Zelaieta cada doce meses?"
+  ],
+  "cuanto cobran por media hora de fisio": [
+    "precio media hora fisio",
+    "¿Cuánto cobran por media hora de fisioterapia?"
+  ],
+  "que jornada toca repasar el registro de esterilizado": [
+    "jornada revisar registro esterilizado",
+    "¿Qué jornada toca revisar el registro de esterilizado?"
+  ],
+  "¿Qué programa de estiba usábamos antes de pasarnos a Baliza Plan?": [
+    "programa estiba antes Baliza Plan",
+    "¿Qué software de estiba utilizábamos antes de cambiar a Baliza Plan?"
+  ],
+  "que IP tiene el PID-2025-1181": [
+    "IP PID-2025-1181",
+    "¿Qué dirección IP tiene el PID-2025-1181?"
+  ],
+  "¿Quién puede firmar contratos de fletamento?": [
+    "quién firma contratos fletamento",
+    "¿Qué personas están autorizadas a firmar contratos de fletamento?"
+  ],
+  "version minima de Chrome soportada": [
+    "versión mínima Chrome soportada",
+    "¿Cuál es la versión mínima de Chrome que admite?"
+  ],
+  "que se hace en el paso 4 de la publicacion": [
+    "paso 4 publicación",
+    "¿Qué toca hacer en el paso 4 de la publicación?"
+  ],
+  "cuantos dias guardamos los logs de produccion": [
+    "días retención logs producción",
+    "¿Cuántos días se conservan los logs de producción?"
+  ],
+  "que canal usa la regla de bateria baja de inversor": [
+    "canal regla batería baja inversor",
+    "¿Qué canal utiliza la regla de batería baja del inversor?"
+  ],
+  "¿Cuál es el número de póliza del seguro de la carga con Proa Risk Partners?": [
+    "número póliza seguro carga Proa Risk Partners",
+    "¿Qué número tiene la póliza del seguro de la carga con Proa Risk Partners?"
+  ],
+  "¿Cuándo pasamos el seguro de la carga de Mutua Naval Orbe a Lonja Seguros Marítimos?": [
+    "fecha cambio seguro carga Mutua Naval Orbe Lonja Seguros Marítimos",
+    "¿En qué fecha cambiamos el seguro de la carga de Mutua Naval Orbe a Lonja Seguros Marítimos?"
+  ],
+  "que dias se reparte en la zona norte": [
+    "días reparto zona norte",
+    "¿Qué días se hace el reparto en la zona norte?"
+  ],
+  "¿Qué buques han pasado por dique seco en 2026?": [
+    "buques dique seco 2026",
+    "¿Qué barcos han entrado en dique seco durante 2026?"
+  ],
+  "dbprod2 puerto": [
+    "puerto dbprod2",
+    "¿Qué puerto usa dbprod2?"
+  ],
+  "¿Qué buques de la flota navegan con bandera de Malta?": [
+    "buques flota bandera Malta",
+    "¿Qué buques de la flota tienen bandera de Malta?"
+  ],
+  "¿Cuánto nos costó la huelga de estibadores de julio?": [
+    "coste huelga estibadores julio",
+    "¿Qué importe supuso para nosotros la huelga de estibadores de julio?"
+  ],
+  "gasto de trab. de campo en Navarra el 1er ano": [
+    "gasto trab. campo Navarra 1er año",
+    "¿Cuánto se gastó en trabajo de campo en Navarra en el 1er año?"
+  ],
+  "Donde se tiran las agujas usadas en la clinica": [
+    "dónde tirar agujas usadas clínica",
+    "¿En qué contenedor se desechan las agujas usadas en la clínica?"
+  ],
+  "que turno de guardia cubre Olalla Teixidor": [
+    "turno guardia Olalla Teixidor",
+    "¿Qué turno de guardia le toca a Olalla Teixidor?"
+  ],
+  "que motivo llevo a subir la tarifa de la valoracion inicial": [
+    "motivo subida tarifa valoración inicial",
+    "¿Por qué razón se subió la tarifa de la valoración inicial?"
+  ],
+  "que host sirve las lecturas del panel en produccion": [
+    "host lecturas panel producción",
+    "¿Qué host sirve los datos del panel en producción?"
+  ],
+  "que cambios trae la version v4.2.3": [
+    "cambios versión v4.2.3",
+    "¿Qué novedades incluye la versión v4.2.3?"
+  ],
+  "en que pagina empieza el capitulo 6 de la tesis": [
+    "página inicio capítulo 6 tesis",
+    "¿Qué número de página marca el inicio del capítulo 6 de la tesis?"
+  ],
+  "cuando es el congreso de geografia agraria de octubre": [
+    "fecha congreso geografía agraria octubre",
+    "¿En qué fechas se celebra el congreso de geografía agraria de octubre?"
+  ],
+  "cuanto tarda la revision de la Chrome Web Store": [
+    "tiempo revisión Chrome Web Store",
+    "¿Cuánto tiempo tarda en completarse la revisión de la Chrome Web Store?"
+  ],
+  "cuantos bultos caben como maximo en una furgoneta por ruta": [
+    "máximo bultos furgoneta por ruta",
+    "¿Cuál es el número máximo de bultos que caben en una furgoneta por ruta?"
+  ],
+  "¿Qué buques han tenido una avería de motor este año?": [
+    "buques avería motor este año",
+    "¿Qué barcos han sufrido una avería de motor durante este año?"
+  ],
+  "at what time are the charging posts inspected": [
+    "time inspection charging posts",
+    "What time is set for inspecting the charging posts?"
+  ],
+  "What is the copay of Mutua Arrano per physiotherapy session?": [
+    "copay Mutua Arrano physiotherapy session",
+    "How much copay does Mutua Arrano charge for each physiotherapy session?"
+  ],
+  "Desde que fecha hasta que fecha es el horario de verano segun AGENTS": [
+    "fechas horario de verano AGENTS",
+    "Según AGENTS, ¿entre qué fechas se aplica el horario de verano?"
+  ],
+  "desde cuando ya no se usa Jenkins": [
+    "desde cuándo no se usa Jenkins",
+    "¿A partir de qué fecha dejó de usarse Jenkins?"
+  ],
+  "¿Cuánto costó reparar la hélice del remolcador Itsas Gorri?": [
+    "coste reparación hélice remolcador Itsas Gorri",
+    "¿Qué importe supuso arreglar la hélice del remolcador Itsas Gorri?"
+  ],
+  "quien hace la guardai del sabado y a que hora": [
+    "quién hace guardia sábado hora",
+    "¿Quién cubre la guardia del sábado y a qué hora empieza?"
+  ],
+  "Que poliza tiene la mutua Arranotxo": [
+    "póliza mutua Arranotxo",
+    "¿Qué póliza tiene contratada la mutua Arranotxo?"
+  ],
+  "cuantas peticiones por minuto admite la API": [
+    "peticiones por minuto API límite",
+    "¿Cuántas peticiones por minuto acepta la API?"
+  ],
+  "receta de la tortilla de patatas": [
+    "receta tortilla de patatas",
+    "¿Cómo se prepara la tortilla de patatas?"
+  ],
+  "cuantas reglas de alerta tiene el staging del servicio de alertas": [
+    "reglas alerta staging servicio alertas",
+    "¿Cuántas reglas de alerta tiene el entorno staging del servicio de alertas?"
+  ],
+  "OT-3391": [
+    "OT-3391 información",
+    "¿Qué es OT-3391?"
+  ],
+  "quien redacto el acta del comite de octubre": [
+    "autor acta comité octubre",
+    "¿Quién escribió el acta del comité de octubre?"
+  ],
+  "¿Cuánto es el presupuesto de formación de tripulaciones para 2027?": [
+    "presupuesto formación tripulaciones 2027",
+    "¿Qué importe tiene previsto la formación de tripulaciones para 2027?"
+  ],
+  "How many days does Land Tenure Notes Belaskoa take to give a first answer?": [
+    "days Land Tenure Notes Belaskoa first answer",
+    "How long does Land Tenure Notes Belaskoa need before giving its first reply?"
+  ],
+  "commit 4f9a2c1": [
+    "commit 4f9a2c1 detalles",
+    "What does commit 4f9a2c1 contain?"
+  ],
+  "a que revista mandamos el articulo principal": [
+    "revista envío artículo principal",
+    "¿A qué revista enviamos el artículo principal?"
+  ],
+  "matricula de la furgoneta de reparto": [
+    "matrícula furgoneta reparto",
+    "¿Qué matrícula tiene la furgoneta de reparto?"
+  ],
+  "Cuanto cuesta la sesion individual de psicologia ahora": [
+    "precio sesión individual psicología ahora",
+    "¿Cuál es el coste actual de una sesión individual de psicología?"
+  ],
+  "hay que avisar 4 meses antes para dejar la nave": [
+    "aviso 4 meses antes dejar nave",
+    "¿Con 4 meses de antelación hay que avisar para dejar la nave?"
+  ],
+  "lurcv07 que convenio es": [
+    "convenio lurcv07",
+    "¿Qué convenio corresponde a lurcv07?"
+  ],
+  "¿Qué hallazgos de auditoría siguen abiertos?": [
+    "hallazgos auditoría abiertos",
+    "¿Qué hallazgos de auditoría continúan sin cerrar?"
+  ],
+  "con que se registran las notas de campo, ya que el papel no se usa": [
+    "registro notas de campo sin papel",
+    "¿Con qué herramienta se registran las notas de campo, ya que no se usa papel?"
+  ],
+  "cuanto dura una invitacion al plan Equipo antes de caducar": [
+    "duración invitación plan Equipo caducar",
+    "¿Cuánto tiempo está vigente una invitación al plan Equipo antes de caducar?"
+  ],
+  "quien nos suministra boligrafos y folios": [
+    "proveedor bolígrafos folios",
+    "¿Quién nos proporciona los bolígrafos y los folios?"
+  ],
+  "¿Qué consignataria nos llevaba los buques en Vigo en junio de 2026?": [
+    "consignataria buques Vigo junio 2026",
+    "¿Qué consignataria gestionaba nuestros buques en Vigo durante junio de 2026?"
+  ],
+  "When will the Jornadas de Derecho Agrario take place?": [
+    "date Jornadas de Derecho Agrario",
+    "On what date will the Jornadas de Derecho Agrario be held?"
+  ],
+  "Who is in charge of implants at the Centro site?": [
+    "implants responsible Centro site",
+    "Which person handles implants at the Centro site?"
+  ],
+  "en que despacho trabaja Nerea Lasa Urkiola": [
+    "despacho Nerea Lasa Urkiola",
+    "¿Cuál es el despacho de Nerea Lasa Urkiola?"
+  ],
+  "cuando se publica una version si el dia siguiente es festivo": [
+    "publicación versión día siguiente festivo",
+    "¿Cuándo se publica una versión si al día siguiente es festivo?"
+  ],
+  "cuanto tiene que medir como minimo el resumen en ingles": [
+    "mínimo extensión resumen inglés",
+    "¿Cuál es la extensión mínima del resumen en inglés?"
+  ],
+  "en que poste se cargan las furgonetas electricas": [
+    "poste carga furgonetas eléctricas",
+    "¿En qué poste se recargan las furgonetas eléctricas?"
+  ],
+  "¿Con qué sistema seguimos hoy los contenedores?": [
+    "sistema contenedores hoy",
+    "¿Qué sistema se usa actualmente para seguir los contenedores?"
+  ],
+  "Cuanto cuesta la primera visita de fisioterapia": [
+    "precio primera visita fisioterapia",
+    "¿Cuánto hay que pagar por la primera visita de fisioterapia?"
+  ],
+  "a que hora empieza la guardia del domingo": [
+    "hora inicio guardia domingo",
+    "¿A qué hora arranca la guardia del domingo?"
+  ],
+  "What is the open-access publication cost of Revista Ibaia de Geografia Rural Aplicada?": [
+    "open-access cost Revista Ibaia de Geografia Rural Aplicada",
+    "How much does Revista Ibaia de Geografia Rural Aplicada charge for open-access publication?"
+  ],
+  "bugs abiertos de la v3": [
+    "bugs abiertos v3",
+    "¿Qué bugs siguen abiertos en la v3?"
+  ],
+  "telefono de Talleres Irati": [
+    "teléfono Talleres Irati",
+    "¿Cuál es el número de teléfono de Talleres Irati?"
+  ],
+  "cuanto dura el ciclo de un lote de 12 pestañas": [
+    "duración ciclo lote 12 pestañas",
+    "¿Cuánto tarda en completarse el ciclo de un lote de 12 pestañas?"
+  ],
+  "Que fax usa recepcion Norte para confirmar citas": [
+    "fax recepción Norte confirmar citas",
+    "¿Qué número de fax usa la recepción Norte para confirmar citas?"
+  ],
+  "reunon comite octubre hora": [
+    "hora reunión comité octubre",
+    "¿A qué hora es la reunión del comité de octubre?"
+  ],
+  "cuando cae el seminario de doctorandos si es festivo": [
+    "seminario doctorandos festivo fecha",
+    "¿Cuándo se celebra el seminario de doctorandos si coincide con un festivo?"
+  ],
+  "brz1477": [
+    "brz1477 información",
+    "¿Qué es brz1477?"
+  ],
+  "¿Cuándo vendimos el Albor Gregal?": [
+    "fecha venta Albor Gregal",
+    "¿En qué fecha se vendió el Albor Gregal?"
+  ],
+  "donde esta el despacho del tutor de la tesis": [
+    "dónde despacho tutor tesis",
+    "¿En qué lugar está el despacho del tutor de la tesis?"
+  ],
+  "cuanto se paga al ano al grupo por el convenio": [
+    "pago anual grupo convenio",
+    "¿Qué cantidad anual recibe el grupo por el convenio?"
+  ],
+  "facturas de agosto de Talleres Irati": [
+    "facturas agosto Talleres Irati",
+    "¿Qué facturas de agosto hay de Talleres Irati?"
+  ],
+  "reunon qa": [
+    "reunión QA",
+    "¿Cuándo es la reunión de QA?"
+  ],
+  "cuantos dias tarda en responder la Revista Ibaia de Geografia Rural": [
+    "días respuesta Revista Ibaia de Geografia Rural",
+    "¿Cuántos días tarda la Revista Ibaia de Geografia Rural en contestar?"
+  ],
+  "BRZ-1423": [
+    "BRZ-1423 información",
+    "¿Qué es BRZ-1423?"
+  ],
+  "con que herramienta se despliega ahora": [
+    "herramienta despliegue actual",
+    "¿Qué herramienta se utiliza ahora para desplegar?"
+  ],
+  "cuando depositamos la tesis": [
+    "fecha depósito tesis",
+    "¿En qué fecha se deposita la tesis?"
+  ],
+  "correo de Unai Zubieta": [
+    "correo Unai Zubieta",
+    "¿Cuál es el correo electrónico de Unai Zubieta?"
+  ],
+  "cuanto dura la parada de descanso a mitad de ruta": [
+    "duración parada descanso mitad ruta",
+    "¿Cuánto tiempo está previsto para la parada de descanso a mitad de ruta?"
+  ],
+  "en que puerto escucha el demonio local": [
+    "puerto demonio local",
+    "¿Qué puerto usa el demonio local?"
+  ],
+  "que base de datos de series temporales usamos ahora": [
+    "base datos series temporales actual",
+    "¿Qué base de datos de series temporales estamos usando ahora?"
+  ],
+  "que hay que comprobar antes de promover la replica de la base": [
+    "comprobar antes promover réplica base",
+    "¿Qué hay que verificar antes de promover la réplica de la base?"
+  ],
+  "que dia se publico la 2.4.0": [
+    "fecha publicación 2.4.0",
+    "¿En qué día se publicó la versión 2.4.0?"
+  ],
+  "quien da el visto bueno final para sacar una release": [
+    "visto bueno final release",
+    "¿Quién aprueba definitivamente sacar una release?"
+  ],
+  "kilometros al final de octubre de la 3021 MXR": [
+    "kilómetros final octubre 3021 MXR",
+    "¿Cuántos kilómetros tenía la 3021 MXR a final de octubre?"
+  ],
+  "sol2208": [
+    "sol2208 información",
+    "¿Qué es sol2208?"
+  ],
+  "hasta cuando recibe parches la rama 2.7": [
+    "hasta cuándo parches rama 2.7",
+    "¿Hasta qué fecha recibe parches la rama 2.7?"
+  ],
+  "cuando es la sesion de seguimiento de agosto": [
+    "fecha sesión seguimiento agosto",
+    "¿En qué fecha es la sesión de seguimiento de agosto?"
+  ],
+  "Donde se piden las citas de primera visita que aparecen en el resumen de la Sede Centro": [
+    "dónde pedir citas primera visita resumen Sede Centro",
+    "¿En qué lugar se solicitan las citas de primera visita que figuran en el resumen de la Sede Centro?"
+  ],
+  "quien lleva el worktree feat/modo-oscuro": [
+    "responsable worktree feat/modo-oscuro",
+    "¿Quién se ocupa del worktree feat/modo-oscuro?"
+  ],
+  "reglas del fuera de juego en el futbol": [
+    "reglas fuera de juego fútbol",
+    "¿Cómo funciona la regla del fuera de juego en el fútbol?"
+  ],
+  "cuanto tarda la prueba restaurar_500_pestanas": [
+    "duración prueba restaurar_500_pestanas",
+    "¿Cuánto tarda en ejecutarse la prueba restaurar_500_pestanas?"
+  ],
+  "que toca hacer el 19 dic": [
+    "toca hacer 19 dic",
+    "¿Qué tengo que hacer el 19 de diciembre?"
+  ],
+  "que linea de investigacion tiene Marta Ibarra en el grupo": [
+    "línea investigación Marta Ibarra grupo",
+    "¿En qué línea de investigación trabaja Marta Ibarra en el grupo?"
+  ],
+  "Cuanto cuesta la consulta de Laura Gomez Etxebarria": [
+    "precio consulta Laura Gomez Etxebarria",
+    "¿Cuál es el coste de la consulta de Laura Gomez Etxebarria?"
+  ],
+  "cuantos metros cuadrados tiene la nave": [
+    "metros cuadrados nave",
+    "¿Qué superficie en metros cuadrados tiene la nave?"
+  ],
+  "Que pasa con un sabado alterno que cae en festivo": [
+    "sábado alterno festivo",
+    "¿Qué ocurre con un sábado alterno que cae en festivo?"
+  ]
+}

@@ -1,0 +1,5 @@
+.mem/*
+!.mem/eval-preguntas.json
+*.tmp
+__pycache__/
+*.pyc

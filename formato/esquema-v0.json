@@ -1,0 +1,179 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:oamf:esquema:v0.1",
+ "title": "OAMF v0.1 - Open Agent Memory Format (paquete de memoria de proyecto)",
+ "description": "Formato abierto, versionado y sin dependencias propietarias para mover la memoria de un proyecto (estado, lecciones, pendientes, decisiones con su historial y notas con encabezado) entre herramientas sin perdida. Un paquete es un unico objeto JSON en UTF-8. Los textos van literales (bytes exactos, incluidos BOM y saltos de linea) y cada artefacto lleva su huella SHA-256. Las decisiones son un registro de solo anadir: varias lineas con el mismo id son versiones y manda la ultima. Lo que este esquema no recoge se valida en formato/validar.py (integridad y ciclos de supersedes, coherencia de huellas, propiedades y texto_original). Licencia del esquema: la del repositorio.",
+ "x-oamf-interoperabilidad": {
+  "lorekit": {
+   "referencia": "LoreKit, 'Agent memory needs its OpenTelemetry moment' (2026-11-07), https://www.lorekit.io/blog/open-agent-memory-format ; esquema y formato en disco con licencia MIT en https://github.com/mthines/lorekit",
+   "relacion": "OAMF sigue las pruebas de conformidad que propone ese articulo: ida y vuelta sin perder nada, atributos desconocidos que sobreviven a una reescritura y registros sustituidos que se leen como sustituidos. Correspondencias: supersedes = supersedes; procedencia (autor, agente, modelo, canal) = written_by; propiedades del encabezado YAML de las notas = envoltorio frontmatter del registro de LoreKit."
+  },
+  "w3c": {
+   "referencia": "W3C AI Agent Memory Interoperability Community Group, https://www.w3.org/community/ai-agent-memory-interop/ (carta v1.1 adoptada el 2026-11-23); W3C AI Knowledge Representation Community Group, https://www.w3.org/community/aikr/ ; W3C PROV-O, https://www.w3.org/TR/prov-o/",
+   "relacion": "Ese grupo comunitario prepara perfiles de interoperabilidad, criterios de conformidad, vectores de prueba y una suite. OAMF aporta lo mismo a su escala (formato/conformidad/). Un grupo comunitario del W3C no publica Recomendaciones del W3C: OAMF no es un estandar del W3C ni lo pretende. La procedencia se puede llevar a PROV-O (prov:wasAttributedTo para autor y agente)."
+  }
+ },
+ "x-oamf-alias": {
+  "descripcion": "Nombres neutrales del formato y el campo que los guarda. Los campos se exportan con su nombre real para no perder nada.",
+  "tema": "title",
+  "decision": "decision",
+  "motivo": "why",
+  "alternativas": "discarded",
+  "fecha": "date",
+  "estado": "status",
+  "supersedes": "supersedes",
+  "responde_a": "responde_a",
+  "procedencia": "procedencia",
+  "confianza": "confianza"
+ },
+ "type": "object",
+ "required": ["oamf_version", "generador", "creado", "proyecto", "artefactos"],
+ "properties": {
+  "$schema": {"type": "string", "description": "Identificador de este esquema (urn:oamf:esquema:v0.1)."},
+  "oamf_version": {"const": "0.1", "description": "Version del formato. Un lector de 0.1 rechaza cualquier otra."},
+  "generador": {
+   "type": "object",
+   "required": ["nombre"],
+   "properties": {
+    "nombre": {"type": "string"},
+    "version": {"type": "string"}
+   },
+   "description": "Herramienta que escribio el paquete."
+  },
+  "creado": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+   "description": "Instante de exportacion en UTC (ISO 8601)."
+  },
+  "proyecto": {
+   "type": "object",
+   "required": ["nombre"],
+   "properties": {
+    "nombre": {"type": "string", "pattern": "^[^\\\\/]*$", "description": "Nombre de la carpeta del proyecto. Nunca una ruta absoluta."},
+    "configuracion": {
+     "type": "object",
+     "description": "Solo las claves de docs/esquema-registros.md. Nunca rutas, credenciales ni ajustes de la nube.",
+     "properties": {
+      "privacidad": {"enum": ["air-gapped", "privado", "equipo"]},
+      "perfil": {},
+      "capas": {},
+      "confianza_agente": {"type": "string"}
+     },
+     "additionalProperties": false
+    }
+   },
+   "additionalProperties": false
+  },
+  "filtros": {
+   "type": "object",
+   "description": "Que se dejo fuera o se cambio al exportar. Un paquete con cuarentena excluida o secretos redactados no es una copia completa.",
+   "properties": {
+    "cuarentena": {"enum": ["incluida", "excluida"]},
+    "secretos": {"enum": ["ninguno", "redactados"], "description": "Los secretos redactados se sustituyen por [SECRETO-REDACTADO]."}
+   }
+  },
+  "artefactos": {
+   "type": "object",
+   "properties": {
+    "estado": {"$ref": "#/$defs/textoONulo", "description": "memoria/estado.md"},
+    "lecciones": {"$ref": "#/$defs/textoONulo", "description": "memoria/lecciones.md"},
+    "pendientes": {"$ref": "#/$defs/textoONulo", "description": "memoria/pendientes.md (opcional)"},
+    "decisiones": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/decisiones"}], "description": "memoria/decisiones.jsonl"},
+    "notas": {"type": "array", "maxItems": 20000, "items": {"$ref": "#/$defs/nota"}, "description": "memoria/notas/**/*.md"}
+   },
+   "additionalProperties": false
+  }
+ },
+ "$defs": {
+  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "fecha": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "AAAA-MM-DD, fecha de calendario real."},
+  "textoONulo": {
+   "oneOf": [
+    {"type": "null"},
+    {
+     "type": "object",
+     "required": ["contenido", "sha256"],
+     "properties": {
+      "contenido": {"type": "string", "description": "Texto literal del archivo, sin normalizar."},
+      "sha256": {"$ref": "#/$defs/sha256", "description": "SHA-256 de los bytes UTF-8 de contenido."}
+     },
+     "additionalProperties": false
+    }
+   ]
+  },
+  "procedencia": {
+   "type": "object",
+   "properties": {
+    "autor": {"type": "string"},
+    "agente": {"type": "string"},
+    "modelo": {"type": "string"},
+    "canal": {"enum": ["", "consola", "mcp", "ingesta", "importar", "servidor"]}
+   },
+   "additionalProperties": false
+  },
+  "registroDecision": {
+   "type": "object",
+   "description": "Una linea de decisiones.jsonl tal cual. Los campos desconocidos se conservan sin tocar.",
+   "required": ["id", "title", "decision"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^\\S+$"},
+    "date": {"oneOf": [{"const": ""}, {"$ref": "#/$defs/fecha"}]},
+    "title": {"type": "string"},
+    "decision": {"type": "string"},
+    "discarded": {"type": "string"},
+    "why": {"type": "string"},
+    "body": {"type": "string", "description": "Texto que se indexa. Nunca incluye procedencia ni confianza."},
+    "status": {"enum": ["active", "overturned", "superseded", "anulada", "superada"]},
+    "supersedes": {"type": "string", "description": "Id sustituida. Debe existir en el paquete y no formar ciclos."},
+    "responde_a": {"type": "string"},
+    "verified_commit": {"type": "string"},
+    "referenced_paths": {"type": "array", "items": {"type": "string"}},
+    "op_key": {"type": "string"},
+    "op_hash": {"type": "string"},
+    "anulada": {"type": "string"},
+    "reactivada": {"type": "string"},
+    "supersedes_original": {"type": "string"},
+    "religada": {"type": "string"},
+    "procedencia": {"$ref": "#/$defs/procedencia"},
+    "confianza": {"enum": ["verificada", "cuarentena"], "description": "Si falta, verificada."},
+    "confirmacion": {
+     "type": "object",
+     "required": ["fecha"],
+     "properties": {"por": {"type": "string"}, "fecha": {"$ref": "#/$defs/fecha"}}
+    }
+   },
+   "additionalProperties": true
+  },
+  "decisiones": {
+   "type": "object",
+   "required": ["registros", "sha256"],
+   "properties": {
+    "registros": {"type": "array", "items": {"$ref": "#/$defs/registroDecision"}, "description": "Todas las lineas validas en orden; manda la ultima de cada id."},
+    "texto_original": {"type": "string", "description": "Solo si el archivo no es la serializacion canonica (lineas en blanco, corruptas, orden de claves distinto, BOM o \\r\\n). Debe dar los mismos registros."},
+    "sha256": {"$ref": "#/$defs/sha256", "description": "SHA-256 de texto_original o, si falta, de la serializacion canonica: json.dumps(registro, ensure_ascii=False) con U+2028 y U+2029 escapados, una linea por registro terminada en \\n."}
+   },
+   "additionalProperties": false
+  },
+  "nota": {
+   "type": "object",
+   "required": ["ruta", "propiedades", "confianza", "contenido", "sha256"],
+   "properties": {
+    "ruta": {
+     "type": "string",
+     "maxLength": 240,
+     "pattern": "^(?![/\\\\])(?![A-Za-z]:)(?!.*(^|/)\\.\\.?(/|$))[^\\\\:]+\\.[mM][dD]$",
+     "description": "Relativa a memoria/notas/, con '/'. Sin '..', sin rutas absolutas, sin unidades de Windows, sin nombres reservados."
+    },
+    "propiedades": {
+     "type": "object",
+     "description": "Vista derivada del encabezado YAML (Obsidian): escalares como texto, listas en bloque como listas. Debe coincidir con contenido.",
+     "additionalProperties": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]}
+    },
+    "confianza": {"enum": ["verificada", "cuarentena"]},
+    "contenido": {"type": "string", "description": "Nota literal entera (encabezado y cuerpo), nunca reescrita."},
+    "sha256": {"$ref": "#/$defs/sha256"}
+   },
+   "additionalProperties": false
+  }
+ }
+}

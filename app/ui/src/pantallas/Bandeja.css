@@ -1,0 +1,408 @@
+.pagina.pagina-bandeja {
+  max-width: 1000px;
+}
+
+.pagina-bandeja .bandeja {
+  min-width: 0;
+}
+
+.pagina-bandeja .bandeja-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0 1rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.pagina-bandeja .bandeja-total {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 0.8rem;
+}
+
+.pagina-bandeja .bandeja-recuento {
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--borde);
+  border-radius: 5px;
+  color: var(--texto);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagina-bandeja .bandeja-navegacion,
+.pagina-bandeja .bandeja-teclas {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pagina-bandeja .bandeja-posicion {
+  margin-inline-end: 0.65rem;
+  color: var(--texto-3);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagina-bandeja .bandeja-teclas {
+  margin-inline-end: 0.6rem;
+}
+
+.pagina-bandeja .bandeja-navegacion button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--texto-2);
+}
+
+.pagina-bandeja .bandeja-consulta {
+  margin: 0 0 1rem;
+  color: var(--texto-2);
+  font-size: 0.8rem;
+}
+
+.pagina-bandeja .tarjetas {
+  gap: 0.5rem;
+}
+
+.pagina-bandeja .tarjeta-revision {
+  min-width: 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid transparent;
+  border-bottom-color: var(--borde);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+.pagina-bandeja .tarjeta-revision.activa {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-color: var(--borde-fuerte);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: none;
+}
+
+.pagina-bandeja .bandeja-origen {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.pagina-bandeja .bandeja-indice {
+  flex: none;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 1px solid var(--borde);
+  background: transparent;
+  color: var(--texto-3);
+  font-family: var(--fuente-mono);
+  font-size: 0.65rem;
+  font-weight: 400;
+}
+
+.pagina-bandeja .activa .bandeja-indice {
+  border-color: var(--acento-borde);
+  background: var(--acento-suave);
+  color: var(--acento);
+}
+
+.pagina-bandeja .bandeja-origen .meta {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--texto-3);
+  font-size: 0.73rem;
+  overflow-wrap: anywhere;
+}
+
+.pagina-bandeja .bandeja-estado {
+  flex: none;
+  color: var(--acento);
+  font-size: 0.68rem;
+}
+
+.pagina-bandeja .bandeja-contenido {
+  min-width: 0;
+  margin-inline-start: 2.4rem;
+}
+
+.pagina-bandeja .tarjeta-revision .texto-propuesta {
+  margin: 0 0 0.65rem;
+  color: var(--texto-2);
+  font-family: var(--fuente-editorial, Georgia, serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pagina-bandeja .tarjeta-revision.activa .texto-propuesta {
+  margin-bottom: 1rem;
+  color: var(--texto);
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  line-height: 1.4;
+}
+
+.pagina-bandeja .tarjeta-revision .fuente {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--texto-3);
+  font-size: 0.7rem;
+}
+
+.pagina-bandeja .fuente > .icono {
+  margin-top: 0.15rem;
+}
+
+.pagina-bandeja .bandeja-contexto {
+  margin: 1.25rem 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--acento-borde);
+}
+
+.pagina-bandeja .bandeja-contexto figcaption {
+  margin-bottom: 0.35rem;
+  color: var(--texto-3);
+  font-size: 0.68rem;
+}
+
+.pagina-bandeja .bandeja-contexto blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--texto-2);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pagina-bandeja .bandeja-contexto mark {
+  padding: 0.05em 0.1em;
+  background: var(--acento-suave);
+  color: var(--texto);
+  box-decoration-break: clone;
+}
+
+.pagina-bandeja .tarjeta-revision .alerta-datos {
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0.65rem 0.8rem;
+  border-color: var(--verifica-borde);
+  border-radius: 6px;
+  background: var(--verifica-suave);
+  color: var(--verifica);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.pagina-bandeja .alerta-datos > .icono {
+  margin-top: 0.16rem;
+}
+
+.pagina-bandeja .tarjeta-revision .barra-acciones {
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde);
+}
+
+.pagina-bandeja .barra-acciones > button {
+  min-height: 33px;
+  padding: 0.4rem 0.65rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--texto-2);
+  font-size: 0.76rem;
+}
+
+.pagina-bandeja .barra-acciones > button:hover:not(:disabled) {
+  border-color: var(--borde-fuerte);
+  background: var(--elevado);
+  color: var(--texto);
+}
+
+.pagina-bandeja button.bandeja-aprobar {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--sobre-acento, #282018);
+}
+
+.pagina-bandeja button.bandeja-aprobar:hover:not(:disabled) {
+  border-color: var(--acento-fuerte);
+  background: var(--acento-fuerte);
+  color: var(--sobre-acento, #282018);
+}
+
+.pagina-bandeja .barra-acciones > .peligro:hover:not(:disabled) {
+  border-color: var(--peligro-borde);
+  background: var(--peligro-suave);
+  color: var(--peligro);
+}
+
+.pagina-bandeja .bandeja kbd {
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.2rem;
+  border-width: 1px;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--texto-3);
+  font-size: 0.6rem;
+  font-weight: 400;
+}
+
+.pagina-bandeja .barra-acciones kbd {
+  margin-inline-start: 0.3rem;
+}
+
+.pagina-bandeja .bandeja-aprobar kbd {
+  border-color: color-mix(in srgb, currentColor 25%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  color: inherit;
+}
+
+.pagina-bandeja .barra-acciones > .bandeja-lote {
+  margin-inline-start: auto;
+  padding-inline: 0.3rem;
+  color: var(--texto-3);
+  font-size: 0.7rem;
+  white-space: normal;
+  text-align: start;
+}
+
+.pagina-bandeja .bandeja-papelera {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0.8rem 0 0;
+  color: var(--texto-3);
+  font-size: 0.67rem;
+}
+
+.pagina-bandeja .bandeja-papelera .icono {
+  margin-top: 0.2rem;
+}
+
+.pagina-bandeja .tarjeta-revision:not(.activa) .bandeja-contexto {
+  display: none;
+}
+
+.pagina-bandeja .tarjeta-revision:not(.activa) .barra-acciones {
+  margin-top: 0.65rem;
+  padding-top: 0;
+  border: 0;
+}
+
+.pagina-bandeja .tarjeta-revision:not(.activa) .bandeja-aprobar {
+  border-color: var(--borde);
+  background: transparent;
+  color: var(--texto-2);
+}
+
+.pagina-bandeja .tarjeta-revision form,
+.pagina-bandeja .tarjeta-revision form label {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.pagina-bandeja .tarjeta-revision form {
+  margin: 0 0 1rem;
+}
+
+.pagina-bandeja .tarjeta-revision form label {
+  color: var(--texto-2);
+  font-size: 0.78rem;
+}
+
+.pagina-bandeja .tarjeta-revision textarea {
+  min-height: 120px;
+  width: 100%;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.pagina-bandeja .confirmar-lote {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--acento-borde);
+  border-radius: 6px;
+  background: var(--acento-suave);
+  color: var(--texto-2);
+  font-size: 0.8rem;
+}
+
+.pagina-bandeja .bandeja-completa {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 4rem 1rem;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-3);
+}
+
+.pagina-bandeja .bandeja-completa .vacio {
+  padding: 0;
+  border: 0;
+  color: var(--texto-2);
+}
+
+@media (max-width: 820px) {
+  .pagina-bandeja .tarjeta-revision,
+  .pagina-bandeja .tarjeta-revision.activa {
+    padding: 1.1rem;
+  }
+
+  .pagina-bandeja .bandeja-estado {
+    display: none;
+  }
+
+  .pagina-bandeja .bandeja-contenido {
+    margin-inline-start: 0;
+  }
+
+  .pagina-bandeja .barra-acciones > .bandeja-lote {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    margin-inline-start: 0;
+    margin-top: 0.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagina-bandeja .bandeja-teclas {
+    display: none;
+  }
+
+  .pagina-bandeja .bandeja-cabecera {
+    gap: 0.5rem;
+  }
+
+  .pagina-bandeja .barra-acciones kbd {
+    display: none;
+  }
+
+  .pagina-bandeja .tarjeta-revision .acciones button {
+    max-width: 100%;
+    white-space: normal;
+  }
+}

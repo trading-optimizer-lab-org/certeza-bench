@@ -1,0 +1,62 @@
+{
+ "$schema": "urn:oamf:esquema:v0.1",
+ "oamf_version": "0.1",
+ "generador": {
+  "nombre": "ejemplo",
+  "version": "1.0"
+ },
+ "creado": "2026-12-11T09:30:00Z",
+ "proyecto": {
+  "nombre": "proyecto-ejemplo",
+  "configuracion": {
+   "privacidad": "privado"
+  }
+ },
+ "filtros": {
+  "cuarentena": "incluida",
+  "secretos": "ninguno"
+ },
+ "artefactos": {
+  "decisiones": {
+   "registros": [
+    {
+     "id": "dec-0a1b2c3d4e5f",
+     "date": "2026-11-02",
+     "title": "Base de datos",
+     "decision": "Usar SQLite",
+     "discarded": "Postgres",
+     "why": "Sin servidor",
+     "body": "- Decisión: Usar SQLite",
+     "status": "active",
+     "supersedes": "",
+     "verified_commit": "",
+     "referenced_paths": [
+      "motor/indice.py"
+     ],
+     "procedencia": {
+      "autor": "ana",
+      "agente": "",
+      "modelo": "",
+      "canal": "consola"
+     }
+    },
+    {
+     "id": "dec-1a2b3c4d5e6f",
+     "date": "2026-11-20",
+     "title": "Base de datos",
+     "decision": "SQLite con WAL",
+     "discarded": "",
+     "why": "Concurrencia",
+     "body": "- Decisión: SQLite con WAL\n- Responde a: que base usamos",
+     "status": "active",
+     "supersedes": "dec-0a1b2c3d4e5f",
+     "verified_commit": "",
+     "referenced_paths": [],
+     "responde_a": "que base usamos"
+    }
+   ],
+   "texto_original": "﻿{\"id\": \"dec-0a1b2c3d4e5f\", \"date\": \"2026-11-02\", \"title\": \"Base de datos\", \"decision\": \"Usar SQLite\", \"discarded\": \"Postgres\", \"why\": \"Sin servidor\", \"body\": \"- Decisi\\u00f3n: Usar SQLite\", \"status\": \"active\", \"supersedes\": \"\", \"verified_commit\": \"\", \"referenced_paths\": [\"motor/indice.py\"], \"procedencia\": {\"autor\": \"ana\", \"agente\": \"\", \"modelo\": \"\", \"canal\": \"consola\"}}\r\n\r\nno es json\r\n{\"id\": \"dec-1a2b3c4d5e6f\", \"date\": \"2026-11-20\", \"title\": \"Base de datos\", \"decision\": \"SQLite con WAL\", \"discarded\": \"\", \"why\": \"Concurrencia\", \"body\": \"- Decisión: SQLite con WAL\\n- Responde a: que base usamos\", \"status\": \"active\", \"supersedes\": \"dec-0a1b2c3d4e5f\", \"verified_commit\": \"\", \"referenced_paths\": [], \"responde_a\": \"que base usamos\"}\r\n",
+   "sha256": "7db81f72fc4c5562502d85d016c7ba806dc1bdb174ba399541ead04f56ffd39a"
+  }
+ }
+}

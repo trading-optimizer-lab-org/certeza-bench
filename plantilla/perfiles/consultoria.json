@@ -1,0 +1,35 @@
+{
+  "nombre": "consultoria",
+  "titulo": "Consultoría o agencia",
+  "descripcion": "Clientes, entregables, alcance acordado y revisiones de cada proyecto.",
+  "vocabulario": "usuario",
+  "reglas": [
+    "Cada entregable se anota con su cliente y su fecha de entrega.",
+    "Un cambio de alcance se anota en {v[decisiones]} antes de ponerlo en marcha."
+  ],
+  "estado": [
+    "Entregables en curso y su fecha de entrega.",
+    "Revisiones pendientes con cada cliente."
+  ],
+  "lecciones": "Anota aquí cada devolución de cliente que cambie la forma de trabajar.",
+  "notas": [
+    {
+      "archivo": "clientes.md",
+      "titulo": "Clientes",
+      "descripcion": "Clientes activos, persona de contacto y alcance acordado.",
+      "cuerpo": [
+        "Un bloque por cliente: persona de contacto, alcance acordado y condiciones de revisión.",
+        "Completa cada bloque con los datos que el cliente haya dado por escrito."
+      ]
+    },
+    {
+      "archivo": "entregables.md",
+      "titulo": "Entregables",
+      "descripcion": "Qué se entrega, a quién y en qué formato.",
+      "cuerpo": [
+        "Anota cada entregable con su cliente, su fecha de entrega y su formato.",
+        "Marca como entregado solo cuando el cliente lo haya recibido."
+      ]
+    }
+  ]
+}

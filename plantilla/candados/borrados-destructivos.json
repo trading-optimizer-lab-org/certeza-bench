@@ -1,0 +1,24 @@
+{
+  "titulo": "Borrados destructivos",
+  "descripcion": "Frena borrados recursivos de la raiz, la carpeta personal o todo el directorio, y git clean -x.",
+  "reglas": [
+    {
+      "id": "rm-rf-raiz",
+      "herramienta": "Bash|PowerShell",
+      "patron": "\\brm\\s+-[a-zA-Z]{0,8}[rR][a-zA-Z]{0,8}\\s+[\"']?(?:/|~|\\*|\\.{1,2}|\\$HOME)/?\\*?[\"']?(?:[\\s;&|)]|$)",
+      "motivo": "borrado recursivo de la raiz, de la carpeta personal o de todo el directorio actual."
+    },
+    {
+      "id": "borrado-recursivo-unidad",
+      "herramienta": "Bash|PowerShell",
+      "patron": "(?i)\\b(?:Remove-Item|rd|rmdir|del)\\b[^\\n;|&]{0,80}(?:-Recurse|/s)\\b[^\\n;|&]{0,80}\\s[\"']?(?:[a-z]:[\\\\/]?|~|\\$HOME|\\$env:USERPROFILE)[\"']?(?:\\s|$)",
+      "motivo": "borrado recursivo de una unidad entera o de la carpeta personal."
+    },
+    {
+      "id": "git-clean-ignorados",
+      "herramienta": "Bash|PowerShell",
+      "patron": "\\bgit\\s+clean\\s+-[a-zA-Z]{0,8}x",
+      "motivo": "git clean -x borra tambien los archivos ignorados (.env, datos y configuracion local)."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "modo": "MEM_NO_SEMANTIC=1",
+  "corpus": "sintetico: estado, lecciones y cuatro notas",
+  "casos": {
+    "ask-firme": {
+      "argv": [
+        "ask",
+        "cuota mensual de la API"
+      ],
+      "codigo": 0,
+      "stdout": "[not-93c2900a2ca9] cuotas: La cuota mensual de la API es de 5000 peticiones por cuenta.\n",
+      "stderr": ""
+    },
+    "ask-verifica": {
+      "argv": [
+        "ask",
+        "cuota mensual"
+      ],
+      "codigo": 0,
+      "stdout": "[VERIFICA] [not-93c2900a2ca9] cuotas: La cuota mensual de la API es de 5000 peticiones por cuenta. | +not-c6b549c5c5db\n",
+      "stderr": ""
+    },
+    "ask-sin-resultados": {
+      "argv": [
+        "ask",
+        "plazo de devolucion de la tarifa basica"
+      ],
+      "codigo": 0,
+      "stdout": "Sin resultados. (ningun pasaje trae el dato pedido (importe))\n",
+      "stderr": ""
+    },
+    "search-cuota": {
+      "argv": [
+        "search",
+        "cuota"
+      ],
+      "codigo": 0,
+      "stdout": "not-93c2900a2ca9 | nota | cuotas: La cuota mensual de la API es de 5000 peticiones por cuenta.\nnot-c6b549c5c5db | nota | cuotas-dos: La cuota mensual de la API para cuentas de equipo es de 20000 peticiones.\n",
+      "stderr": ""
+    },
+    "expand-cuota": {
+      "argv": [
+        "expand",
+        "not-93c2900a2ca9"
+      ],
+      "codigo": 0,
+      "stdout": "# cuotas [not-93c2900a2ca9] (memoria/notas/cuotas.md)\n\nLa cuota mensual de la API es de 5000 peticiones por cuenta.\n",
+      "stderr": ""
+    },
+    "for-file-tarifas": {
+      "argv": [
+        "for-file",
+        "memoria/notas/tarifas.md"
+      ],
+      "codigo": 0,
+      "stdout": "not-fb03bb431846 | nota | tarifas: El plazo de devolucion de la tarifa basica es de 30 dias naturales desde la compra.\n",
+      "stderr": ""
+    },
+    "arranque": {
+      "argv": [
+        "arranque"
+      ],
+      "codigo": 0,
+      "stdout": "OK: memoria al dia (sin conflictos ni avisos).\n\n===== memoria/estado.md =====\n# Estado\n\n## En curso\n- Migrar la facturacion a la nueva API.\n\n===== memoria/lecciones.md =====\n# Lecciones\n\n- 2026-11-02: Revisar el umbral antes de publicar.\n",
+      "stderr": ""
+    },
+    "arranque-solo-avisos": {
+      "argv": [
+        "arranque",
+        "--solo-avisos"
+      ],
+      "codigo": 0,
+      "stdout": "OK: memoria al dia.\n",
+      "stderr": ""
+    }
+  }
+}

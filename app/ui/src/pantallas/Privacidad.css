@@ -1,0 +1,631 @@
+.pagina-privacidad .privacidad-contenido {
+  display: grid;
+  gap: 32px;
+  min-width: 0;
+}
+
+.pagina-privacidad .privacidad-contenido > *,
+.pagina-privacidad .privacidad-utilidades > * {
+  min-width: 0;
+}
+
+.pagina-privacidad .privacidad-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.pagina-privacidad .privacidad-contenido h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -.015em;
+}
+
+.pagina-privacidad .privacidad-descripcion {
+  margin: 7px 0 0;
+  color: var(--texto-2);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.pagina-privacidad .privacidad-icono {
+  display: block;
+  flex: none;
+}
+
+.pagina-privacidad .privacidad-selector label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto-2);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.pagina-privacidad .privacidad-selector select {
+  max-width: 180px;
+  min-height: 32px;
+  font-size: 12px;
+  color: var(--texto);
+}
+
+.pagina-privacidad .privacidad-modos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pagina-privacidad button.privacidad-modo {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  min-width: 0;
+  min-height: 190px;
+  padding: 21px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--texto);
+  text-align: left;
+  white-space: normal;
+  box-shadow: none;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.pagina-privacidad button.privacidad-modo:hover:not(:disabled) {
+  border-color: var(--acento-borde);
+  background: var(--elevado);
+  transform: translateY(-2px);
+}
+
+.pagina-privacidad button.privacidad-modo[aria-pressed="true"] {
+  border-color: var(--acento);
+  background: var(--acento-suave);
+}
+
+.pagina-privacidad button.privacidad-modo:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.pagina-privacidad button.privacidad-modo:disabled:not([aria-pressed="true"]) {
+  opacity: .6;
+}
+
+.pagina-privacidad .privacidad-modo-superior {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  margin-bottom: 19px;
+}
+
+.pagina-privacidad .privacidad-modo-icono {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--borde);
+  border-radius: 11px;
+  background: var(--lienzo);
+  color: var(--texto-2);
+}
+
+.pagina-privacidad [aria-pressed="true"] .privacidad-modo-icono {
+  border-color: var(--acento-borde);
+  color: var(--acento);
+}
+
+.pagina-privacidad .privacidad-activo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  color: var(--acento);
+  font-size: 11.5px;
+  font-weight: 550;
+}
+
+.pagina-privacidad .privacidad-modo-nombre {
+  font-family: var(--fuente-editorial, Georgia, serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+.pagina-privacidad .privacidad-modo-descripcion {
+  margin-top: 9px;
+  color: var(--texto-2);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.pagina-privacidad .privacidad-origen {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 13px 0 0;
+  color: var(--texto-2);
+  font-size: 11.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.pagina-privacidad .privacidad-origen.guarda-activa .privacidad-icono {
+  color: var(--firme);
+}
+
+.pagina-privacidad .privacidad-registro {
+  padding-top: 27px;
+  border-top: 1px solid var(--borde);
+}
+
+.pagina-privacidad .privacidad-titulo-icono {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pagina-privacidad .privacidad-titulo-icono > .privacidad-icono {
+  color: var(--texto-2);
+}
+
+.pagina-privacidad .privacidad-recuento {
+  flex: none;
+  color: var(--texto-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagina-privacidad .privacidad-tabla {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+}
+
+.pagina-privacidad .privacidad-tabla table {
+  width: 100%;
+  table-layout: fixed;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.pagina-privacidad .privacidad-tabla th {
+  padding: 11px 16px;
+  background: var(--panel);
+  color: var(--texto-2);
+  font-size: 11.5px;
+  font-weight: 450;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+.pagina-privacidad .privacidad-tabla th:nth-child(1) { width: 22%; }
+.pagina-privacidad .privacidad-tabla th:nth-child(2) { width: 17%; }
+.pagina-privacidad .privacidad-tabla th:nth-child(3) { width: 29%; }
+.pagina-privacidad .privacidad-tabla th:nth-child(4) { width: 32%; }
+
+.pagina-privacidad .privacidad-tabla td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--borde);
+  border-bottom: 0;
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+}
+
+.pagina-privacidad .privacidad-cliente {
+  color: var(--texto);
+  font-weight: 500;
+}
+
+.pagina-privacidad .privacidad-herramienta {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 6px;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  background: var(--panel);
+  font-family: var(--fuente-mono);
+  font-size: 11.5px;
+}
+
+.pagina-privacidad .privacidad-tabla time {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagina-privacidad code.privacidad-huella {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto-2);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pagina-privacidad .privacidad-registro .vacio {
+  margin: 0;
+  padding: 30px 18px;
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: 9px;
+  color: var(--texto-2);
+  text-align: center;
+  font-size: 12px;
+}
+
+.pagina-privacidad .privacidad-utilidades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.pagina-privacidad .privacidad-ficha {
+  min-height: 214px;
+  padding: 23px;
+  border: 1px solid var(--borde);
+  border-radius: 11px;
+  background: var(--panel);
+}
+
+.pagina-privacidad .privacidad-ficha-icono {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--acento);
+}
+
+.pagina-privacidad .privacidad-informe-boton {
+  min-height: 34px;
+  margin-top: 20px;
+  font-size: 11px;
+}
+
+.pagina-privacidad .privacidad-informe-boton .privacidad-icono {
+  margin-left: 12px;
+}
+
+.pagina-privacidad .privacidad-recuperacion details {
+  margin-top: 20px;
+}
+
+.pagina-privacidad .privacidad-recuperacion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--texto);
+  font-size: 11px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pagina-privacidad .privacidad-recuperacion summary::-webkit-details-marker {
+  display: none;
+}
+
+.pagina-privacidad .privacidad-recuperacion details[open] summary > .privacidad-icono {
+  transform: rotate(180deg);
+}
+
+.pagina-privacidad .privacidad-recuperacion ol {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding-left: 18px;
+  color: var(--texto-2);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.pagina-privacidad .privacidad-recuperacion li::marker {
+  color: var(--acento);
+}
+
+.pagina-privacidad .privacidad-recuperacion .alerta-datos {
+  margin-top: 16px;
+  font-size: 11px;
+}
+
+.pagina-privacidad .privacidad-informe-resultado,
+.pagina-privacidad .privacidad-inventario {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--borde);
+}
+
+.pagina-privacidad .privacidad-informe-resultado ul {
+  display: grid;
+  gap: 6px;
+  padding-left: 16px;
+  color: var(--texto-2);
+  font-size: 11px;
+}
+
+.pagina-privacidad pre.privacidad-documento {
+  max-height: 340px;
+  margin: 12px 0 18px;
+  background: var(--lienzo);
+  color: var(--texto-2);
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pagina-privacidad .privacidad-borrado {
+  padding-top: 27px;
+  border-top: 1px solid var(--borde);
+}
+
+.pagina-privacidad .privacidad-borrado-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pagina-privacidad .privacidad-borrado-cabecera .privacidad-titulo-icono > .privacidad-icono {
+  color: var(--peligro);
+}
+
+.pagina-privacidad .privacidad-pasos {
+  display: flex;
+  flex: 0 1 310px;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagina-privacidad .privacidad-pasos li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--texto-2);
+  font-size: 11px;
+}
+
+.pagina-privacidad .privacidad-paso-numero {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 50%;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagina-privacidad .privacidad-pasos .actual {
+  color: var(--texto);
+}
+
+.pagina-privacidad .privacidad-pasos .actual .privacidad-paso-numero,
+.pagina-privacidad .privacidad-pasos .completado .privacidad-paso-numero {
+  border-color: var(--acento-borde);
+  background: var(--acento-suave);
+  color: var(--acento);
+}
+
+.pagina-privacidad .privacidad-borrado-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.pagina-privacidad .privacidad-borrado-formulario label {
+  display: grid;
+  flex: 0 1 310px;
+  gap: 7px;
+  min-width: 0;
+  color: var(--texto-2);
+  font-size: 11px;
+}
+
+.pagina-privacidad .privacidad-borrado-formulario input {
+  width: 100%;
+  min-height: 36px;
+  color: var(--texto);
+  font-size: 12px;
+}
+
+.pagina-privacidad .privacidad-borrado-formulario button {
+  min-height: 36px;
+  font-size: 11px;
+}
+
+.pagina-privacidad .privacidad-borrado > [role="status"],
+.pagina-privacidad .privacidad-borrado > [role="alert"] {
+  margin-top: 12px;
+}
+
+.pagina-privacidad .privacidad-certificado {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--firme-borde);
+  border-radius: 8px;
+  background: var(--firme-suave);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.pagina-privacidad .privacidad-certificado .privacidad-titulo-icono {
+  margin-bottom: 12px;
+}
+
+.pagina-privacidad .privacidad-certificado .privacidad-titulo-icono > .privacidad-icono {
+  color: var(--firme);
+}
+
+.pagina-privacidad .privacidad-certificado h3 {
+  margin: 0;
+  color: var(--texto);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pagina-privacidad .privacidad-dialogo {
+  width: min(460px, calc(100vw - 32px));
+  overflow-wrap: anywhere;
+}
+
+.pagina-privacidad .privacidad-dialogo h2 {
+  margin-bottom: 18px;
+  font-family: var(--fuente-editorial, Georgia, serif);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.pagina-privacidad .privacidad-dialogo form > label {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--texto-2);
+  font-size: 12px;
+}
+
+.pagina-privacidad .privacidad-dialogo input {
+  width: 100%;
+  min-width: 0;
+}
+
+.pagina-privacidad .privacidad-dialogo .acciones {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .pagina-privacidad button.privacidad-modo {
+    padding: 17px;
+  }
+
+  .pagina-privacidad .privacidad-modo-nombre {
+    font-size: 22px;
+  }
+
+  .pagina-privacidad .privacidad-borrado-cabecera {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pagina-privacidad .privacidad-pasos {
+    flex-basis: auto;
+    width: min(100%, 340px);
+  }
+}
+
+@media (max-width: 640px) {
+  .pagina-privacidad .privacidad-contenido {
+    gap: 26px;
+  }
+
+  .pagina-privacidad .privacidad-control > .privacidad-cabecera {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pagina-privacidad .privacidad-modos,
+  .pagina-privacidad .privacidad-utilidades {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina-privacidad button.privacidad-modo {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .pagina-privacidad .privacidad-modo-superior {
+    min-height: 34px;
+    margin-bottom: 12px;
+  }
+
+  .pagina-privacidad .privacidad-modo-icono {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .pagina-privacidad .privacidad-tabla thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pagina-privacidad .privacidad-tabla table,
+  .pagina-privacidad .privacidad-tabla tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .pagina-privacidad .privacidad-tabla tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    padding: 16px;
+  }
+
+  .pagina-privacidad .privacidad-tabla tr + tr {
+    border-top: 1px solid var(--borde);
+  }
+
+  .pagina-privacidad .privacidad-tabla td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pagina-privacidad .privacidad-tabla td::before {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--texto-2);
+    font-size: 11.5px;
+    content: attr(data-etiqueta);
+  }
+
+  .pagina-privacidad .privacidad-ficha {
+    min-height: 0;
+    padding: 21px;
+  }
+
+  .pagina-privacidad .privacidad-borrado-formulario label {
+    flex: 1 1 100%;
+  }
+
+  .pagina-privacidad .privacidad-dialogo .acciones button {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina-privacidad button.privacidad-modo {
+    transition: none;
+  }
+
+  .pagina-privacidad button.privacidad-modo:hover:not(:disabled) {
+    transform: none;
+  }
+}

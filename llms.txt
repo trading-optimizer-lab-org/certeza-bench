@@ -1,0 +1,25 @@
+# certeza
+
+> Local-first, abstention-first memory engine for AI coding and work agents: plain Markdown, JSONL and SQLite FTS5. Zero mandatory dependencies, zero resident servers, MIT license.
+
+## Quickstart
+- Clone: `git clone https://github.com/gomez5757/certeza.git ~/certeza`
+- Set up a project: `python3 ~/certeza/certeza.py montar /path/to/project`
+- Boot summary: `python3 memoria/mem.py arranque`
+- Log a decision: `python3 memoria/mem.py decide --title "Database" --decision "Use SQLite" --why "No server"`
+- Ask with abstention: `python3 memoria/mem.py ask "which database do we use?"`
+- MCP config snippet: `python3 ~/certeza/certeza.py mcp-config --client cursor --carpeta /path/to/project`
+- MCP via uvx (once published to PyPI): `uvx --from certeza certeza-mcp`
+
+## Architecture & Docs
+- Main README: README.md
+- Spanish README: docs/i18n/README.es.md
+- Changelog: CHANGELOG.md
+- Security policy: SECURITY.md
+- Optional team server: docs/certeza-server.md
+- Encrypted cloud backends (MEM3): docs/nube-backends.md
+- Public benchmarks (LongMemEval_S, LoCoMo, MIRACL, Hard v2): docs/benchmarks-publicos.md
+- Agent skills: skills/memoria/SKILL.md, skills/automejora/SKILL.md, skills/metaharness/SKILL.md
+- Desktop app (Tauri v2 + React + CodeMirror 6): app/
+- Zero-LLM Git/PR decision gate: puerta/README.md
+- Open memory format (OAMF v0): formato/

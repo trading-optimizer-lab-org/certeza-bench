@@ -1,0 +1,36 @@
+{
+  "titulo": "Git peligroso",
+  "descripcion": "Frena el push forzado a main o master, git reset --hard y saltarse los hooks con --no-verify.",
+  "reglas": [
+    {
+      "id": "push-forzado-main",
+      "herramienta": "Bash|PowerShell",
+      "patron": "\\bgit\\s{1,5}push\\b[^\\n;&|]{0,120}(?:--force|\\s-f\\b)[^\\n;&|]{0,120}\\b(?:main|master)\\b",
+      "motivo": "push forzado a main o master: reescribe la historia compartida."
+    },
+    {
+      "id": "push-forzado-main-orden",
+      "herramienta": "Bash|PowerShell",
+      "patron": "\\bgit\\s{1,5}push\\b[^\\n;&|]{0,120}\\b(?:main|master)\\b[^\\n;&|]{0,120}(?:--force|\\s-f\\b)",
+      "motivo": "push forzado a main o master: reescribe la historia compartida."
+    },
+    {
+      "id": "push-mas-main",
+      "herramienta": "Bash|PowerShell",
+      "patron": "\\bgit\\s{1,5}push\\b[^\\n;&|]{0,120}\\s\\+(?:main|master)\\b",
+      "motivo": "push forzado a main o master con +rama: reescribe la historia compartida."
+    },
+    {
+      "id": "reset-hard",
+      "herramienta": "Bash|PowerShell",
+      "patron": "\\bgit\\s{1,5}reset\\s{1,5}(?:[^\\n;&|]{0,60}\\s)?--hard\\b",
+      "motivo": "git reset --hard tira los cambios sin guardar del arbol de trabajo."
+    },
+    {
+      "id": "saltar-hooks",
+      "herramienta": "Bash|PowerShell",
+      "patron": "\\bgit\\s{1,5}(?:commit|push|merge)\\b[^\\n;&|]{0,200}\\s--no-verify\\b",
+      "motivo": "--no-verify se salta los hooks y las comprobaciones del proyecto."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "uuid": "conv-contrato-01",
+    "name": "Revision de contrato",
+    "created_at": "2026-02-03T10:00:00Z",
+    "chat_messages": [
+      {"uuid": "msg-1", "sender": "human", "text": "Revisa la clausula de plazos.", "created_at": "2026-02-03T10:00:00Z"},
+      {"uuid": "msg-2", "sender": "assistant", "text": "La clausula fija 30 dias para responder.", "created_at": "2026-02-03T10:00:30Z"}
+    ]
+  },
+  {
+    "uuid": "conv-ideas-02",
+    "name": "Ideas para un blog",
+    "created_at": "2026-02-04T08:00:00Z",
+    "chat_messages": [
+      {"uuid": "msg-3", "sender": "human", "content": [{"type": "text", "text": "Dame tres nombres para un blog."}], "created_at": "2026-02-04T08:00:00Z"},
+      {"uuid": "msg-4", "sender": "assistant", "text": "Cuaderno abierto, Notas de campo y Taller lento.", "created_at": "2026-02-04T08:00:20Z"}
+    ]
+  }
+]

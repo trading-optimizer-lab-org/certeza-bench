@@ -1,0 +1,11 @@
+# Motor generado por ensamblar_mem.py: se compara byte a byte, asi que siempre en LF (tambien con core.autocrlf).
+plantilla/mem.py text eol=lf
+memoria/_mem_motor.py text eol=lf
+# El .mcpb se empaqueta byte a byte y su SHA-256 va en registro-mcp/server.json: siempre LF.
+distribucion/mcpb/** text eol=lf
+
+# Lista BIP-39 del kit de recuperacion: siempre LF (tambien con core.autocrlf).
+nube/palabras_en.txt text eol=lf
+
+# Registro de firmas: cada rama solo anade lineas; al fusionar se conservan todas.
+memoria/firmas.jsonl merge=union

@@ -1,0 +1,13 @@
+# La memoria privada del repositorio, Git y las pruebas nunca entran en la imagen.
+.git
+**/__pycache__
+**/.pytest_cache
+memoria
+tests
+servidor/tests
+docs
+*.egg-info
+build
+dist
+.venv
+venv

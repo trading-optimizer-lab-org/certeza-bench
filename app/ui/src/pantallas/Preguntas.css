@@ -1,0 +1,610 @@
+.pagina.pagina-preguntas {
+  max-width: 1040px;
+}
+
+.pagina-preguntas .preguntas {
+  min-width: 0;
+}
+
+.pagina-preguntas .preguntas-intro {
+  margin: -10px 0 28px;
+  color: var(--texto-2);
+  font-size: 15px;
+}
+
+.pagina-preguntas .preguntas-formulario {
+  overflow: hidden;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 8%);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.pagina-preguntas .preguntas-formulario:focus-within {
+  border-color: var(--acento-borde);
+  box-shadow: 0 0 0 3px var(--acento-suave), 0 8px 30px rgb(0 0 0 / 8%);
+}
+
+.pagina-preguntas .preguntas-buscador {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding: 18px 20px 18px 24px;
+}
+
+.pagina-preguntas .preguntas-buscador > .icono {
+  flex: 0 0 auto;
+  color: var(--acento);
+}
+
+.pagina-preguntas .preguntas-buscador input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--texto);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.pagina-preguntas .preguntas-buscador input::placeholder {
+  color: var(--texto-3);
+  opacity: 1;
+}
+
+.pagina-preguntas .preguntas-enviar {
+  flex: 0 0 auto;
+  gap: 14px;
+  min-height: 38px;
+  padding-inline: 16px 10px;
+}
+
+.pagina-preguntas .preguntas-enviar kbd {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+}
+
+.pagina-preguntas .preguntas-herramientas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--borde);
+  background: var(--hundido);
+}
+
+.pagina-preguntas .preguntas-filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  min-width: 0;
+}
+
+.pagina-preguntas .preguntas-filtro {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.pagina-preguntas .preguntas-filtro > .icono {
+  color: var(--texto-3);
+}
+
+.pagina-preguntas .preguntas-filtro select,
+.pagina-preguntas .preguntas-filtro input {
+  min-width: 0;
+  width: auto;
+  min-height: 30px;
+  padding: 3px 6px;
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--texto);
+  font-size: 12px;
+}
+
+.pagina-preguntas .preguntas-filtro select:hover,
+.pagina-preguntas .preguntas-filtro input:hover {
+  border-color: var(--borde-fuerte);
+}
+
+.pagina-preguntas .preguntas-busqueda-directa {
+  min-height: 30px;
+  padding: 3px 4px;
+  gap: 9px;
+  color: var(--texto-2);
+  font-size: 12px;
+}
+
+.pagina-preguntas .preguntas-notas-filtro {
+  padding: 8px 20px;
+  border-top: 1px solid var(--borde);
+}
+
+.pagina-preguntas .preguntas-notas-filtro p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.pagina-preguntas .preguntas-resultados {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  margin-top: 30px;
+}
+
+.pagina-preguntas .preguntas-cargando {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 13px;
+}
+
+.pagina-preguntas .preguntas-inicio {
+  padding: 45px 24px 12px;
+}
+
+.pagina-preguntas .preguntas-inicio-titulo {
+  text-align: center;
+}
+
+.pagina-preguntas .preguntas-inicio h2 {
+  margin-bottom: 10px;
+  font-family: var(--fuente-editorial);
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.pagina-preguntas .preguntas-guia {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 680px;
+  margin: 38px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--borde);
+}
+
+.pagina-preguntas .preguntas-guia > div {
+  padding: 0 18px;
+  text-align: center;
+}
+
+.pagina-preguntas .preguntas-guia > div + div {
+  border-left: 1px solid var(--borde);
+}
+
+.pagina-preguntas .preguntas-guia .icono {
+  margin-right: 7px;
+  vertical-align: -3px;
+}
+
+.pagina-preguntas .preguntas-guia span {
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pagina-preguntas .preguntas-guia p {
+  margin: 8px 0 0;
+  color: var(--texto-3);
+  font-size: 12px;
+}
+
+.pagina-preguntas .preguntas-guia-firme { color: var(--firme); }
+.pagina-preguntas .preguntas-guia-verifica { color: var(--verifica); }
+.pagina-preguntas .preguntas-guia-no-consta { color: var(--no-consta); }
+
+.pagina-preguntas .recibo {
+  --veredicto: var(--no-consta);
+  --veredicto-suave: var(--no-consta-suave);
+  --veredicto-borde: var(--no-consta-borde);
+  min-width: 0;
+  padding: 26px 28px 20px;
+  border: 1px solid var(--borde-fuerte);
+  border-top: 2px solid var(--veredicto);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+
+.pagina-preguntas .recibo.firme {
+  --veredicto: var(--firme);
+  --veredicto-suave: var(--firme-suave);
+  --veredicto-borde: var(--firme-borde);
+}
+
+.pagina-preguntas .recibo.verifica {
+  --veredicto: var(--verifica);
+  --veredicto-suave: var(--verifica-suave);
+  --veredicto-borde: var(--verifica-borde);
+}
+
+.pagina-preguntas .preguntas-veredicto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pagina-preguntas .banda {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--veredicto-borde);
+  border-radius: 5px;
+  background: var(--veredicto-suave);
+  color: var(--veredicto);
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.pagina-preguntas .preguntas-etiqueta {
+  color: var(--texto-3);
+  font-size: 11px;
+}
+
+.pagina-preguntas .preguntas-consulta {
+  margin: 22px 0 14px;
+  color: var(--texto-3);
+  font-size: 12px;
+}
+
+.pagina-preguntas .respuesta {
+  margin: 0 0 22px;
+  color: var(--texto);
+  font-family: var(--fuente-editorial);
+  font-size: 23px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.pagina-preguntas .fuente {
+  color: var(--texto-2);
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.pagina-preguntas .fuente .icono {
+  margin-right: 5px;
+  color: var(--texto-3);
+  vertical-align: -3px;
+}
+
+.pagina-preguntas .preguntas-abstencion {
+  margin-bottom: 20px;
+  color: var(--texto-2);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.pagina-preguntas .preguntas-alternativas {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagina-preguntas .preguntas-alternativas li {
+  padding: 12px 16px;
+  border-left: 2px solid var(--veredicto-borde, var(--borde-fuerte));
+  background: var(--hundido);
+  color: var(--texto-2);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.pagina-preguntas .preguntas-zona {
+  margin-top: 22px;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+
+.pagina-preguntas .preguntas-zona summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 0;
+  color: var(--texto-2);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pagina-preguntas .preguntas-zona summary::-webkit-details-marker {
+  display: none;
+}
+
+.pagina-preguntas .preguntas-zona summary::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-right: 3px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.pagina-preguntas .preguntas-zona[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.pagina-preguntas .preguntas-zona summary .preguntas-etiqueta {
+  margin-left: auto;
+}
+
+.pagina-preguntas .preguntas-zona-contenido {
+  padding: 0 0 12px 18px;
+  color: var(--texto-2);
+  font-size: 13px;
+}
+
+.pagina-preguntas .preguntas-prueba {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--borde);
+}
+
+.pagina-preguntas .preguntas-prueba-cabecera,
+.pagina-preguntas .preguntas-prueba-cabecera > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagina-preguntas .preguntas-prueba-cabecera {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  color: var(--texto-3);
+  font-size: 11px;
+}
+
+.pagina-preguntas .preguntas-prueba-cabecera button {
+  min-height: 28px;
+  padding: 3px 7px;
+  color: var(--texto-2);
+  font-size: 11px;
+}
+
+.pagina-preguntas .codigo-recibo {
+  padding: 14px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--hundido);
+}
+
+.pagina-preguntas .codigo-recibo code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto-2);
+  font-size: 11px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pagina-preguntas .preguntas-acciones {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.pagina-preguntas .preguntas-acciones button {
+  gap: 8px;
+  min-height: 30px;
+  color: var(--texto-2);
+  font-size: 12px;
+}
+
+.pagina-preguntas .preguntas-cabecera-busqueda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pagina-preguntas .preguntas-cabecera-busqueda h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pagina-preguntas .preguntas-cabecera-busqueda > span {
+  color: var(--texto-3);
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+}
+
+.pagina-preguntas .preguntas-coincidencias {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagina-preguntas .preguntas-coincidencias .tarjeta {
+  min-width: 0;
+  padding: 22px 24px;
+  overflow-wrap: anywhere;
+}
+
+.pagina-preguntas .preguntas-coincidencias h2 {
+  font-family: var(--fuente-editorial);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.pagina-preguntas .preguntas-coincidencias .tarjeta > p:not(.fuente) {
+  color: var(--texto-2);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.pagina-preguntas .preguntas-coincidencias button {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.pagina-preguntas .preguntas-sin-coincidencias {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 20px;
+  color: var(--texto-2);
+  font-size: 14px;
+}
+
+.pagina-preguntas .preguntas-ampliado {
+  min-width: 0;
+  padding: 22px 24px;
+}
+
+.pagina-preguntas .preguntas-ampliado h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+}
+
+.pagina-preguntas .preguntas-ampliado pre {
+  margin-bottom: 0;
+  border: 0;
+  background: var(--hundido);
+  color: var(--texto-2);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .pagina-preguntas .preguntas-buscador {
+    gap: 12px;
+    padding-inline: 18px;
+  }
+
+  .pagina-preguntas .preguntas-buscador input {
+    font-size: 18px;
+  }
+
+  .pagina-preguntas .preguntas-herramientas {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 620px) {
+  .pagina-preguntas .preguntas-intro {
+    font-size: 13px;
+  }
+
+  .pagina-preguntas .preguntas-buscador {
+    flex-wrap: wrap;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .pagina-preguntas .preguntas-buscador > .icono {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pagina-preguntas .preguntas-buscador input {
+    flex-basis: calc(100% - 32px);
+    font-size: 17px;
+  }
+
+  .pagina-preguntas .preguntas-enviar {
+    justify-content: center;
+    width: 100%;
+    margin-top: 2px;
+  }
+
+  .pagina-preguntas .preguntas-filtros {
+    gap: 8px 12px;
+  }
+
+  .pagina-preguntas .preguntas-busqueda-directa {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .pagina-preguntas .preguntas-inicio {
+    padding: 28px 0 0;
+  }
+
+  .pagina-preguntas .preguntas-inicio h2 {
+    font-size: 24px;
+  }
+
+  .pagina-preguntas .preguntas-guia {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .pagina-preguntas .preguntas-guia > div {
+    display: grid;
+    grid-template-columns: 16px 100px 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    text-align: left;
+  }
+
+  .pagina-preguntas .preguntas-guia > div + div {
+    border-left: 0;
+  }
+
+  .pagina-preguntas .preguntas-guia p {
+    margin: 0;
+  }
+
+  .pagina-preguntas .recibo,
+  .pagina-preguntas .preguntas-coincidencias .tarjeta,
+  .pagina-preguntas .preguntas-ampliado {
+    padding: 20px 18px;
+  }
+
+  .pagina-preguntas .respuesta {
+    font-size: 21px;
+  }
+
+  .pagina-preguntas .preguntas-veredicto > .preguntas-etiqueta {
+    display: none;
+  }
+
+  .pagina-preguntas .codigo-recibo {
+    padding: 12px;
+  }
+}

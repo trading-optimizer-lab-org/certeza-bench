@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-abrir-proyecto"
+description = "Enables the abrir_proyecto command without any pre-configured scope."
+commands.allow = ["abrir_proyecto"]
+
+[[permission]]
+identifier = "deny-abrir-proyecto"
+description = "Denies the abrir_proyecto command without any pre-configured scope."
+commands.deny = ["abrir_proyecto"]

@@ -1,0 +1,35 @@
+{
+  "nombre": "despacho",
+  "titulo": "Despacho legal, asesoría o fiscal",
+  "descripcion": "Expedientes, plazos, acuerdos con clientes y criterios de trabajo del despacho.",
+  "vocabulario": "usuario",
+  "reglas": [
+    "Los datos personales de los clientes van en su expediente, no en las notas generales.",
+    "Los plazos se anotan con la fecha completa en formato AAAA-MM-DD."
+  ],
+  "estado": [
+    "Expedientes abiertos y la próxima fecha límite de cada uno.",
+    "Documentos pendientes de firma o de respuesta."
+  ],
+  "lecciones": "Anota aquí cada corrección en un documento o en un plazo, con su causa.",
+  "notas": [
+    {
+      "archivo": "expedientes.md",
+      "titulo": "Expedientes",
+      "descripcion": "Lista de expedientes abiertos y su situación.",
+      "cuerpo": [
+        "Un bloque por expediente: cliente, materia, responsable y próxima fecha límite.",
+        "Cierra el bloque cuando el expediente se archive."
+      ]
+    },
+    {
+      "archivo": "criterios.md",
+      "titulo": "Criterios del despacho",
+      "descripcion": "Criterios de trabajo acordados con el equipo.",
+      "cuerpo": [
+        "Anota aquí los criterios que el equipo ha acordado para redactar, revisar y cobrar.",
+        "Sustituye este texto por los criterios reales."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,803 @@
+.pagina-decisiones .libro-acuerdos {
+  min-width: 0;
+}
+
+.pagina-decisiones .libro-cabecera,
+.pagina-decisiones .libro-titulo-panel,
+.pagina-decisiones .libro-registro-cabecera,
+.pagina-decisiones .examen-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pagina-decisiones .libro-cabecera {
+  margin-bottom: 28px;
+}
+
+.pagina-decisiones .libro-rotulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: var(--texto-2);
+  font-size: 13px;
+}
+
+.pagina-decisiones .libro-rotulo > .icono {
+  color: var(--acento);
+}
+
+.pagina-decisiones .libro-total {
+  padding-left: 12px;
+  margin-left: 3px;
+  border-left: 1px solid var(--borde-fuerte);
+  color: var(--texto-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagina-decisiones .libro-estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  padding: 0;
+  margin: 0 0 21px;
+  border: 0;
+  border-bottom: 1px solid var(--borde);
+  border-radius: 0;
+  background: transparent;
+}
+
+.pagina-decisiones .libro-estados button {
+  position: relative;
+  gap: 7px;
+  padding: 11px 1px 13px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--texto-3);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.pagina-decisiones .libro-estados button:hover,
+.pagina-decisiones .libro-estados button[aria-pressed="true"] {
+  background: transparent;
+  box-shadow: none;
+  color: var(--texto);
+}
+
+.pagina-decisiones .libro-estados button[aria-pressed="true"]::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--acento);
+  content: "";
+}
+
+.pagina-decisiones .libro-cantidad {
+  color: var(--texto-3);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagina-decisiones .libro-estados button[aria-pressed="true"] .libro-cantidad {
+  color: var(--acento);
+}
+
+.pagina-decisiones .libro-filtros {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.9fr) minmax(160px, 1.5fr) repeat(2, minmax(126px, 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 0 0 26px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.pagina-decisiones .libro-filtros .filtro {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  color: var(--texto-3);
+  font-size: 11px;
+}
+
+.pagina-decisiones .libro-filtros input,
+.pagina-decisiones .libro-filtros select {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  background-color: var(--panel);
+  color: var(--texto-2);
+  font-size: 12px;
+}
+
+.pagina-decisiones .libro-autor {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pagina-decisiones .libro-autor > .icono {
+  position: absolute;
+  left: 10px;
+  pointer-events: none;
+  color: var(--texto-3);
+}
+
+.pagina-decisiones .libro-autor input {
+  padding-left: 33px;
+}
+
+.pagina-decisiones .libro-filtros-activos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -12px 0 18px;
+  color: var(--texto-3);
+  font-size: 11px;
+}
+
+.pagina-decisiones .libro-titulo-panel {
+  margin-bottom: 16px;
+}
+
+.pagina-decisiones .libro-titulo-panel h2,
+.pagina-decisiones .libro-titulo-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.pagina-decisiones .libro-titulo-panel h3 {
+  color: var(--texto-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pagina-decisiones .libro-titulo-panel .icono {
+  color: var(--texto-3);
+}
+
+.pagina-decisiones .libro-cronologia {
+  color: var(--texto-3);
+  font-size: 11.5px;
+}
+
+.pagina-decisiones .linea-temporal {
+  min-width: 0;
+  padding: 18px 22px 4px;
+  margin-bottom: 32px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--panel);
+}
+
+.pagina-decisiones .linea-temporal .libro-titulo-panel {
+  margin-bottom: 3px;
+}
+
+.pagina-decisiones .libro-cronologia-desplazable {
+  max-width: 100%;
+  max-height: 300px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.pagina-decisiones .libro-cronologia-desplazable > svg {
+  display: block;
+  min-width: 100%;
+  font-family: var(--fuente-ui);
+}
+
+.pagina-decisiones .libro-registro-cabecera {
+  margin: 0 0 6px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.pagina-decisiones .libro-registro-cabecera h2 {
+  margin: 0;
+  font-family: var(--fuente-editorial, Georgia, serif);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.pagina-decisiones .libro-registro-cabecera > span,
+.pagina-decisiones .libro-registro-cabecera > .icono {
+  flex: none;
+  color: var(--texto-3);
+  font-size: 11.5px;
+}
+
+.pagina-decisiones .acuerdos-lista {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.pagina-decisiones .acuerdo {
+  display: grid;
+  grid-template-columns: 102px minmax(0, 1fr);
+  gap: 22px;
+  min-width: 0;
+  padding: 27px 0 25px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.pagina-decisiones .acuerdo-margen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 2px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagina-decisiones .acuerdo-margen time {
+  color: var(--texto-2);
+}
+
+.pagina-decisiones .acuerdo-id {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--texto-3);
+  font-family: var(--fuente-mono);
+  font-size: 11.5px;
+}
+
+.pagina-decisiones .acuerdo-contenido {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pagina-decisiones .acuerdo-procedencia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pagina-decisiones .acuerdo-procedencia .insignia {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.pagina-decisiones .acuerdo-autor {
+  color: var(--texto-3);
+  font-size: 11.5px;
+}
+
+.pagina-decisiones .acuerdo h2 {
+  margin: 0 0 9px;
+  font-family: var(--fuente-editorial, Georgia, serif);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.pagina-decisiones .acuerdo-sustituida h2,
+.pagina-decisiones .acuerdo-anulada h2 {
+  color: var(--texto-2);
+}
+
+.pagina-decisiones .acuerdo-elegido h2 {
+  color: var(--acento);
+}
+
+.pagina-decisiones .cuerpo-decision {
+  max-width: 70ch;
+  margin-bottom: 14px;
+  color: var(--texto-2);
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.pagina-decisiones .acuerdo-detalles {
+  display: grid;
+  gap: 10px;
+  padding-left: 14px;
+  margin: 15px 0 18px;
+  border-left: 1px solid var(--borde-fuerte);
+}
+
+.pagina-decisiones .acuerdo-detalles > div {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.pagina-decisiones .acuerdo-detalles dt {
+  padding-top: 2px;
+  color: var(--texto-3);
+  font-size: 11.5px;
+}
+
+.pagina-decisiones .acuerdo-detalles dd {
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.pagina-decisiones .acuerdo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 15px;
+  margin-top: 16px;
+}
+
+.pagina-decisiones .acuerdo-acciones button {
+  padding: 3px 0;
+  color: var(--texto-3);
+  font-size: 11px;
+}
+
+.pagina-decisiones .acuerdo-acciones button:hover,
+.pagina-decisiones .acuerdo-acciones button[aria-expanded="true"] {
+  background: transparent;
+  color: var(--acento);
+}
+
+.pagina-decisiones .acuerdo-acciones .icono {
+  width: 13px;
+  height: 13px;
+}
+
+.pagina-decisiones .acuerdo-referencia {
+  margin-left: auto;
+  color: var(--texto-3);
+  font-size: 11.5px;
+}
+
+.pagina-decisiones .acuerdo-referencia code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 11.5px;
+}
+
+.pagina-decisiones .cadena-acuerdos {
+  padding: 19px 22px 22px;
+  margin: 0 0 30px;
+  border: 1px solid var(--acento-borde);
+  border-radius: var(--radio);
+  background: var(--panel);
+}
+
+.pagina-decisiones .cadena-acuerdos h2 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pagina-decisiones .libro-cerrar .icono {
+  transform: rotate(45deg);
+}
+
+.pagina-decisiones .cadena-acuerdos ol {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.pagina-decisiones .cadena-acuerdos li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 0 21px;
+}
+
+.pagina-decisiones .cadena-acuerdos li:last-child {
+  padding-bottom: 0;
+}
+
+.pagina-decisiones .cadena-acuerdos li:not(:last-child)::after {
+  position: absolute;
+  top: 16px;
+  bottom: 1px;
+  left: 5px;
+  width: 1px;
+  background: var(--borde-fuerte);
+  content: "";
+}
+
+.pagina-decisiones .cadena-nodo {
+  width: 11px;
+  height: 11px;
+  margin-top: 5px;
+  border: 1px solid var(--texto-3);
+  border-radius: 50%;
+  background: var(--panel);
+}
+
+.pagina-decisiones .cadena-vigente {
+  border-color: var(--firme);
+  background: var(--firme);
+  box-shadow: 0 0 0 3px var(--firme-suave);
+}
+
+.pagina-decisiones .cadena-entrada {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+
+.pagina-decisiones .cadena-metadatos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 13px;
+  color: var(--texto-3);
+  font-size: 11.5px;
+}
+
+.pagina-decisiones .cadena-metadatos code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto-2);
+  font-size: 11.5px;
+}
+
+.pagina-decisiones .cadena-entrada strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pagina-decisiones .cadena-elegida strong {
+  color: var(--acento);
+}
+
+.pagina-decisiones .cadena-enlace {
+  color: var(--texto-3);
+  font-size: 11px;
+}
+
+.pagina-decisiones .formulario-decision {
+  padding: 22px;
+  margin-bottom: 28px;
+  border-color: var(--acento-borde);
+}
+
+.pagina-decisiones .formulario-decision h2 {
+  font-family: var(--fuente-editorial, Georgia, serif);
+  font-size: 23px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.pagina-decisiones .formulario-decision fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.pagina-decisiones .rejilla-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pagina-decisiones .rejilla-campos .campo {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.pagina-decisiones .rejilla-campos .campo-ancho {
+  grid-column: 1 / -1;
+}
+
+.pagina-decisiones .rejilla-campos input,
+.pagina-decisiones .rejilla-campos textarea {
+  width: 100%;
+}
+
+.pagina-decisiones .salud-acuerdos {
+  min-width: 0;
+  margin-top: 44px;
+}
+
+.pagina-decisiones .salud-acuerdos .libro-registro-cabecera {
+  margin-bottom: 21px;
+}
+
+.pagina-decisiones .kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0;
+  margin: 0 0 22px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--borde);
+  overflow: hidden;
+}
+
+.pagina-decisiones .metrica-acuerdo {
+  min-width: 0;
+  padding: 18px 20px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+
+.pagina-decisiones .metrica-destacada {
+  background: var(--acento-suave);
+}
+
+.pagina-decisiones .metrica-acuerdo dt {
+  margin-bottom: 9px;
+  color: var(--texto-2);
+  font-size: 11px;
+}
+
+.pagina-decisiones .metrica-acuerdo dd {
+  margin: 0;
+}
+
+.pagina-decisiones .kpi-valor {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--texto);
+  font-family: var(--fuente-editorial, Georgia, serif);
+  font-size: 31px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.pagina-decisiones .metrica-destacada .kpi-valor {
+  color: var(--acento);
+}
+
+.pagina-decisiones .metrica-regla {
+  display: block;
+  height: 3px;
+  margin-bottom: 12px;
+  border-radius: 2px;
+  background: var(--borde-fuerte);
+  overflow: hidden;
+}
+
+.pagina-decisiones .metrica-regla > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--acento);
+  opacity: 0.7;
+}
+
+.pagina-decisiones .metrica-acuerdo small {
+  display: block;
+  color: var(--texto-2);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.pagina-decisiones .examen-acuerdos {
+  padding: 21px 22px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--panel);
+}
+
+.pagina-decisiones .examen-cabecera h3 {
+  margin: 0 0 6px;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.pagina-decisiones .examen-cabecera p {
+  margin: 0;
+  color: var(--texto-3);
+  font-size: 11px;
+}
+
+.pagina-decisiones .examen-cabecera button {
+  flex: none;
+  font-size: 11px;
+}
+
+.pagina-decisiones .examen-acuerdos > [role="status"] {
+  margin-top: 16px;
+  color: var(--texto-2);
+  font-size: 12px;
+}
+
+.pagina-decisiones .examen-resultados {
+  padding-top: 20px;
+  margin-top: 20px;
+  border-top: 1px solid var(--borde);
+}
+
+.pagina-decisiones .examen-resumen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--firme);
+  font-size: 12px;
+}
+
+.pagina-decisiones .examen-incidencias .examen-resumen {
+  color: var(--verifica);
+}
+
+.pagina-decisiones .examen-resultados .kpis {
+  grid-template-columns: minmax(0, 1fr);
+  background: transparent;
+}
+
+.pagina-decisiones .examen-resultados .metrica-acuerdo {
+  background: var(--hundido);
+}
+
+.pagina-decisiones .examen-detalle {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.pagina-decisiones .examen-detalle li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 9px;
+  padding: 11px 0;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-2);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.pagina-decisiones .examen-detalle .icono {
+  margin-top: 1px;
+  color: var(--texto-3);
+}
+
+.pagina-decisiones .examen-veredicto {
+  color: var(--texto-3);
+  font-size: 11.5px;
+}
+
+@media (max-width: 1050px) {
+  .pagina-decisiones .libro-filtros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pagina-decisiones .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pagina-decisiones .acuerdo {
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .pagina-decisiones .acuerdo-detalles > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pagina-decisiones .libro-cabecera,
+  .pagina-decisiones .examen-cabecera {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pagina-decisiones .libro-estados {
+    gap: 0 15px;
+  }
+
+  .pagina-decisiones .libro-estados button {
+    padding-block: 9px 11px;
+    font-size: 11px;
+  }
+
+  .pagina-decisiones .linea-temporal,
+  .pagina-decisiones .cadena-acuerdos,
+  .pagina-decisiones .formulario-decision,
+  .pagina-decisiones .examen-acuerdos {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .pagina-decisiones .libro-registro-cabecera {
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .pagina-decisiones .libro-registro-cabecera h2 {
+    font-size: 21px;
+  }
+
+  .pagina-decisiones .acuerdo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 22px;
+  }
+
+  .pagina-decisiones .acuerdo-margen {
+    align-items: baseline;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .pagina-decisiones .acuerdo h2 {
+    font-size: 22px;
+  }
+
+  .pagina-decisiones .rejilla-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina-decisiones .acuerdo-referencia {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .pagina-decisiones .examen-detalle li {
+    grid-template-columns: 16px minmax(0, 1fr);
+  }
+
+  .pagina-decisiones .examen-veredicto {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 390px) {
+  .pagina-decisiones .libro-filtros,
+  .pagina-decisiones .kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina-decisiones .libro-cronologia {
+    display: none;
+  }
+
+  .pagina-decisiones .libro-titulo-panel {
+    flex-wrap: wrap;
+  }
+}

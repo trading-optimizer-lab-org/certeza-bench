@@ -1,0 +1,438 @@
+name: Benchmark turbo
+
+# Turbo CI v3: benchmark duro v2 repartido en 33 trabajos paralelos, cache de vectores desacoplada del motor
+# (incluyendo estres-escala), modo A/B pareado en el mismo runner (0 ruido Intel/AMD INT8) y experimento ciego
+# de "Responde a:".
+#   plan      -> 33 trabajos + claves de cache (solo corpus + modelo ONNX/indexador) + lookup rapido de cache.
+#   preindex  -> solo los corpus cuya cache falte (0 s en caliente: job skipped al instante).
+#   bench     -> los 33 trabajos a la vez con venv, modelos ONNX y vectores cacheados; con base_ref o
+#                ab_responde_a ejecuta candidata y base secuencialmente en el mismo runner (misma CPU).
+#   merge     -> une, saca las 3 metricas clave, tabla A/B pareada con McNemar exacto y repite la traza offline.
+# Solo bajo demanda y solo en repos publicos (minutos gratis). Datos inventados: sin CERTEZA_EXAMEN_EXTERNO.
+on:
+  workflow_dispatch:
+    inputs:
+      cache_indices:
+        description: "Usar la cache de indices y vectores desacoplada del motor (duro + estres)"
+        type: boolean
+        default: true
+      base_ref:
+        description: "Modo A/B pareado en mismo runner: rama, tag o SHA base contra HEAD (vacio = solo candidata)"
+        type: string
+        default: ""
+      responde_a_ciego:
+        description: "Anotar corpus del duro v2 a ciegas con Responde a: antes de indexar"
+        type: boolean
+        default: false
+      ab_responde_a:
+        description: "Modo A/B pareado en mismo runner: base = sin Responde a:, candidata = con Responde a: a ciegas"
+        type: boolean
+        default: false
+      calibracion_conformal:
+        description: "Activar calibracion conformal sintetica por proyecto (MEM_CONFORMAL=1)"
+        type: boolean
+        default: false
+      solo_dev:
+        description: "Ejecutar solo dev (brezo, ortzadar, klinik) + calibracion (sin tocar test sellado)"
+        type: boolean
+        default: false
+      dev2:
+        description: "Anadir dev2 (preguntas de diseno ciegas sobre dev y el estres) como particion aparte"
+        type: boolean
+        default: false
+      sin_test:
+        description: "Todo menos test sellado: dev, retirada de dev, estres, clasicas y calibracion (ablaciones)"
+        type: boolean
+        default: false
+      guardar_muestras:
+        description: "Guardar muestras sinteticas de calibracion en el artefacto (solo para ajuste en dev)"
+        type: boolean
+        default: false
+      alts:
+        description: "Pasar a ask --alt las reformulaciones ciegas de docs/alts-duro-ciegas.json (candidata y base)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+  MEM_NO_WORKER: "1"
+  CERTEZA_EXAMEN_EXTERNO: ""
+  MEM_CONFORMAL: ${{ inputs.calibracion_conformal && '1' || '' }}
+  MEM_CONFORMAL_MUESTRAS: ${{ inputs.guardar_muestras && '1' || '' }}
+  TURBO_ALTS: ${{ inputs.alts && 'docs/alts-duro-ciegas.json' || '' }}
+
+jobs:
+  plan:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      claves: ${{ steps.plan.outputs.claves }}
+      claves_std: ${{ steps.plan.outputs.claves_std }}
+      clave_estres: ${{ steps.plan.outputs.clave_estres }}
+      claves_todas: ${{ steps.plan.outputs.claves_todas }}
+      corpus: ${{ steps.plan.outputs.corpus }}
+      hoy: ${{ steps.plan.outputs.hoy }}
+      preindex_matrix: ${{ steps.faltan.outputs.preindex_matrix }}
+      need_preindex: ${{ steps.faltan.outputs.need_preindex }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: plan
+        env:
+          USAR_RA: ${{ inputs.responde_a_ciego || inputs.ab_responde_a }}
+          SOLO_DEV: ${{ inputs.solo_dev }}
+          SIN_TEST: ${{ inputs.sin_test }}
+          DEV2: ${{ inputs.dev2 }}
+        run: |
+          ARGS=""
+          if [ "$DEV2" = "true" ]; then ARGS="$ARGS --dev2"; fi
+          if [ "$USAR_RA" = "true" ]; then ARGS="$ARGS --responde-a-ciego"; fi
+          if [ "$SOLO_DEV" = "true" ]; then ARGS="$ARGS --solo-dev"; fi
+          if [ "$SIN_TEST" = "true" ]; then ARGS="$ARGS --sin-test"; fi
+          python turbo_bench.py plan $ARGS | tee -a "$GITHUB_OUTPUT"
+      - id: hit_brezo
+        if: inputs.cache_indices
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/brezo
+          key: ${{ fromJSON(steps.plan.outputs.claves).brezo }}
+          lookup-only: true
+      - id: hit_ortzadar
+        if: inputs.cache_indices
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/ortzadar
+          key: ${{ fromJSON(steps.plan.outputs.claves).ortzadar }}
+          lookup-only: true
+      - id: hit_klinik
+        if: inputs.cache_indices
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/klinik
+          key: ${{ fromJSON(steps.plan.outputs.claves).klinik }}
+          lookup-only: true
+      - id: hit_solaris
+        if: inputs.cache_indices && !inputs.solo_dev && !inputs.sin_test
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/solaris
+          key: ${{ fromJSON(steps.plan.outputs.claves).solaris }}
+          lookup-only: true
+      - id: hit_academia
+        if: inputs.cache_indices && !inputs.solo_dev && !inputs.sin_test
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/academia
+          key: ${{ fromJSON(steps.plan.outputs.claves).academia }}
+          lookup-only: true
+      - id: hit_estres
+        if: inputs.cache_indices && !inputs.solo_dev
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/estres
+          key: ${{ steps.plan.outputs.clave_estres }}
+          lookup-only: true
+      - id: hit_std_brezo
+        if: inputs.cache_indices && inputs.ab_responde_a
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/brezo
+          key: ${{ fromJSON(steps.plan.outputs.claves_std).brezo }}
+          lookup-only: true
+      - id: hit_std_ortzadar
+        if: inputs.cache_indices && inputs.ab_responde_a
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/ortzadar
+          key: ${{ fromJSON(steps.plan.outputs.claves_std).ortzadar }}
+          lookup-only: true
+      - id: hit_std_klinik
+        if: inputs.cache_indices && inputs.ab_responde_a
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/klinik
+          key: ${{ fromJSON(steps.plan.outputs.claves_std).klinik }}
+          lookup-only: true
+      - id: hit_std_solaris
+        if: inputs.cache_indices && inputs.ab_responde_a && !inputs.solo_dev && !inputs.sin_test
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/solaris
+          key: ${{ fromJSON(steps.plan.outputs.claves_std).solaris }}
+          lookup-only: true
+      - id: hit_std_academia
+        if: inputs.cache_indices && inputs.ab_responde_a && !inputs.solo_dev && !inputs.sin_test
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/academia
+          key: ${{ fromJSON(steps.plan.outputs.claves_std).academia }}
+          lookup-only: true
+      - id: faltan
+        env:
+          CACHE_ON: ${{ inputs.cache_indices }}
+          USAR_RA: ${{ inputs.responde_a_ciego || inputs.ab_responde_a }}
+          AB_RA: ${{ inputs.ab_responde_a }}
+          SOLO_DEV: ${{ inputs.solo_dev }}
+          SIN_TEST: ${{ inputs.sin_test }}
+          CLAVES: ${{ steps.plan.outputs.claves }}
+          CLAVES_STD: ${{ steps.plan.outputs.claves_std }}
+          CLAVE_ESTRES: ${{ steps.plan.outputs.clave_estres }}
+          H_BREZO: ${{ steps.hit_brezo.outputs.cache-hit }}
+          H_ORTZADAR: ${{ steps.hit_ortzadar.outputs.cache-hit }}
+          H_KLINIK: ${{ steps.hit_klinik.outputs.cache-hit }}
+          H_SOLARIS: ${{ steps.hit_solaris.outputs.cache-hit }}
+          H_ACADEMIA: ${{ steps.hit_academia.outputs.cache-hit }}
+          H_ESTRES: ${{ steps.hit_estres.outputs.cache-hit }}
+          HS_BREZO: ${{ steps.hit_std_brezo.outputs.cache-hit }}
+          HS_ORTZADAR: ${{ steps.hit_std_ortzadar.outputs.cache-hit }}
+          HS_KLINIK: ${{ steps.hit_std_klinik.outputs.cache-hit }}
+          HS_SOLARIS: ${{ steps.hit_std_solaris.outputs.cache-hit }}
+          HS_ACADEMIA: ${{ steps.hit_std_academia.outputs.cache-hit }}
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+
+          items = []
+          if os.environ.get("CACHE_ON") == "true":
+              claves = json.loads(os.environ["CLAVES"])
+              claves_std = json.loads(os.environ["CLAVES_STD"])
+              usar_ra = os.environ.get("USAR_RA") == "true"
+              solo_dev = os.environ.get("SOLO_DEV") == "true"
+              sin_test = os.environ.get("SIN_TEST") == "true"
+              corpus_lista = ("brezo", "ortzadar", "klinik") if (solo_dev or sin_test) else ("brezo", "ortzadar", "klinik", "solaris", "academia")
+              for c in corpus_lista:
+                  if os.environ.get(f"H_{c.upper()}") != "true":
+                      sub = f"{c}-ra" if usar_ra else c
+                      items.append({"nombre": sub, "corpus": c, "sub": sub, "ra": usar_ra, "clave": claves[c]})
+              if not solo_dev and os.environ.get("H_ESTRES") != "true":
+                  items.append({"nombre": "estres", "corpus": "estres", "sub": "estres", "ra": False,
+                                "clave": os.environ["CLAVE_ESTRES"]})
+              if os.environ.get("AB_RA") == "true":
+                  for c in corpus_lista:
+                      if os.environ.get(f"HS_{c.upper()}") != "true":
+                          items.append({"nombre": c, "corpus": c, "sub": c, "ra": False, "clave": claves_std[c]})
+          print("preindex_matrix=" + json.dumps({"include": items}))
+          print("need_preindex=" + ("true" if items else "false"))
+          EOF
+
+  preindex:
+    needs: plan
+    if: inputs.cache_indices && needs.plan.outputs.need_preindex == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.preindex_matrix) }}
+    name: preindex-${{ matrix.nombre }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: py
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Git identity
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "CI"
+          git config --global init.defaultBranch main
+      - id: venv
+        name: Cache Python dependencies venv
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/turbo-venv
+          key: turbo-venv-v3-${{ steps.py.outputs.python-version }}-${{ hashFiles('pyproject.toml') }}
+      - if: steps.venv.outputs.cache-hit != 'true'
+        name: Build dependencies venv
+        run: |
+          python -m venv "$HOME/.cache/turbo-venv"
+          DEPS=$(python -c "import tomllib; d=tomllib.load(open('pyproject.toml','rb'))['project']['optional-dependencies']; print(' '.join(d['semantic']+d['docs']))")
+          "$HOME/.cache/turbo-venv/bin/pip" install -q $DEPS
+      - id: models
+        name: Cache ONNX models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/certeza/models
+          key: certeza-models-${{ hashFiles('nube/modelos.py') }}
+      - if: steps.models.outputs.cache-hit != 'true'
+        name: Install semantic models
+        run: |
+          "$HOME/.cache/turbo-venv/bin/python" certeza.py instalar-semantico
+      - name: Index with vectors
+        env:
+          TURBO_EXIGIR_SEMANTICA: "1"
+          ES_RA: ${{ matrix.ra }}
+        run: |
+          ARGS=""
+          if [ "$ES_RA" = "true" ]; then ARGS="--responde-a-ciego"; fi
+          "$HOME/.cache/turbo-venv/bin/python" turbo_bench.py preindex --corpus ${{ matrix.corpus }} \
+            --hoy ${{ needs.plan.outputs.hoy }} --cache-indices "$HOME/turbo-idx" $ARGS
+      - uses: actions/cache/save@v4
+        with:
+          path: ~/turbo-idx/${{ matrix.sub }}
+          key: ${{ matrix.clave }}
+
+  bench:
+    needs: [plan, preindex]
+    if: always() && needs.plan.result == 'success' && (needs.preindex.result == 'success' || needs.preindex.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 40
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.nombre }}
+    env:
+      CORPUS: ${{ matrix.corpus }}
+      TIPO: ${{ matrix.tipo }}
+      USAR_CACHE: ${{ inputs.cache_indices }}
+      BASE_REF: ${{ inputs.base_ref }}
+      USAR_RA: ${{ inputs.responde_a_ciego || inputs.ab_responde_a }}
+      AB_RA: ${{ inputs.ab_responde_a }}
+      TURBO_EXIGIR_SEMANTICA: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - id: py
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Git identity
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "CI"
+          git config --global init.defaultBranch main
+      - id: venv
+        name: Cache Python dependencies venv
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/turbo-venv
+          key: turbo-venv-v3-${{ steps.py.outputs.python-version }}-${{ hashFiles('pyproject.toml') }}
+      - if: steps.venv.outputs.cache-hit != 'true'
+        name: Build dependencies venv
+        run: |
+          python -m venv "$HOME/.cache/turbo-venv"
+          DEPS=$(python -c "import tomllib; d=tomllib.load(open('pyproject.toml','rb'))['project']['optional-dependencies']; print(' '.join(d['semantic']+d['docs']))")
+          "$HOME/.cache/turbo-venv/bin/pip" install -q $DEPS
+      - id: models
+        name: Cache ONNX models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/certeza/models
+          key: certeza-models-${{ hashFiles('nube/modelos.py') }}
+      - if: steps.models.outputs.cache-hit != 'true'
+        name: Install semantic models (verified download, skipped when cached)
+        run: |
+          "$HOME/.cache/turbo-venv/bin/python" certeza.py instalar-semantico
+      - name: Restore corpus vector cache
+        if: matrix.corpus != '' && inputs.cache_indices
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/${{ (inputs.responde_a_ciego || inputs.ab_responde_a) && format('{0}-ra', matrix.corpus) || matrix.corpus }}
+          key: ${{ fromJSON(needs.plan.outputs.claves)[matrix.corpus] }}
+      - name: Restore std vector cache (for A/B Responde a:)
+        if: matrix.corpus != '' && inputs.cache_indices && inputs.ab_responde_a
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/${{ matrix.corpus }}
+          key: ${{ fromJSON(needs.plan.outputs.claves_std)[matrix.corpus] }}
+      - name: Restore estres vector cache
+        if: matrix.tipo == 'estres' && inputs.cache_indices
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/estres
+          key: ${{ needs.plan.outputs.clave_estres }}
+      - name: Checkout base_ref for same-runner A/B
+        if: inputs.base_ref != ''
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          git worktree add --detach /tmp/certeza-base FETCH_HEAD
+      - name: Run shard (and paired base on same runner when A/B is active)
+        run: |
+          PY="$HOME/.cache/turbo-venv/bin/python"
+          CACHE_ARG=""
+          if [ "$USAR_CACHE" = "true" ] && { [ -n "$CORPUS" ] || [ "$TIPO" = "estres" ]; }; then
+            CACHE_ARG="--cache-indices $HOME/turbo-idx"
+          fi
+          RA_ARG=""
+          if [ "$USAR_RA" = "true" ] && [ -n "$CORPUS" ]; then RA_ARG="--responde-a-ciego"; fi
+          "$PY" turbo_bench.py shard --nombre ${{ matrix.nombre }} --hoy ${{ needs.plan.outputs.hoy }} \
+            $CACHE_ARG $RA_ARG --json parte.json --guardar-traza traza.jsonl
+          if [ "$AB_RA" = "true" ] && { [ "$TIPO" = "preguntas" ] || [ "$TIPO" = "retirada" ]; }; then
+            "$PY" turbo_bench.py shard --nombre ${{ matrix.nombre }} --hoy ${{ needs.plan.outputs.hoy }} \
+              $CACHE_ARG --json parte-base.json --guardar-traza traza-base.jsonl
+          elif [ -n "$BASE_REF" ]; then
+            "$PY" turbo_bench.py shard --nombre ${{ matrix.nombre }} --hoy ${{ needs.plan.outputs.hoy }} \
+              $CACHE_ARG $RA_ARG --motor /tmp/certeza-base/plantilla/mem.py \
+              --json parte-base.json --guardar-traza traza-base.jsonl
+          fi
+      - name: Upload part
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.nombre }}
+          path: |
+            parte.json
+            traza.jsonl
+            parte-base.json
+            traza-base.jsonl
+          if-no-files-found: ignore
+          retention-days: 7
+
+  merge:
+    needs: [plan, bench]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parte-*
+          path: partes
+      - name: Merge
+        run: |
+          set -o pipefail
+          { echo '## Benchmark turbo'; echo; } >> "$GITHUB_STEP_SUMMARY"
+          python turbo_bench.py merge partes --json turbo.json --guardar-traza traza-completa.jsonl \
+            --guardar-base turbo-base.json --guardar-traza-base traza-base.jsonl \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Offline replay (no models, < 3 s)
+        if: always()
+        run: |
+          set -o pipefail
+          t0=$(date +%s.%N)
+          python turbo_bench.py --replay-traza traza-completa.jsonl --resumen turbo.json --max-segundos 3 > replay.json
+          t1=$(date +%s.%N)
+          python - "$t0" "$t1" <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          r = json.load(open("replay.json", encoding="utf-8"))
+          total = float(sys.argv[2]) - float(sys.argv[1])
+          print(f"\nRepeticion offline: {r['segundos']} s dentro de Python, {total:.2f} s con el arranque; "
+                f"reproduce {r.get('reproduce')}; puntuado distinto en {len(r['puntuado_distinto'])} preguntas.")
+          EOF
+      - name: Upload results and full trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: turbo-${{ github.sha }}
+          path: |
+            turbo.json
+            traza-completa.jsonl
+            replay.json
+            turbo-base.json
+            traza-base.jsonl
+          if-no-files-found: ignore
+          retention-days: 90

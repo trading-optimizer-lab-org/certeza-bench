@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certeza-app-motor"
+version = "1.0.0"
+description = "Python process of the certeza desktop app: JSON-RPC 2.0 over stdin/stdout, no ports."
+license = "MIT"
+requires-python = ">=3.10"
+# Phase 0 uses the standard library only (sistema.info, sistema.ping, path rules), so its tests run without
+# installing anything. When a lot calls the engine (A10/A12) it pins the exact certeza release, like servidor/.
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["certeza_app", "certeza_app.metodos"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,35 @@
+{
+  "nombre": "desarrollo",
+  "titulo": "Desarrollo de software",
+  "descripcion": "Código, pruebas, despliegues y decisiones técnicas de un producto o una librería.",
+  "vocabulario": "tecnico",
+  "reglas": [
+    "Una tarea no se da por cerrada hasta que sus pruebas pasan.",
+    "Cada decisión técnica se anota en {v[decisiones]} con su motivo."
+  ],
+  "estado": [
+    "Rama de trabajo activa y estado de las pruebas.",
+    "Próximo hito y el criterio para darlo por cerrado."
+  ],
+  "lecciones": "Anota aquí los fallos de código y de proceso, con su causa raíz.",
+  "notas": [
+    {
+      "archivo": "flujo-de-trabajo.md",
+      "titulo": "Flujo de trabajo",
+      "descripcion": "Cómo se ramifica, se prueba y se publica el código.",
+      "cuerpo": [
+        "Describe aquí las ramas, el orden de las pruebas y quién aprueba un cambio.",
+        "Sustituye este texto por el flujo real del equipo."
+      ]
+    },
+    {
+      "archivo": "entorno.md",
+      "titulo": "Entorno",
+      "descripcion": "Versiones, comandos de prueba y servicios que el proyecto necesita.",
+      "cuerpo": [
+        "Anota aquí las versiones necesarias y los comandos para probar y arrancar el proyecto.",
+        "Anota también los servicios externos de los que depende."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-listar-proyectos"
+description = "Enables the listar_proyectos command without any pre-configured scope."
+commands.allow = ["listar_proyectos"]
+
+[[permission]]
+identifier = "deny-listar-proyectos"
+description = "Denies the listar_proyectos command without any pre-configured scope."
+commands.deny = ["listar_proyectos"]

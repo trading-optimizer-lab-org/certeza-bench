@@ -1,0 +1,4 @@
+*.sh text eol=lf
+decisiones.jsonl merge=union
+lecciones.md merge=union
+firmas.jsonl merge=union

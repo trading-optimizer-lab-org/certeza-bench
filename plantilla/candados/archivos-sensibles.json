@@ -1,0 +1,30 @@
+{
+  "titulo": "Archivos sensibles",
+  "descripcion": "Frena editar o volcar por consola archivos con secretos: .env, claves privadas y credenciales.",
+  "reglas": [
+    {
+      "id": "editar-env",
+      "herramienta": "Edit|Write|MultiEdit|NotebookEdit",
+      "patron": "(?:^|/)\\.env(?:\\.(?!example$|sample$|template$)[A-Za-z0-9_-]{1,30})?$",
+      "motivo": "los archivos .env guardan secretos: que los edite la persona, no el agente."
+    },
+    {
+      "id": "claves-privadas",
+      "herramienta": "Edit|Write|MultiEdit|NotebookEdit",
+      "patron": "(?i)(?:(?:^|/)(?:id_rsa|id_ed25519|id_ecdsa)|\\.(?:pem|key|p12|pfx))$",
+      "motivo": "es una clave privada o un certificado: no se edita desde el agente."
+    },
+    {
+      "id": "credenciales",
+      "herramienta": "Edit|Write|MultiEdit|NotebookEdit",
+      "patron": "(?i)(?:^|/)(?:credentials\\.json|\\.npmrc|\\.pypirc|\\.netrc|settings\\.local\\.json)$",
+      "motivo": "archivo de credenciales o de ajustes locales con secretos."
+    },
+    {
+      "id": "volcar-env",
+      "herramienta": "Bash|PowerShell",
+      "patron": "(?i)(?:^|[\\s;&|(])(?:cat|type|more|less|head|tail|Get-Content|gc)\\s{1,5}[^\\n;&|]{0,100}\\.env\\b(?!\\.example|\\.sample|\\.template)",
+      "motivo": "volcar un .env por consola deja sus secretos en el chat."
+    }
+  ]
+}

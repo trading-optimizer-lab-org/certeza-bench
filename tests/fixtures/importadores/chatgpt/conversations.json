@@ -1,0 +1,36 @@
+[
+  {
+    "title": "Plan de viaje",
+    "conversation_id": "conv-viaje-01",
+    "current_node": "n3",
+    "mapping": {
+      "raiz": {"id": "raiz", "message": null, "parent": null, "children": ["n1"]},
+      "n1": {"id": "n1", "parent": "raiz", "children": ["n2"],
+             "message": {"id": "m1", "author": {"role": "user"}, "create_time": 1767225600.0,
+                         "content": {"content_type": "text", "parts": ["Quiero organizar un viaje a Lisboa en abril."]}}},
+      "n2": {"id": "n2", "parent": "n1", "children": ["n3"],
+             "message": {"id": "m2", "author": {"role": "system"}, "create_time": 1767225601.0,
+                         "content": {"content_type": "text", "parts": [""]}}},
+      "n3": {"id": "n3", "parent": "n2", "children": [],
+             "message": {"id": "m3", "author": {"role": "assistant"}, "create_time": 1767225660.0,
+                         "content": {"content_type": "text", "parts": ["Puedo ayudarte con fechas, presupuesto y alojamiento."]}}}
+    }
+  },
+  {
+    "title": "Receta de bizcocho",
+    "conversation_id": "conv-receta-02",
+    "current_node": "r3",
+    "mapping": {
+      "r0": {"id": "r0", "message": null, "parent": null, "children": ["r1"]},
+      "r1": {"id": "r1", "parent": "r0", "children": ["r2"],
+             "message": {"id": "m4", "author": {"role": "user"}, "create_time": 1767312000.0,
+                         "content": {"content_type": "text", "parts": ["Dame una receta sencilla de bizcocho."]}}},
+      "r2": {"id": "r2", "parent": "r1", "children": ["r3"],
+             "message": {"id": "m5", "author": {"role": "assistant"}, "create_time": 1767312030.0,
+                         "content": {"content_type": "text", "parts": ["Mezcla 3 huevos, 150 g de azucar y 150 g de harina."]}}},
+      "r3": {"id": "r3", "parent": "r2", "children": [],
+             "message": {"id": "m6", "author": {"role": "user"}, "create_time": 1767312060.0,
+                         "content": {"content_type": "text", "parts": ["Gracias."]}}}
+    }
+  }
+]

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certeza-puerta"
+version = "0.1.0"
+description = "Git gate for certeza: warns when a change conflicts with an active decision. No LLM, no network."
+license = "MIT"
+requires-python = ">=3.10"
+# Standard library only: it runs in pre-commit and GitHub Actions without installing anything else.
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pyyaml"]
+
+[project.scripts]
+certeza-puerta = "certeza_puerta.__main__:main"
+
+[tool.setuptools]
+packages = ["certeza_puerta"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

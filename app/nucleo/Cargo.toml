@@ -1,0 +1,29 @@
+[package]
+name = "certeza-nucleo"
+version = "0.1.0"
+description = "Nucleo de escritorio de certeza-app: ventana, proceso Python y vigilante de la memoria"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+name = "certeza_nucleo"
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = ["isolation"] }
+
+# Sin plugin HTTP ni cliente de red: la app no puede abrir conexiones por compilacion.
+[dependencies]
+tauri = { version = "2.12", features = ["isolation"] }
+tauri-plugin-dialog = "2.8"
+tauri-plugin-opener = "2.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+notify = "8"
+sha2 = "0.10"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

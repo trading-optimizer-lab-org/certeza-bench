@@ -1,0 +1,734 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "certeza-app RPC",
+  "description": "Contrato unico entre la interfaz de certeza-app y su proceso Python (JSON-RPC 2.0 por stdin/stdout). De aqui salen los tipos TypeScript (generar_tipos.py) y la tabla equivalencias-servidor.md. x-metodos.<m>.params y .result son esquemas JSON; estado 'implementado' significa que el proceso ya lo atiende (sistema.info lo anuncia), 'previsto' que aun no existe y responde -32601.",
+  "x-version": "1.0.0",
+  "x-protocolo": {
+    "jsonrpc": "2.0",
+    "transporte": "stdin/stdout del proceso `python -I -m certeza_app.rpc --carpeta <proyecto>`; una linea JSON UTF-8 por mensaje terminada en \\n; sin puertos",
+    "max_bytes_mensaje": 10485760,
+    "max_profundidad": 20,
+    "lotes": false,
+    "params": "siempre objeto por nombre (o ausente); nunca array",
+    "id": "string o entero; null y booleanos se rechazan",
+    "notificaciones": "mensajes sin id: no tienen respuesta y hoy se ignoran",
+    "claves_duplicadas": "se rechazan con -32700"
+  },
+  "x-errores": {
+    "-32700": {"message": "Parse error", "codigos": ["CLAVE_DUPLICADA", "JSON_INVALIDO"]},
+    "-32600": {"message": "Invalid Request", "codigos": ["DEMASIADO_GRANDE", "DEMASIADO_PROFUNDO", "ID_INVALIDO", "LOTE_NO_ADMITIDO", "PETICION_INVALIDA"]},
+    "-32601": {"message": "Method not found", "codigos": ["METODO_NO_PERMITIDO"]},
+    "-32602": {"message": "Invalid params", "codigos": ["PARAMETRO_DESCONOCIDO", "PARAMETRO_INVALIDO", "PARAMS_NO_OBJETO", "RUTA_ABSOLUTA", "RUTA_COMPONENTE", "RUTA_DISPOSITIVO", "RUTA_ENLACE", "RUTA_ENLACE_DURO", "RUTA_ESPECIAL", "RUTA_FUERA", "RUTA_ILEGIBLE", "RUTA_LARGA", "RUTA_NOMBRE", "RUTA_NULO", "RUTA_RESERVADA", "RUTA_SEPARADOR", "RUTA_SUBE", "RUTA_UNC", "RUTA_UNIDAD", "RUTA_VACIA", "SIN_MEMORIA"]},
+    "-32603": {"message": "Internal error", "codigos": ["ERROR_INTERNO"]},
+    "-32000": {"message": "Application error", "codigos": ["BLOQUEADO_POR_PRIVACIDAD", "CONFIRMACION_NECESARIA", "CONFLICTO", "NO_ES_TEXTO", "NO_EXISTE", "OCUPADO", "SECRETO_BLOQUEADO", "YA_EXISTE"]}
+  },
+  "$defs": {
+    "Vacio": {"description": "Sin parametros: objeto vacio o ausente.", "type": "object", "additionalProperties": false},
+    "Privacidad": {"enum": ["air-gapped", "privado", "equipo"]},
+    "Fecha": {"description": "AAAA-MM-DD", "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "Etag": {"description": "Huella del contenido en disco, el mismo formato que el ETag de certeza-server.", "type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "RutaMemoria": {"description": "Ruta relativa a memoria/ con / como separador. La valida certeza_app/rutas.py.", "type": "string", "minLength": 1, "maxLength": 1024},
+    "IdDecision": {"type": "string", "minLength": 1, "maxLength": 64},
+    "IdCliente": {"description": "Clientes de IA que sabe conectar `certeza conectar`.", "enum": ["antigravity", "claude-code", "claude-desktop", "cline", "codex", "continue", "cursor", "roo", "vscode", "windsurf", "zed"]},
+    "NotaListada": {
+      "description": "Igual que cada elemento de GET /v1/notas.",
+      "type": "object",
+      "required": ["ruta", "tipo", "tamano", "etag", "actualizado"],
+      "properties": {
+        "ruta": {"$ref": "#/$defs/RutaMemoria"},
+        "tipo": {"type": "string"},
+        "tamano": {"type": "integer", "minimum": 0},
+        "etag": {"$ref": "#/$defs/Etag"},
+        "actualizado": {"description": "ISO 8601 UTC", "type": "string"},
+        "confianza": {"description": "Solo en notas.", "type": "string"}
+      }
+    },
+    "Decision": {
+      "description": "Igual que cada elemento de GET /v1/decisiones.",
+      "type": "object",
+      "required": ["id", "fecha", "titulo", "decision", "motivo", "descartado", "estado", "confianza", "sustituye", "sustituida_por", "procedencia", "confirmacion"],
+      "properties": {
+        "id": {"$ref": "#/$defs/IdDecision"},
+        "fecha": {"type": "string"},
+        "titulo": {"type": "string"},
+        "decision": {"type": "string"},
+        "motivo": {"type": "string"},
+        "descartado": {"type": "string"},
+        "estado": {"enum": ["vigente", "sustituida", "cuarentena"]},
+        "confianza": {"type": "string"},
+        "sustituye": {"type": "string"},
+        "sustituida_por": {"type": "string"},
+        "procedencia": {"type": ["object", "null"]},
+        "confirmacion": {"type": ["object", "null"]}
+      }
+    },
+    "ResultadoBusqueda": {
+      "description": "Elemento de `mem.py search --json` tal cual lo da el motor.",
+      "type": "object",
+      "required": ["id", "kind", "file", "title", "section", "snippet", "status", "score"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "file": {"type": "string"},
+        "title": {"type": "string"},
+        "section": {"type": "string"},
+        "snippet": {"type": "string"},
+        "status": {"type": "string"},
+        "superseded_by": {"type": ["string", "null"]},
+        "stale": {"type": "boolean"},
+        "stale_git": {"type": "boolean"},
+        "stale_days": {"type": "integer"},
+        "cita_anulada": {"type": "boolean"},
+        "score": {"type": "number"},
+        "origen": {"type": "string"},
+        "cuarentena": {"type": "boolean"}
+      }
+    },
+    "Metrica": {
+      "description": "Metrica de `certeza salud --json` y de la tasa de `certeza examen --json`.",
+      "type": "object",
+      "required": ["titulo", "valor", "formula", "unidad"],
+      "properties": {
+        "titulo": {"type": "string"},
+        "valor": {"type": ["number", "null"]},
+        "formula": {"type": "string"},
+        "unidad": {"type": "string"},
+        "numerador": {"type": "number"},
+        "denominador": {"type": "number"},
+        "limite": {"type": "integer"},
+        "porcentaje": {"type": ["number", "null"]},
+        "dentro_limite": {"type": ["boolean", "null"]}
+      }
+    },
+    "ClienteConectar": {
+      "description": "Elemento de `clientes` en `certeza conectar --json`.",
+      "type": "object",
+      "required": ["cliente", "nombre", "alcance", "ruta", "accion", "motivo", "avisos", "diff", "fragmento"],
+      "properties": {
+        "cliente": {"$ref": "#/$defs/IdCliente"},
+        "nombre": {"type": "string"},
+        "alcance": {"enum": ["usuario", "proyecto"]},
+        "ruta": {"type": ["string", "null"]},
+        "accion": {"enum": ["crear", "actualizar", "igual", "imprimir", "rechazado"]},
+        "motivo": {"type": "string"},
+        "avisos": {"type": "array", "items": {"type": "string"}},
+        "diff": {"type": "string"},
+        "fragmento": {"type": "string"}
+      }
+    },
+    "Acceso": {
+      "description": "Linea de memoria/.mem/accesos.jsonl: huella de los argumentos, nunca su texto.",
+      "type": "object",
+      "required": ["ts", "herramienta", "cliente", "cliente_fiable", "resultado", "huella", "ms"],
+      "properties": {
+        "ts": {"description": "UTC AAAA-MM-DDTHH:MM:SSZ", "type": "string"},
+        "herramienta": {"type": "string", "maxLength": 64},
+        "cliente": {"description": "nombre/version autodeclarado por el cliente MCP, saneado.", "type": "string", "maxLength": 64},
+        "cliente_fiable": {"type": "boolean"},
+        "resultado": {"type": "string"},
+        "huella": {"type": "string"},
+        "ms": {"type": "number"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-metodos": {
+    "sistema.info": {
+      "fase": 0,
+      "estado": "implementado",
+      "servidor": "GET /salud (parcial)",
+      "descripcion": "Version, Python, privacidad en vigor, proyecto abierto y metodos que el proceso atiende de verdad.",
+      "params": {"$ref": "#/$defs/Vacio"},
+      "result": {
+        "type": "object",
+        "required": ["version", "python_version", "privacidad", "proyecto", "metodos_disponibles"],
+        "additionalProperties": false,
+        "properties": {
+          "version": {"type": "string"},
+          "python_version": {"type": "string"},
+          "privacidad": {
+            "type": "object",
+            "required": ["modo", "origen"],
+            "additionalProperties": false,
+            "properties": {
+              "modo": {"$ref": "#/$defs/Privacidad"},
+              "origen": {"description": "proyecto, por defecto, config danado, valor desconocido o CERTEZA_PRIVACIDAD", "type": "string"}
+            }
+          },
+          "proyecto": {
+            "type": "object",
+            "required": ["nombre", "carpeta"],
+            "additionalProperties": false,
+            "properties": {"nombre": {"type": "string"}, "carpeta": {"type": "string"}}
+          },
+          "metodos_disponibles": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "sistema.ping": {
+      "fase": 0,
+      "estado": "implementado",
+      "servidor": "GET /salud",
+      "descripcion": "Comprueba que el proceso sigue vivo.",
+      "params": {"$ref": "#/$defs/Vacio"},
+      "result": {"type": "object", "required": ["ok"], "additionalProperties": false, "properties": {"ok": {"const": true}}}
+    },
+    "notas.listar": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "GET /v1/notas",
+      "descripcion": "Arbol de memoria/ con huella de cada archivo.",
+      "params": {"$ref": "#/$defs/Vacio"},
+      "result": {"type": "object", "required": ["notas"], "properties": {"notas": {"type": "array", "items": {"$ref": "#/$defs/NotaListada"}}}}
+    },
+    "notas.leer": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "GET /v1/notas/{ruta}",
+      "descripcion": "Texto UTF-8 de una nota tal cual esta en disco (BOM y CRLF incluidos). Un archivo que no es UTF-8 da NO_ES_TEXTO.",
+      "params": {"type": "object", "required": ["ruta"], "additionalProperties": false, "properties": {"ruta": {"$ref": "#/$defs/RutaMemoria"}}},
+      "result": {
+        "type": "object",
+        "required": ["ruta", "contenido", "etag"],
+        "additionalProperties": false,
+        "properties": {"ruta": {"$ref": "#/$defs/RutaMemoria"}, "contenido": {"type": "string"}, "etag": {"$ref": "#/$defs/Etag"}}
+      }
+    },
+    "notas.escribir": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "PUT /v1/notas/{ruta} con If-Match",
+      "descripcion": "Reescribe una nota existente de forma atomica y sin reformatear. Si la huella en disco no es etag_base responde CONFLICTO y no escribe.",
+      "params": {
+        "type": "object",
+        "required": ["ruta", "contenido", "etag_base"],
+        "additionalProperties": false,
+        "properties": {
+          "ruta": {"$ref": "#/$defs/RutaMemoria"},
+          "contenido": {"type": "string", "maxLength": 5242880},
+          "etag_base": {"$ref": "#/$defs/Etag"}
+        }
+      },
+      "result": {"type": "object", "required": ["ruta", "etag"], "properties": {"ruta": {"$ref": "#/$defs/RutaMemoria"}, "etag": {"$ref": "#/$defs/Etag"}}}
+    },
+    "notas.crear": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "PUT /v1/notas/{ruta} sin If-Match (el servidor no impide pisar una nota existente)",
+      "descripcion": "Crea una nota nueva. Si ya existe responde YA_EXISTE y no escribe.",
+      "params": {
+        "type": "object",
+        "required": ["ruta", "contenido"],
+        "additionalProperties": false,
+        "properties": {"ruta": {"$ref": "#/$defs/RutaMemoria"}, "contenido": {"type": "string", "maxLength": 5242880}}
+      },
+      "result": {"type": "object", "required": ["ruta", "etag"], "properties": {"ruta": {"$ref": "#/$defs/RutaMemoria"}, "etag": {"$ref": "#/$defs/Etag"}}}
+    },
+    "buscar.ask": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "POST /v1/ask (solo estado, banda, ids y texto)",
+      "descripcion": "Pregunta con abstencion: banda FIRME, VERIFICA o NO CONSTA, con recibo si se pide.",
+      "params": {
+        "type": "object",
+        "required": ["q"],
+        "additionalProperties": false,
+        "properties": {
+          "q": {"type": "string", "minLength": 1, "maxLength": 500},
+          "alt": {"description": "Reformulaciones, como ASK_MAX_ALTS del motor.", "type": "array", "maxItems": 5, "items": {"type": "string", "minLength": 1, "maxLength": 500}},
+          "recibo": {"type": "boolean"},
+          "a_fecha": {"$ref": "#/$defs/Fecha"}
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": ["estado", "banda", "ids", "texto"],
+        "properties": {
+          "estado": {"enum": ["respuesta", "zona_gris", "sin_resultados", "premisa_desmentida", "no_consta"]},
+          "banda": {"enum": ["FIRME", "VERIFICA", "NO CONSTA", ""]},
+          "ids": {"type": "array", "items": {"type": "string"}},
+          "texto": {"type": "string"},
+          "pasaje": {"type": "string"},
+          "seccion": {"type": "string"},
+          "top": {"description": "Primer resultado del motor (id, file, title...).", "type": ["object", "null"]},
+          "candidatos": {"description": "Alternativas de VERIFICA o de la zona gris.", "type": "array", "items": {"type": "object"}},
+          "texto_zona_gris": {"type": "string"},
+          "abstencion": {"description": "Motivo de la abstencion (meta.abstencion del motor).", "type": "string"},
+          "recibo": {"description": "Linea [RECIBO] archivo:Ln sha256:... \"frase\".", "type": "string"}
+        }
+      }
+    },
+    "buscar.search": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Busqueda sin abstencion (mem.py search).",
+      "params": {
+        "type": "object",
+        "required": ["q"],
+        "additionalProperties": false,
+        "properties": {
+          "q": {"type": "string", "minLength": 1, "maxLength": 500},
+          "limite": {"type": "integer", "minimum": 1, "maximum": 50},
+          "incluir_sustituidas": {"type": "boolean"}
+        }
+      },
+      "result": {"type": "object", "required": ["resultados"], "properties": {"resultados": {"type": "array", "items": {"$ref": "#/$defs/ResultadoBusqueda"}}}}
+    },
+    "buscar.expand": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "POST /v1/expand",
+      "descripcion": "Texto completo de un resultado por su id.",
+      "params": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {"id": {"type": "string", "minLength": 1, "maxLength": 64}, "q": {"type": "string", "minLength": 1, "maxLength": 500}}
+      },
+      "result": {"type": "object", "required": ["texto"], "properties": {"texto": {"type": "string"}}}
+    },
+    "decisiones.listar": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "GET /v1/decisiones",
+      "descripcion": "Decisiones resueltas (la ultima linea de cada id gana).",
+      "params": {"$ref": "#/$defs/Vacio"},
+      "result": {"type": "object", "required": ["decisiones"], "properties": {"decisiones": {"type": "array", "items": {"$ref": "#/$defs/Decision"}}}}
+    },
+    "decisiones.decidir": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "POST /v1/decide",
+      "descripcion": "Nueva decision por mem.py decide; nunca se edita decisiones.jsonl como texto.",
+      "params": {
+        "type": "object",
+        "required": ["titulo", "decision"],
+        "additionalProperties": false,
+        "properties": {
+          "titulo": {"type": "string", "minLength": 1, "maxLength": 120},
+          "decision": {"type": "string", "minLength": 1, "maxLength": 800},
+          "motivo": {"type": "string", "minLength": 1, "maxLength": 400},
+          "descartado": {"type": "string", "minLength": 1, "maxLength": 400},
+          "responde_a": {"type": "string", "minLength": 1, "maxLength": 400},
+          "clave": {"description": "Idempotencia: la misma clave no crea dos decisiones.", "type": "string", "minLength": 1, "maxLength": 64}
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": ["id", "reutilizada", "confianza"],
+        "properties": {"id": {"$ref": "#/$defs/IdDecision"}, "reutilizada": {"type": "boolean"}, "confianza": {"type": "string"}}
+      }
+    },
+    "decisiones.sustituir": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "POST /v1/decide con sustituye",
+      "descripcion": "Sustituye una decision vigente por otra nueva (mem.py supersede).",
+      "params": {
+        "type": "object",
+        "required": ["sustituye", "titulo", "decision"],
+        "additionalProperties": false,
+        "properties": {
+          "sustituye": {"$ref": "#/$defs/IdDecision"},
+          "titulo": {"type": "string", "minLength": 1, "maxLength": 120},
+          "decision": {"type": "string", "minLength": 1, "maxLength": 800},
+          "motivo": {"type": "string", "minLength": 1, "maxLength": 400},
+          "descartado": {"type": "string", "minLength": 1, "maxLength": 400},
+          "responde_a": {"type": "string", "minLength": 1, "maxLength": 400}
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": ["id", "reutilizada", "confianza"],
+        "properties": {"id": {"$ref": "#/$defs/IdDecision"}, "reutilizada": {"type": "boolean"}, "confianza": {"type": "string"}}
+      }
+    },
+    "bandeja.listar": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "GET /v1/cuarentena",
+      "descripcion": "Lo pendiente de revisar: decisiones y notas en cuarentena.",
+      "params": {"$ref": "#/$defs/Vacio"},
+      "result": {
+        "type": "object",
+        "required": ["decisiones", "notas"],
+        "properties": {
+          "decisiones": {"type": "array", "items": {"$ref": "#/$defs/Decision"}},
+          "notas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ruta", "etag", "actualizado"],
+              "properties": {"ruta": {"$ref": "#/$defs/RutaMemoria"}, "etag": {"$ref": "#/$defs/Etag"}, "actualizado": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "bandeja.aprobar": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": "POST /v1/confirmar",
+      "descripcion": "Confirma una decision (id) o una nota (ruta), con el autor. Exactamente una de las dos.",
+      "params": {
+        "oneOf": [
+          {"type": "object", "required": ["id"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/IdDecision"}}},
+          {"type": "object", "required": ["ruta"], "additionalProperties": false, "properties": {"ruta": {"$ref": "#/$defs/RutaMemoria"}}}
+        ]
+      },
+      "result": {
+        "type": "object",
+        "required": ["confirmada"],
+        "properties": {"id": {"$ref": "#/$defs/IdDecision"}, "ruta": {"$ref": "#/$defs/RutaMemoria"}, "confirmada": {"type": "boolean"}, "etag": {"$ref": "#/$defs/Etag"}}
+      }
+    },
+    "bandeja.rechazar": {
+      "fase": 2,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Rechaza un elemento de la bandeja: pasa a la papelera de la bandeja (30 dias). Lo define el lote A20.",
+      "params": {
+        "oneOf": [
+          {"type": "object", "required": ["id"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/IdDecision"}, "motivo": {"type": "string", "maxLength": 400}}},
+          {"type": "object", "required": ["ruta"], "additionalProperties": false, "properties": {"ruta": {"$ref": "#/$defs/RutaMemoria"}, "motivo": {"type": "string", "maxLength": 400}}}
+        ]
+      },
+      "result": {"type": "object", "required": ["rechazada"], "properties": {"rechazada": {"type": "boolean"}}}
+    },
+    "ingesta.analizar": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Vista previa de solo lectura de un export (certeza ingerir analizar). `archivo` es la ruta absoluta local que el usuario ha soltado o elegido; nunca UNC.",
+      "params": {
+        "type": "object",
+        "required": ["archivo"],
+        "additionalProperties": false,
+        "properties": {
+          "archivo": {"type": "string", "minLength": 1, "maxLength": 4096},
+          "fuente": {"type": "string", "minLength": 1, "maxLength": 64},
+          "fecha": {"$ref": "#/$defs/Fecha"},
+          "anonimizar_pii": {"type": "boolean"},
+          "conservar_pii": {"type": "boolean"}
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": ["formato", "fuente", "mensajes", "nuevos", "ya_vistos", "lotes"],
+        "properties": {
+          "formato": {"type": "string"},
+          "fuente": {"type": "string"},
+          "mensajes": {"type": "integer"},
+          "ruido": true,
+          "desde": {"type": "string"},
+          "hasta": {"type": "string"},
+          "orden_fecha": {"type": "string"},
+          "orden_ambiguo": {"type": "boolean"},
+          "nuevos": {"type": "integer"},
+          "ya_vistos": true,
+          "lotes": {"type": "integer"},
+          "tokens_estimados": {"type": "integer"},
+          "sensibles": true,
+          "politica": true,
+          "conversaciones": {"type": "integer"}
+        }
+      }
+    },
+    "ingesta.preparar": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Parte un export en lotes (certeza ingerir preparar): sin-llm transcribe sin modelo; agente deja el lote para la IA conectada del usuario.",
+      "params": {
+        "type": "object",
+        "required": ["archivo", "modo"],
+        "additionalProperties": false,
+        "properties": {
+          "archivo": {"type": "string", "minLength": 1, "maxLength": 4096},
+          "modo": {"enum": ["sin-llm", "agente"]},
+          "fuente": {"type": "string", "minLength": 1, "maxLength": 64},
+          "fecha": {"$ref": "#/$defs/Fecha"},
+          "simular": {"type": "boolean"},
+          "anonimizar_pii": {"type": "boolean"},
+          "conservar_pii": {"type": "boolean"}
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": ["fuente", "formato", "modo", "lotes"],
+        "properties": {
+          "fuente": {"type": "string"},
+          "formato": {"type": "string"},
+          "modo": {"type": "string"},
+          "nuevos": true,
+          "ya_vistos": true,
+          "ruido": true,
+          "lotes": true,
+          "tokens_estimados": {"type": "integer"},
+          "transcripcion": true,
+          "sensibles": true,
+          "dry_run": {"type": "boolean"},
+          "politica": true
+        }
+      }
+    },
+    "ingesta.aplicar": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Aplica el resultado de un lote (certeza ingerir aplicar <lote>); con simular no escribe.",
+      "params": {
+        "type": "object",
+        "required": ["lote"],
+        "additionalProperties": false,
+        "properties": {"lote": {"type": "string", "minLength": 1, "maxLength": 128}, "simular": {"type": "boolean"}}
+      },
+      "result": {
+        "type": "object",
+        "required": ["lote"],
+        "properties": {
+          "lote": {"type": "string"},
+          "ya_aplicado": {"type": "boolean"},
+          "validos": true,
+          "nuevos": true,
+          "rechazos": true,
+          "archivos": true,
+          "conflictos": true,
+          "decisiones": true,
+          "dry_run": {"type": "boolean"},
+          "decisiones_creadas": true,
+          "decisiones_anuladas": true
+        }
+      }
+    },
+    "ingesta.deshacer": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Deshace un lote aplicado (certeza ingerir deshacer <lote>).",
+      "params": {
+        "type": "object",
+        "required": ["lote"],
+        "additionalProperties": false,
+        "properties": {"lote": {"type": "string", "minLength": 1, "maxLength": 128}}
+      },
+      "result": {
+        "type": "object",
+        "required": ["lote"],
+        "properties": {
+          "lote": {"type": "string"},
+          "restauradas": true,
+          "regeneradas": true,
+          "conflictos": true,
+          "decisiones_anuladas": true,
+          "decisiones_reactivadas": true
+        }
+      }
+    },
+    "privacidad.estado": {
+      "fase": 2,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Modo de privacidad en vigor y su origen (certeza politica ver --json).",
+      "params": {"$ref": "#/$defs/Vacio"},
+      "result": {
+        "type": "object",
+        "required": ["modo", "origen", "backends_permitidos", "guarda_activa", "guarda_necesaria"],
+        "properties": {
+          "modo": {"$ref": "#/$defs/Privacidad"},
+          "modo_proyecto": {"type": ["string", "null"]},
+          "origen": {"type": "string"},
+          "variable": {"type": ["string", "null"]},
+          "backends_permitidos": {"type": "array", "items": {"type": "string"}},
+          "guarda_activa": {"type": "boolean"},
+          "guarda_necesaria": {"type": "boolean"}
+        }
+      }
+    },
+    "privacidad.fijar": {
+      "fase": 2,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Cambia el modo (certeza politica fijar). Bajar de nivel sin confirmar_bajada responde CONFIRMACION_NECESARIA.",
+      "params": {
+        "type": "object",
+        "required": ["modo"],
+        "additionalProperties": false,
+        "properties": {"modo": {"$ref": "#/$defs/Privacidad"}, "confirmar_bajada": {"type": "boolean"}}
+      },
+      "result": {
+        "type": "object",
+        "required": ["privacidad", "modo_efectivo"],
+        "properties": {"privacidad": {"$ref": "#/$defs/Privacidad"}, "modo_efectivo": {"$ref": "#/$defs/Privacidad"}}
+      }
+    },
+    "accesos.listar": {
+      "fase": 2,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Ultimas lineas del registro de accesos MCP, de la mas nueva a la mas antigua.",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {"limite": {"type": "integer", "minimum": 1, "maximum": 1000}}
+      },
+      "result": {"type": "object", "required": ["accesos"], "properties": {"accesos": {"type": "array", "items": {"$ref": "#/$defs/Acceso"}}}}
+    },
+    "informe.aepd": {
+      "fase": 2,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Informe para la AEPD (certeza informe aepd): hechos medidos, fuentes y el texto Markdown.",
+      "params": {"$ref": "#/$defs/Vacio"},
+      "result": {
+        "type": "object",
+        "required": ["tipo", "hechos", "fuentes", "texto"],
+        "properties": {
+          "tipo": {"const": "aepd"},
+          "hechos": {"type": "object"},
+          "fuentes": {"type": "array", "items": {"type": "string"}},
+          "texto": {"type": "string"}
+        }
+      }
+    },
+    "conectar.detectar": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Vista previa de todos los clientes sin escribir nada (certeza conectar --todos --json).",
+      "params": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {"alcance": {"enum": ["usuario", "proyecto"]}}
+      },
+      "result": {"type": "object", "required": ["clientes"], "properties": {"clientes": {"type": "array", "items": {"$ref": "#/$defs/ClienteConectar"}}}}
+    },
+    "conectar.aplicar": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Escribe la configuracion con copia previa (certeza conectar --cliente ... --aplicar).",
+      "params": {
+        "type": "object",
+        "required": ["clientes"],
+        "additionalProperties": false,
+        "properties": {
+          "clientes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/IdCliente"}},
+          "alcance": {"enum": ["usuario", "proyecto"]}
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": ["aplicado", "clientes"],
+        "properties": {
+          "aplicado": {"type": "boolean"},
+          "clientes": {"type": "array", "items": {"$ref": "#/$defs/ClienteConectar"}},
+          "respaldo": {"type": "string"}
+        }
+      }
+    },
+    "conectar.restaurar": {
+      "fase": 1,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Vuelve a la copia previa (certeza conectar --restaurar <respaldo>).",
+      "params": {
+        "type": "object",
+        "required": ["respaldo"],
+        "additionalProperties": false,
+        "properties": {"respaldo": {"type": "string", "minLength": 1, "maxLength": 128}}
+      },
+      "result": {"type": "object", "required": ["ok"], "properties": {"ok": {"type": "boolean"}, "ruta": {"type": "string"}}}
+    },
+    "salud.resumen": {
+      "fase": 2,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Metricas de salud de la memoria (certeza salud --json).",
+      "params": {"$ref": "#/$defs/Vacio"},
+      "result": {
+        "type": "object",
+        "required": ["proyecto", "metricas", "salud"],
+        "properties": {
+          "proyecto": {"type": "string"},
+          "metricas": {"type": "object", "additionalProperties": {"$ref": "#/$defs/Metrica"}},
+          "salud": {
+            "type": "object",
+            "required": ["titulo", "valor", "unidad", "formula", "indicadores"],
+            "properties": {
+              "titulo": {"type": "string"},
+              "valor": {"type": ["number", "null"]},
+              "unidad": {"type": "string"},
+              "formula": {"type": "string"},
+              "indicadores": {"type": "object", "additionalProperties": {"type": ["number", "null"]}}
+            }
+          }
+        }
+      }
+    },
+    "examen.ejecutar": {
+      "fase": 2,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Examen lexico sobre una copia temporal; la memoria real no cambia (certeza examen --json).",
+      "params": {"$ref": "#/$defs/Vacio"},
+      "result": {
+        "type": "object",
+        "required": ["ok", "aciertos", "preguntas", "tasa", "modo", "detalle"],
+        "properties": {
+          "ok": {"type": "boolean"},
+          "aciertos": {"type": "integer"},
+          "preguntas": {"type": "integer"},
+          "tasa": {"$ref": "#/$defs/Metrica"},
+          "modo": {"type": "string"},
+          "detalle": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["tipo", "pregunta", "id", "estado", "ok"],
+              "properties": {
+                "tipo": {"enum": ["vigente", "sustituida", "inventada"]},
+                "pregunta": {"type": "string"},
+                "id": {"type": "string"},
+                "sucesora": {"type": "string"},
+                "estado": {"type": "string"},
+                "ok": {"type": "boolean"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "cliente.borrar": {
+      "fase": 2,
+      "estado": "implementado",
+      "servidor": null,
+      "descripcion": "Borrado por cliente (certeza cliente borrar). Primero simular; el borrado real exige confirmar igual a cliente o responde CONFIRMACION_NECESARIA.",
+      "params": {
+        "type": "object",
+        "required": ["cliente", "simular"],
+        "additionalProperties": false,
+        "properties": {
+          "cliente": {"type": "string", "minLength": 1, "maxLength": 64},
+          "simular": {"type": "boolean"},
+          "confirmar": {"type": "string", "minLength": 1, "maxLength": 64},
+          "purgar_historico": {"type": "boolean"}
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": ["codigo", "accion", "cliente"],
+        "properties": {
+          "codigo": {"type": "integer"},
+          "accion": {"type": "string"},
+          "cliente": {"type": "string"},
+          "inventario": {"type": "object"},
+          "certificado": {"type": "string"},
+          "certificado_datos": {"type": "object"},
+          "detalle": {"type": "string"}
+        }
+      }
+    }
+  }
+}

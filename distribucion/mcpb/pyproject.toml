@@ -1,0 +1,7 @@
+# Dependencias del paquete .mcpb: el host instala certeza con uv al abrir la extension.
+[project]
+name = "certeza-mcpb"
+version = "1.0.0"
+description = "Bundle that runs the certeza MCP server with uv."
+requires-python = ">=3.10"
+dependencies = ["certeza==1.0.0"]

@@ -1,0 +1,35 @@
+{
+  "nombre": "personal",
+  "titulo": "Gestión personal",
+  "descripcion": "Compromisos, tareas, aprendizajes y decisiones personales a largo plazo.",
+  "vocabulario": "usuario",
+  "reglas": [
+    "Esta memoria es personal: no se comparte sin decidirlo de forma expresa.",
+    "Cada decisión importante se anota en {v[decisiones]} con su motivo."
+  ],
+  "estado": [
+    "Compromisos activos y su fecha.",
+    "Proyectos personales en marcha."
+  ],
+  "lecciones": "Anota aquí lo que cambiaría la forma en que te organizas.",
+  "notas": [
+    {
+      "archivo": "compromisos.md",
+      "titulo": "Compromisos",
+      "descripcion": "Compromisos adquiridos con su fecha y su estado.",
+      "cuerpo": [
+        "Una línea por compromiso: qué, para cuándo y en qué estado está.",
+        "Cierra la línea cuando el compromiso se cumpla o se retire."
+      ]
+    },
+    {
+      "archivo": "aprendizajes.md",
+      "titulo": "Aprendizajes",
+      "descripcion": "Lo que has aprendido y cómo lo vas a aplicar.",
+      "cuerpo": [
+        "Anota aquí lo que has aprendido y el uso concreto que le vas a dar.",
+        "Revisa la lista cada cierto tiempo y descarta lo que ya no aplique."
+      ]
+    }
+  ]
+}

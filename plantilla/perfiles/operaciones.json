@@ -1,0 +1,35 @@
+{
+  "nombre": "operaciones",
+  "titulo": "Operaciones o logística",
+  "descripcion": "Pedidos, proveedores, incidencias y procedimientos del día a día.",
+  "vocabulario": "usuario",
+  "reglas": [
+    "Cada procedimiento nuevo se anota en {v[notas]} con su responsable.",
+    "Una incidencia no se archiva hasta que su causa está anotada."
+  ],
+  "estado": [
+    "Incidencias abiertas y responsable de cada una.",
+    "Pedidos o envíos con retraso."
+  ],
+  "lecciones": "Anota aquí cada incidencia que se repita, con su causa y la medida tomada.",
+  "notas": [
+    {
+      "archivo": "procedimientos.md",
+      "titulo": "Procedimientos",
+      "descripcion": "Pasos habituales de la operativa y quién los hace.",
+      "cuerpo": [
+        "Un bloque por procedimiento: pasos, responsable y cuándo se revisa.",
+        "Sustituye este texto por los procedimientos reales."
+      ]
+    },
+    {
+      "archivo": "proveedores.md",
+      "titulo": "Proveedores",
+      "descripcion": "Proveedores, contacto habitual y condiciones acordadas.",
+      "cuerpo": [
+        "Una ficha por proveedor: contacto habitual, plazos y condiciones acordadas.",
+        "Actualiza la ficha cuando cambien las condiciones."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+# Publicacion manual en PyPI de certeza y certeza-server. Solo se lanza a mano (workflow_dispatch).
+# Autenticacion OIDC (trusted publishing): no hay tokens guardados en el repositorio.
+# Pasos completos, tambien los que no son de este workflow, en docs/publicar.md.
+name: Publicar en PyPI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construir certeza (wheel y sdist), certeza-server y el .mcpb
+        run: |
+          python -m pip install --upgrade build
+          python -m build --outdir dist .
+          python -m build --outdir dist-servidor servidor
+          python distribucion/construir.py --salida mcpb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certeza
+          path: dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certeza-server
+          path: dist-servidor/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certeza-mcpb
+          path: mcpb/
+
+  publicar-certeza:
+    needs: construir
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/certeza
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: certeza
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+
+  publicar-certeza-server:
+    needs: construir
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/certeza-server
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: certeza-server
+          path: dist-servidor/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+        with:
+          packages-dir: dist-servidor/
