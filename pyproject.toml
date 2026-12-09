@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memori"
+version = "0.1.0"
+description = "Local-first, abstention-first memory for AI coding and work agents: Markdown + JSONL + SQLite, no servers."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+# Optional semantic layer (`memori instalar-semantico`): ONNX embedder + reranker.
+semantic = ["onnxruntime", "tokenizers", "numpy", "huggingface_hub"]
+# Optional E2EE cloud vault (AES-256-GCM over GitHub Releases or S3/R2).
+cloud = ["cryptography", "httpx"]
+# Optional indexing of PDF, Excel and Word files.
+docs = ["pypdf", "openpyxl", "python-docx"]
+# numpy lets the tests of the semantic layer run with fake vectors.
+dev = ["pytest", "numpy"]
+
+[project.scripts]
+memori = "memori:main"
+
+[tool.setuptools]
+# The CLI reads plantilla/, skills/ and automejora/ next to memori.py: install from a clone with `pip install -e .`.
+py-modules = ["memori", "registro", "federacion", "evaluar", "comprobar", "benchmark_duro"]
+packages = ["nube", "duro"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
