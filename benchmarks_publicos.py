@@ -594,12 +594,14 @@ def unir(partes: list[dict]) -> dict:
             s["ram_pico_mb"] = max(s["ram_pico_mb"] or 0, r.get("ram_pico_mb") or 0)
             s["segundos"] = max(s["segundos"], r.get("segundos") or 0)
             if r.get("idiomas"):
-                s["idiomas"] = r["idiomas"]
+                s.setdefault("idiomas", {}).update(r["idiomas"])
     for nombre, s in suites.items():
         vistos = set()
         s["filas"] = [f for f in s["filas"] if not (f["id"] in vistos or vistos.add(f["id"]))]
         s["resumen"] = resumir(nombre, s["filas"])
         s["indexado_s_total"] = round(sum(c.get("indexado_s", 0) for c in s["corpus"]), 1)
+        if s.get("idiomas"):  # MIRACL: cada parte es un idioma; el total es la suma de sus consultas dev
+            s["total_dataset"] = sum(v["consultas_dev"] for v in s["idiomas"].values())
     return {"suites": suites}
 
 
@@ -613,7 +615,7 @@ def _v(x) -> str:
 def tabla_markdown(r: dict) -> str:
     s, res = r["suite"], r["resumen"]
     fr = s == "miracl"
-    cols = (["n", "R@1", "R@3", "R@5", "R@10", "Hit@5", "MRR@10", "NDCG@10", "ask_top1", "ask_responde"] if fr else
+    cols = (["n", "R@1", "R@3", "R@5", "R@10", "Hit@1", "Hit@5", "Hit@10", "MRR@10", "NDCG@10", "ask_top1", "ask_responde"] if fr else
             ["n", "R@1", "R@3", "R@5", "R@10", "R_todas@5", "MRR@10", "NDCG@10", "ask_responde", "ask_top1",
              "zona_gris_cobertura", "turno@1", "dato_pasaje", "abstencion_ok"])
     filas = [f"| grupo | {' | '.join(cols)} |", "|" + "---|" * (len(cols) + 1)]

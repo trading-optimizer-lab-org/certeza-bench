@@ -250,3 +250,14 @@ def test_medir_corpus_con_el_motor_real_en_modo_lexico(monkeypatch):
     f = filas[0]
     assert f["grupo"] == "single-hop" and f["n_rel"] == 1 and f["respondio"] and f["top_ok"] and f["pos"][:1] == [1]
     assert f["turno_ok"] is True
+
+
+def test_unir_miracl_junta_los_idiomas_y_suma_el_total(tmp_path):
+    def parte(idioma, n_dev):
+        f = bp.fila_de(dict(_c(f"{idioma}:1", ["a.md"]), grupo=idioma), _r(["a.md"], top="a.md"))
+        return {"suites": {"miracl": {"suite": "miracl", "filas": [f], "corpus": [], "shard": "0/1",
+                                      "total_dataset": n_dev, "idiomas": {idioma: {"consultas_dev": n_dev}}}}}
+
+    s = bp.unir([parte("es", 648), parte("en", 799)])["suites"]["miracl"]
+    assert set(s["idiomas"]) == {"es", "en"} and s["total_dataset"] == 1447
+    assert list(s["resumen"]["grupos"]) == ["en", "es"] and s["resumen"]["global"]["Hit@1"] == 100.0
