@@ -1,0 +1,82 @@
+name: Benchmarks
+
+# Solo bajo demanda (gh workflow run benchmark.yml): nunca en cada push. Corre las baterias pesadas en GitHub
+# para no cargar el equipo de nadie. Datos 100 % publicos o inventados: sin MEMORI_EXAMEN_EXTERNO.
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Baterias: all, duro, duro-rapido (muestra de 80) o classic"
+        type: choice
+        options: [all, duro, duro-rapido, classic]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+      MEMORI_EXAMEN_EXTERNO: ""
+      MEM_NO_WORKER: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Git identity
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "CI"
+          git config --global init.defaultBranch main
+      - name: Install
+        run: python -m pip install -e ".[semantic,docs]"
+      # Los modelos ONNX van a ~/.cache/memori/models (nube/modelos.py fija repos, revisiones y huellas).
+      - name: Cache ONNX models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/memori/models
+          key: memori-models-${{ hashFiles('nube/modelos.py') }}
+      - name: Install semantic models (verified download, skipped when cached)
+        run: python memori.py instalar-semantico
+      - name: Check that the semantic layer loads
+        run: |
+          python -c "import registro; m = registro.cargar_motor(); assert m.get_semantic_ctx({}) and m.get_reranker_ctx({}), 'capa semantica sin cargar: las cifras serian solo lexicas'; print('semantica OK')"
+      - name: Classic batteries
+        if: inputs.suite == 'all' || inputs.suite == 'classic'
+        run: python evaluar.py --benchmark --anti-overfit --federado --json > clasicas.json
+      - name: Hard benchmark
+        if: inputs.suite != 'classic'
+        run: python evaluar.py ${{ inputs.suite == 'duro-rapido' && '--duro-rapido' || '--duro' }} --json > duro.json
+      - name: Summary
+        if: always()
+        run: |
+          python - >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json
+          from pathlib import Path
+
+          import evaluar
+
+          for nombre in ("clasicas.json", "duro.json"):
+              p = Path(nombre)
+              if not p.exists() or not p.stat().st_size:
+                  continue
+              print(f"## {nombre}\n\n```text")
+              evaluar.imprimir_salida(json.loads(p.read_text(encoding="utf-8")))
+              print("```\n")
+          EOF
+      - name: Upload JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ inputs.suite }}-${{ github.sha }}
+          path: "*.json"
+          if-no-files-found: ignore
