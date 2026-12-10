@@ -1,0 +1,144 @@
+name: Public benchmarks
+
+# Solo bajo demanda: LongMemEval, LoCoMo y MIRACL (es + en) con los datasets oficiales y sin LLM.
+# Cada suite se reparte en trabajos paralelos (shards); "unir" junta las partes y recalcula todas las cifras.
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Suite: all, longmemeval, locomo o miracl"
+        type: choice
+        options: [all, longmemeval, locomo, miracl]
+        default: all
+      muestra:
+        description: "Muestra estratificada (0 = completo). LongMemEval/LoCoMo: preguntas; MIRACL: consultas por idioma"
+        type: string
+        default: "0"
+      shards_longmemeval:
+        description: "Trabajos paralelos para LongMemEval (1-100)"
+        type: string
+        default: "25"
+      distractores:
+        description: "MIRACL: pasajes distractores aleatorios por idioma, ademas de los juzgados"
+        type: string
+        default: "2000"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-public-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      partes: ${{ steps.plan.outputs.partes }}
+    steps:
+      - id: plan
+        env:
+          SUITE: ${{ inputs.suite }}
+          SHARDS: ${{ inputs.shards_longmemeval }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, os
+          suite = os.environ["SUITE"]
+          n = max(1, min(100, int(os.environ["SHARDS"])))
+          inc = []
+          if suite in ("all", "longmemeval"):
+              inc += [{"suite": "longmemeval", "shard": f"{i}/{n}", "idiomas": "es", "nombre": f"longmemeval-{i:03d}",
+                       "datos": "longmemeval"} for i in range(n)]
+          if suite in ("all", "locomo"):
+              inc += [{"suite": "locomo", "shard": f"{i}/5", "idiomas": "es", "nombre": f"locomo-{i}",
+                       "datos": "locomo"} for i in range(5)]
+          if suite in ("all", "miracl"):
+              inc += [{"suite": "miracl", "shard": "0/1", "idiomas": l, "nombre": f"miracl-{l}",
+                       "datos": f"miracl-{l}"} for l in ("es", "en")]
+          print("matrix=" + json.dumps({"include": inc}))
+          print(f"partes={len(inc)}")
+          EOF
+
+  bench:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 64
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.nombre }}
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+      MEM_NO_WORKER: "1"
+      MUESTRA: ${{ inputs.muestra }}
+      DISTRACTORES: ${{ inputs.distractores }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Git identity
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "CI"
+          git config --global init.defaultBranch main
+      - name: Install
+        run: python -m pip install -q -e ".[semantic]"
+      - name: Cache ONNX models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/memori/models
+          key: memori-models-${{ hashFiles('nube/modelos.py') }}
+      - name: Cache public datasets
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/memori/benchmarks
+          key: public-data-${{ matrix.datos }}-m${{ inputs.muestra }}-d${{ inputs.distractores }}-v1
+          restore-keys: public-data-${{ matrix.datos }}-
+      - name: Install semantic models (verified download, skipped when cached)
+        run: python memori.py instalar-semantico
+      - name: Check that the semantic layer loads
+        run: |
+          python -c "import registro; m = registro.cargar_motor(); assert m.get_semantic_ctx({}) and m.get_reranker_ctx({}), 'capa semantica sin cargar'; print('semantica OK')"
+      - name: Run
+        run: |
+          python benchmarks_publicos.py --suite ${{ matrix.suite }} --shard ${{ matrix.shard }} \
+            --idiomas ${{ matrix.idiomas }} --muestra "$MUESTRA" --distractores "$DISTRACTORES" --json parte.json
+      - name: Upload part
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.nombre }}
+          path: parte.json
+          if-no-files-found: ignore
+
+  unir:
+    needs: [plan, bench]
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parte-*
+          path: partes
+      - name: Merge and summarize
+        run: |
+          set -o pipefail
+          ls partes | wc -l
+          python benchmarks_publicos.py --unir partes/*/parte.json --esperados "${{ needs.plan.outputs.partes }}" \
+            --json resultados-publicos.json --markdown | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-publicos-${{ inputs.suite }}-${{ github.sha }}
+          path: resultados-publicos.json
+          if-no-files-found: error
