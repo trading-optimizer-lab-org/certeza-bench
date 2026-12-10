@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.mem/index.sqlite
+.mem/index.sqlite-*
+.mem/*.lock
+.mem/query.log
+*.backup
+proyectos.json.lock
+.pytest_cache/
+proyectos.json
+*.egg-info/
+build/
+dist/
+.venv/
