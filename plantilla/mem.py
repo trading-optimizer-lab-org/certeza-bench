@@ -4552,12 +4552,14 @@ def _ask_pick(ctx: Ctx, query: str, limit: int, max_chars: int, guard: list[str]
                     continue
                 propio = p
                 p, destino = seguir_cita(ctx, c, p, query, terms, weights, tipo, sub)
+                # Las ids citadas (dec-35a1, [not-5b9d]) no son una cifra del dato pedido.
+                p_dato = _IDLINK_RE.sub(" ", p)
                 # Aceptado solo por nota media + salto (zona gris): debe traer el tipo de dato que se pide.
-                if not c.get("firme", True) and not cumple_tipo(p, tipo):
+                if not c.get("firme", True) and not cumple_tipo(p_dato, tipo):
                     sin_tipo = True
                     continue
                 # Hora o importe: ni con nota alta vale otra cifra (salvo que el pasaje desmienta la premisa).
-                if not cumple_subtipo(p, sub) and not premisa_desmentida(query, propio):
+                if not cumple_subtipo(p_dato, sub) and not premisa_desmentida(query, propio):
                     sin_tipo = True
                     continue
                 top, passage = c, p

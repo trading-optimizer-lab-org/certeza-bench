@@ -71,6 +71,15 @@ def test_hora_estricta_prueba_otra_seccion_de_la_misma_nota(proyecto, motor, mon
     assert r["top"] is None and "hora" in r["meta"]["abstencion"], r["texto"]
 
 
+def test_ids_citadas_no_cuentan_como_cifra(proyecto, motor, monkeypatch):
+    nota(proyecto, "idiomas.md", "La invitacion usa la plantilla de not-5b9dbff43fdd segun el idioma.", name="idiomas")
+    nota(proyecto, "otra.md", "El panel de la cuenta tiene un menu lateral.", name="otra")
+    nota(proyecto, "tercera.md", "La cuenta se borra desde ajustes.", name="tercera")
+    _modelos_falsos(motor, monkeypatch, lambda q, p: 0.5 if "plantilla" in p else -3.0)
+    r = motor.ask(proyecto, "en cuantos idiomas se envia la invitacion")
+    assert r["top"] is None and "cifra" in (r["meta"].get("abstencion") or ""), r["texto"]
+
+
 def test_bandas_y_respuesta_firme_sin_ids_alternativas(proyecto, motor, monkeypatch):
     nota(proyecto, "nave.md", "La nave tiene 1.200 m2 de planta.", name="nave")
     nota(proyecto, "nave-vieja.md", "La nave anterior tenia 800 m2 de planta.", name="nave-vieja")
