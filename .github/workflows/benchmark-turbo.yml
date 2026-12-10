@@ -1,0 +1,202 @@
+name: Benchmark turbo
+
+# Benchmark duro v2 repartido en 30 trabajos paralelos (turbo_bench.py), con cache de indices y vectores por corpus,
+# traza P0 de cada pregunta y comprobacion de la repeticion offline (sin modelos, < 3 s).
+#   plan      -> 30 trabajos: 5 corpus x (4 lotes de preguntas + 1 de trampas de retirada) + 5 baterias extra.
+#   preindex  -> 1 por corpus; solo indexa si no hay cache para (texto del corpus del dia, motor, modelos).
+#   bench     -> los 30 trabajos a la vez.
+#   merge     -> une, imprime las 3 metricas clave y repite la traza offline.
+# Solo bajo demanda y solo en repos publicos (minutos gratis). Datos inventados: sin MEMORI_EXAMEN_EXTERNO.
+on:
+  workflow_dispatch:
+    inputs:
+      cache_indices:
+        description: "Usar la cache de indices y vectores (false = cada trabajo indexa su corpus)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+  MEM_NO_WORKER: "1"
+  MEMORI_EXAMEN_EXTERNO: ""
+
+jobs:
+  plan:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      claves: ${{ steps.plan.outputs.claves }}
+      corpus: ${{ steps.plan.outputs.corpus }}
+      hoy: ${{ steps.plan.outputs.hoy }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: plan
+        run: python turbo_bench.py plan | tee -a "$GITHUB_OUTPUT"
+
+  preindex:
+    needs: plan
+    if: inputs.cache_indices
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        corpus: ${{ fromJSON(needs.plan.outputs.corpus) }}
+    name: preindex-${{ matrix.corpus }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: idx
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/${{ matrix.corpus }}
+          key: ${{ fromJSON(needs.plan.outputs.claves)[matrix.corpus] }}
+          lookup-only: true
+      - if: steps.idx.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - if: steps.idx.outputs.cache-hit != 'true'
+        name: Git identity
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "CI"
+          git config --global init.defaultBranch main
+      - if: steps.idx.outputs.cache-hit != 'true'
+        name: Install
+        run: python -m pip install -q -e ".[semantic,docs]"
+      - if: steps.idx.outputs.cache-hit != 'true'
+        name: Cache ONNX models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/memori/models
+          key: memori-models-${{ hashFiles('nube/modelos.py') }}
+      - if: steps.idx.outputs.cache-hit != 'true'
+        name: Install semantic models
+        run: python memori.py instalar-semantico
+      - if: steps.idx.outputs.cache-hit != 'true'
+        name: Index with vectors
+        run: python turbo_bench.py preindex --corpus ${{ matrix.corpus }} --hoy ${{ needs.plan.outputs.hoy }} --cache-indices "$HOME/turbo-idx"
+      - if: steps.idx.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/turbo-idx/${{ matrix.corpus }}
+          key: ${{ fromJSON(needs.plan.outputs.claves)[matrix.corpus] }}
+
+  bench:
+    needs: [plan, preindex]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.nombre }}
+    env:
+      CORPUS: ${{ matrix.corpus }}
+      USAR_CACHE: ${{ inputs.cache_indices }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Git identity
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "CI"
+          git config --global init.defaultBranch main
+      - name: Install
+        run: python -m pip install -q -e ".[semantic,docs]"
+      - name: Cache ONNX models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/memori/models
+          key: memori-models-${{ hashFiles('nube/modelos.py') }}
+      - name: Install semantic models (verified download, skipped when cached)
+        run: python memori.py instalar-semantico
+      - name: Check that the semantic layer loads
+        run: |
+          python -c "import registro; m = registro.cargar_motor(); assert m.get_semantic_ctx({}) and m.get_reranker_ctx({}), 'capa semantica sin cargar'; print('semantica OK')"
+      - name: Restore index cache
+        if: matrix.corpus != '' && inputs.cache_indices
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/turbo-idx/${{ matrix.corpus }}
+          key: ${{ fromJSON(needs.plan.outputs.claves)[matrix.corpus] }}
+      - name: Run shard
+        run: |
+          ARGS=""
+          if [ -n "$CORPUS" ] && [ "$USAR_CACHE" = "true" ]; then ARGS="--cache-indices $HOME/turbo-idx"; fi
+          python turbo_bench.py shard --nombre ${{ matrix.nombre }} --hoy ${{ needs.plan.outputs.hoy }} $ARGS \
+            --json parte.json --guardar-traza traza.jsonl
+      - name: Upload part
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.nombre }}
+          path: |
+            parte.json
+            traza.jsonl
+          if-no-files-found: ignore
+          retention-days: 7
+
+  merge:
+    needs: [plan, bench]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parte-*
+          path: partes
+      - name: Merge
+        run: |
+          set -o pipefail
+          { echo '## Benchmark turbo'; echo; } >> "$GITHUB_STEP_SUMMARY"
+          python turbo_bench.py merge partes --json turbo.json --guardar-traza traza-completa.jsonl \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Offline replay (no models, < 3 s)
+        if: always()
+        run: |
+          set -o pipefail
+          t0=$(date +%s.%N)
+          python turbo_bench.py --replay-traza traza-completa.jsonl --resumen turbo.json --max-segundos 3 > replay.json
+          t1=$(date +%s.%N)
+          python - "$t0" "$t1" <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          r = json.load(open("replay.json", encoding="utf-8"))
+          total = float(sys.argv[2]) - float(sys.argv[1])
+          print(f"\nRepeticion offline: {r['segundos']} s dentro de Python, {total:.2f} s con el arranque; "
+                f"reproduce {r.get('reproduce')}; puntuado distinto en {len(r['puntuado_distinto'])} preguntas.")
+          EOF
+      - name: Upload results and full trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: turbo-${{ github.sha }}
+          path: |
+            turbo.json
+            traza-completa.jsonl
+            replay.json
+          if-no-files-found: ignore
+          retention-days: 90
