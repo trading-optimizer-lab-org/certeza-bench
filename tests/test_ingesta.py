@@ -398,7 +398,8 @@ def test_contradiccion_enero_mayo_y_aplicar_idempotente(proyecto, tmp_path, moto
     assert inf["nuevos"] == 2 and [r["indice"] for r in inf["rechazos"]] == [2]
     texto = (proyecto / "memoria" / "notas" / "tarifas-de-envio.md").read_text(encoding="utf-8")
     vigente, historial = texto.split("## Historial de cambios")
-    assert "65 €" in vigente and "50" not in vigente
+    cuerpo = vigente.split("\n---\n", 1)[1]  # fuente_sha puede contener "50"
+    assert "65 €" in cuerpo and "50" not in cuerpo
     assert "2026-01-10 a 2026-05-15 (enero, febrero, marzo, abril, mayo de 2026): 50 €." in historial
     assert "Responde a: ¿Sigue igual el precio del urgente? | precio del envío urgente" in vigente
     assert "confirmada: 2026-05-15" in texto and "fuente: ingesta chat" in texto
@@ -426,7 +427,8 @@ def test_export_antiguo_despues_no_resucita_el_valor_viejo(proyecto, tmp_path):
     inf = escribir.aplicar(proyecto, lote2)
     assert inf["decisiones_creadas"] == []  # anterior a la vigente: solo historial
     vigente = (proyecto / "memoria" / "notas" / "tarifas-de-envio.md").read_text(encoding="utf-8").split("## Historial")[0]
-    assert "65 €" in vigente and "50" not in vigente
+    cuerpo = vigente.split("\n---\n", 1)[1]
+    assert "65 €" in cuerpo and "50" not in cuerpo
 
 
 def test_misma_fecha_dos_valores_verifica_y_retirada(proyecto, tmp_path):
