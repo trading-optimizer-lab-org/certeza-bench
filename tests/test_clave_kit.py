@@ -95,7 +95,10 @@ def test_kit_escribe_archivo_privado_y_nunca_imprime_la_clave(tmp_path):
 
 
 def test_kit_json_y_errores_tampoco_filtran(tmp_path):
-    clave, texto = _clave_nueva()
+    # Este kit sintético incluye «false», que también aparece en el JSON de error.
+    clave = bytes([37]) * 32
+    assert "false" in rec.a_palabras(clave)
+    texto = base64.urlsafe_b64encode(clave).decode()
     _, otro = _clave_nueva()
     destino = tmp_path / "kit.txt"
     r = _cli("kit", "--salida", str(destino), "--json", clave=texto)
@@ -110,7 +113,10 @@ def test_kit_json_y_errores_tampoco_filtran(tmp_path):
     _sin_fugas(r, clave, base)
     r = _cli("kit", "--salida", str(destino), "--json", clave=texto)
     assert r.returncode == 2 and json.loads(r.stdout)["ok"] is False
-    _sin_fugas(r, clave, base)
+    base_error = _cli("kit", "--salida", str(destino), "--json", clave=otro)
+    assert base_error.returncode == 2
+    assert (r.stdout, r.stderr) == (base_error.stdout, base_error.stderr)
+    _sin_fugas(r, clave, base_error)
 
 
 def test_kit_desde_archivo_de_clave_y_desde_nube_json(tmp_path):

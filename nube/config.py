@@ -155,14 +155,20 @@ def protect_path(path: Path) -> bool:
     user = _windows_user()
     if not user:
         return False
-    grant = f"{user}:(OI)(CI)F" if path.is_dir() else f"{user}:F"
+    carpeta = path.is_dir()
+    grant = f"{user}:(OI)(CI)F" if carpeta else f"{user}:F"
     icacls = exe_sin_cwd("icacls")
     if icacls is None:
         return False
     try:
-        r = subprocess.run([icacls, str(path), "/inheritance:r", "/grant:r", grant],
+        args = [icacls, str(path), "/inheritance:r"]
+        if not carpeta:
+            # La herencia desactivada conserva concesiones explícitas de SYSTEM,
+            # Administradores y OWNER RIGHTS. Mantener las denegaciones.
+            args.extend(["/remove:g", "*S-1-5-18", "*S-1-5-32-544", "*S-1-3-4"])
+        r = subprocess.run([*args, "/grant:r", grant],
                            capture_output=True, text=True, timeout=15)
-        return r.returncode == 0
+        return r.returncode == 0 and (carpeta or describe_permissions(path) == i18n.t("nube.lib.perm_privado"))
     except (OSError, subprocess.SubprocessError):
         return False
 

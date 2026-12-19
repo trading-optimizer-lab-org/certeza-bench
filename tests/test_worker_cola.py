@@ -29,7 +29,11 @@ def trabajador(tmp_path: Path, monkeypatch):
             if op == "embed":
                 textos = list(req.get("texts") or [])
                 if len(textos) > 8:
-                    time.sleep(RETARDO)
+                    # Evita que la agrupacion de temporizadores en macOS alargue una unica
+                    # pausa de 30 ms. El reloj monotono mantiene el retardo minimo del lote.
+                    fin = time.monotonic() + RETARDO
+                    while (restante := fin - time.monotonic()) > 0:
+                        time.sleep(min(restante, 0.002))
                 llamadas.append((op, len(textos), time.perf_counter()))
                 return {"ok": True, "vectors": [[float(t) if t.isdigit() else -1.0] for t in textos]}
             llamadas.append((op, len(req.get("pairs") or []), time.perf_counter()))
